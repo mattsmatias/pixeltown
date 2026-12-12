@@ -16,7 +16,7 @@
     mk_coins: 'Kolikot', mk_open: 'Esineet ja kauppa', mk_tab_mine: 'Omat', mk_tab_market: 'Kauppa', mk_tab_admin: 'Ylläpito', mk_close: 'Sulje',
     mk_balance: '{n} kolikkoa', mk_none_items: 'Sinulla ei ole vielä esineitä.', mk_none_market: 'Kaupassa ei ole nyt mitään myynnissä.',
     mk_sell: 'Myy', mk_price: 'Hinta', mk_sell_go: 'Laita myyntiin', mk_unsell: 'Peru myynti', mk_gift: 'Lahjoita', mk_gift_to: 'Pelaajan nimi', mk_gift_go: 'Lahjoita',
-    mk_on_sale: 'Myynnissä {n}', mk_in_room: 'Huoneessa', mk_buy: 'Osta', mk_own: 'Oma', mk_seller: 'Myyjä: {n}', mk_fee: 'Palkkio {n} %',
+    mk_on_sale: 'Myynnissä {n}', mk_in_room: 'Huoneessa', mk_buy: 'Osta', mk_own: 'Oma', mk_seller: 'Myyjä: {n}', mk_fee: 'Kauppamaksu {n} %',
     mk_buy_sure: 'Osta {p}?', mk_bought: 'Ostit esineen {n} hintaan {p}.', mk_listed: 'Esine on myynnissä.', mk_cancelled: 'Myynti peruttu.', mk_gifted: 'Lahjoitettu: {n}.',
     mk_sold: '{b} osti esineesi {n} – sait {g} kolikkoa.', mk_got_item: 'Sait esineen: {n} ({f})',
     mk_loading: 'Ladataan…', mk_closed_market: 'Kauppa on suljettu.',
@@ -36,7 +36,7 @@
     me_self_grant: 'Et voi muuttaa omia oikeuksiasi.', me_reason_too_short: 'Kirjoita tarkempi syy (vähintään 10 merkkiä).',
     mk_tab_listings: 'Ilmoitukset', mk_tab_hist: 'Historia', mk_none_listings: 'Sinulla ei ole esineitä myynnissä.', mk_none_hist: 'Ei vielä kauppoja.',
     mk_f_all: 'Kaikki', mk_f_search: 'Hae nimellä', mk_s_new: 'Uusimmat ensin', mk_s_cheap: 'Halvin ensin', mk_s_dear: 'Kallein ensin',
-    mk_net: 'Hinta {p} · palkkio {f} · saat {n}', mk_confirm_buy: 'Vahvista osto', mk_buy_what: '{n} {s} hintaan {p}. Saldosi jälkeen: {b}.', mk_cancel: 'Peruuta',
+    mk_net: 'Hinta {p} · kauppamaksu {f} · saat {n}', mk_l_price: 'Myyntihinta', mk_l_fee: 'Kauppamaksu', mk_l_net: 'Sinulle jää', mk_pick: 'Valitse esine', mk_confirm_buy: 'Vahvista osto', mk_buy_what: '{n} {s} hintaan {p}. Saldosi jälkeen: {b}.', mk_cancel: 'Peruuta',
     mk_gift_warn: 'Lahjoitus on pysyvä: esine siirtyy pelaajalle {to} etkä saa sitä takaisin.', mk_gift_confirm: 'Vahvista lahjoitus',
     me_price_changed: 'Hinta muuttui juuri – tarkista uusi hinta.', mk_reprice: 'Muuta hintaa', mk_reprice_go: 'Tallenna hinta', mk_repriced: 'Hinta muutettu: {p}.',
     mk_sug_last: 'Viimeisin kauppa {p}', mk_sug_low: 'Halvin myynnissä {p}', mk_card_owner: 'Omistaja', mk_card_where: 'Sijainti', mk_card_last: 'Viimeisin kauppahinta',
@@ -49,7 +49,7 @@
     mk_coins: 'Coins', mk_open: 'Items and market', mk_tab_mine: 'Mine', mk_tab_market: 'Market', mk_tab_admin: 'Admin', mk_close: 'Close',
     mk_balance: '{n} coins', mk_none_items: "You don't have any items yet.", mk_none_market: 'Nothing is for sale right now.',
     mk_sell: 'Sell', mk_price: 'Price', mk_sell_go: 'Put on sale', mk_unsell: 'Cancel sale', mk_gift: 'Gift', mk_gift_to: 'Player name', mk_gift_go: 'Gift',
-    mk_on_sale: 'For sale {n}', mk_in_room: 'In a room', mk_buy: 'Buy', mk_own: 'Yours', mk_seller: 'Seller: {n}', mk_fee: 'Fee {n} %',
+    mk_on_sale: 'For sale {n}', mk_in_room: 'In a room', mk_buy: 'Buy', mk_own: 'Yours', mk_seller: 'Seller: {n}', mk_fee: 'Market fee {n} %',
     mk_buy_sure: 'Buy for {p}?', mk_bought: 'You bought {n} for {p}.', mk_listed: 'Your item is for sale.', mk_cancelled: 'Sale cancelled.', mk_gifted: 'Gifted to {n}.',
     mk_sold: '{b} bought your {n} – you got {g} coins.', mk_got_item: 'You got an item: {n} ({f})',
     mk_loading: 'Loading…', mk_closed_market: 'The market is closed.',
@@ -69,7 +69,7 @@
     me_self_grant: "You can't change your own permissions.", me_reason_too_short: 'Write a more detailed reason (at least 10 characters).',
     mk_tab_listings: 'Listings', mk_tab_hist: 'History', mk_none_listings: 'You have nothing for sale.', mk_none_hist: 'No trades yet.',
     mk_f_all: 'All', mk_f_search: 'Search by name', mk_s_new: 'Newest first', mk_s_cheap: 'Cheapest first', mk_s_dear: 'Most expensive first',
-    mk_net: 'Price {p} · fee {f} · you get {n}', mk_confirm_buy: 'Confirm purchase', mk_buy_what: '{n} {s} for {p}. Your balance after: {b}.', mk_cancel: 'Cancel',
+    mk_net: 'Price {p} · market fee {f} · you get {n}', mk_l_price: 'Sale price', mk_l_fee: 'Market fee', mk_l_net: 'You receive', mk_pick: 'Choose an item', mk_confirm_buy: 'Confirm purchase', mk_buy_what: '{n} {s} for {p}. Your balance after: {b}.', mk_cancel: 'Cancel',
     mk_gift_warn: 'A gift is permanent: the item goes to {to} and you will not get it back.', mk_gift_confirm: 'Confirm gift',
     me_price_changed: 'The price just changed – check the new price.', mk_reprice: 'Change price', mk_reprice_go: 'Save price', mk_repriced: 'Price changed: {p}.',
     mk_sug_last: 'Last sale {p}', mk_sug_low: 'Cheapest for sale {p}', mk_card_owner: 'Owner', mk_card_where: 'Where', mk_card_last: 'Last sale price',
@@ -177,7 +177,61 @@
     #mkWin form.f{display:grid;grid-template-columns:1fr 1fr;gap:6px}#mkWin form.f label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#9fb0c8}
     #mkWin form.f label.w{grid-column:1 / -1}#mkWin form.f button{grid-column:1 / -1;height:36px}
     #mkWin .log{font-size:12px;color:#cfd7e4;border-bottom:1px solid #263049;padding:4px 0}#mkWin .log b{color:#fff}#mkWin .log time{color:#8392ab;margin-right:6px}`;
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
+  // UI 2.0: yhtenäinen tummansininen paletti, vähemmän hehkuja ja liukuvärejä, välistys 4/8/12/16 px
+  const css2 = `#mkWin{--win:#0C1C30;--area:#102B48;--card:#15283E;--act:#30A9D2;--bd:#315A80;--gold:#EAC76B;--txt:#E6EEF7;--mut:#9DB3CB}
+    #mkWin{background:var(--win);border:2px solid var(--bd);box-shadow:0 0 0 2px #050c16,0 12px 28px rgba(0,0,0,.55);border-radius:12px;padding:12px;color:var(--txt)}
+    #mkWin header{gap:8px;padding:0 0 12px}#mkWin header h3{font-size:18px;text-shadow:none}
+    #mkWin header .bal{height:32px;padding:0 10px 0 6px;gap:6px;border:2px solid var(--bd);border-radius:8px;background:var(--card);font-size:16px;color:var(--gold)}
+    #mkWin header .bal img{width:20px;height:20px}#mkWin header .x{width:34px;height:32px}#mkWin header .x img{width:34px}
+    #mkWin .tabs{gap:4px;padding:0 0 12px;margin:0;border:0}
+    #mkWin .mtab{height:34px;gap:6px;border-radius:8px;border:2px solid var(--bd);background:var(--card);box-shadow:none;text-shadow:none;font-size:13px}
+    #mkWin .mtab img{width:22px;height:22px}
+    #mkWin .mtab.on{background:var(--act);border-color:#7FD3EE;box-shadow:none;color:#06192c}
+    @media (hover:hover){#mkWin .mtab:not(.on):hover{background:#1b3452}}
+    #mkWin .panel{border:2px solid var(--bd);border-radius:10px;box-shadow:none;background:var(--area)}
+    #mkWin .panel.sky{background:url(assets/ui/market/siluetti.png) 50% 100%/100% auto no-repeat,var(--area)}
+    #mkWin .body{padding:8px;scrollbar-width:thin;scrollbar-color:var(--bd) var(--win)}
+    #mkWin .body::-webkit-scrollbar{width:10px}#mkWin .body::-webkit-scrollbar-track{background:var(--win);border-left:2px solid #0a1626}
+    #mkWin .body::-webkit-scrollbar-thumb{background:var(--bd);border:2px solid var(--win);border-radius:0}#mkWin .body::-webkit-scrollbar-thumb:hover{background:#3f6f9b}
+    #mkWin .msg{margin:8px 8px 0;border:2px solid var(--bd);background:var(--card);border-radius:8px;text-shadow:none}
+    /* rivit */
+    #mkWin .it{grid-template-columns:48px minmax(0,1fr) auto;gap:8px;padding:8px;margin:0 0 8px;border-radius:8px;background:var(--card);border:2px solid #23415F}
+    #mkWin .it .pic{width:48px;height:48px;border-radius:6px;background:#0F2238}#mkWin .it .pic img{max-width:44px;max-height:44px}
+    #mkWin .it .nm{font-size:14px;line-height:18px}#mkWin .it .sub{font-size:12px;gap:4px 8px;color:var(--mut);margin-top:4px}
+    #mkWin .it .who{width:100%;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #mkWin .it .acts{flex-direction:column;align-items:stretch;gap:4px}
+    #mkWin .ptag{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:16px;font-weight:700;color:var(--gold);white-space:nowrap}#mkWin .ptag img{width:18px;height:18px}
+    #mkWin .ser{color:var(--gold)}#mkWin .price{color:var(--gold)}#mkWin .gold{color:var(--gold)}
+    #mkWin .rb{border-color:#4f78a3;background:#1a3554;color:#d6e6f8}#mkWin .rb.rare{border-color:#c9a24a;background:#3a2a12;color:var(--gold)}#mkWin .rb.ltd{border-color:#a8873d;background:#24272d;color:var(--gold)}
+    #mkWin .kv3{display:grid;grid-template-columns:auto auto;gap:2px 12px;width:100%;margin-top:4px;font-size:12px}#mkWin .kv3 span{color:var(--mut)}#mkWin .kv3 b{text-align:right;color:var(--txt)}
+    #mkWin .feeline{font-size:12px;color:var(--mut);margin:0 0 8px}
+    #mkWin .flt{gap:4px 8px;margin:0 0 8px}
+    /* napit: sama korkeus, reunus ja teksti */
+    #mkWin .mbtn{height:32px;padding:0 10px 0 8px;gap:6px;border-radius:6px;border-width:2px;font-size:13px;text-shadow:0 1px 0 rgba(0,0,0,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 0 #050c16}
+    #mkWin .mbtn img{width:18px;height:18px}
+    #mkWin .mbtn.g{background:#3a9c3c;border-color:#1b5a1c}#mkWin .mbtn.r{background:#c23a32;border-color:#6a1611}#mkWin .mbtn.p{background:#8448b8;border-color:#45196b}
+    #mkWin .mbtn.c{background:var(--act);border-color:#13627f;color:#fff}#mkWin .mbtn.s{background:#2b4c74;border-color:#163050}
+    #mkWin .more{gap:8px}#mkWin .more button{height:32px;padding:0 10px;font-size:13px}
+    #mkWin .chip{height:24px;border:2px solid var(--bd);background:var(--win);color:var(--gold);border-radius:6px}
+    /* Omat: ruudukko */
+    #mkWin .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:0 0 12px}
+    #mkWin .tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:8px;border:2px solid #23415F;background:var(--card);color:var(--txt);cursor:pointer;min-width:0;font:inherit}
+    #mkWin .tile.on{border-color:var(--act);background:#173A5A}
+    #mkWin .tile .tp{width:56px;height:56px;display:flex;align-items:flex-end;justify-content:center;border-radius:6px;background:#0F2238}#mkWin .tile .tp img{max-width:52px;max-height:52px}
+    #mkWin .tile .tn{width:100%;font-size:12px;font-weight:700;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #mkWin .tile .tb{display:flex;gap:4px;align-items:center;font-size:11px}
+    /* historia */
+    #mkWin .hrow{background:var(--card);border:2px solid #23415F;border-radius:8px;padding:8px;margin:0 0 8px;color:var(--txt);font-size:13px;align-items:center}
+    #mkWin .hrow .price{font-size:15px;font-weight:700;white-space:nowrap}#mkWin .hrow.in .price{color:#5FD36A}#mkWin .hrow.out .price{color:#FF7A6E}
+    /* ylläpito: osiot */
+    #mkWin .sec{background:var(--card);border:2px solid #23415F;border-radius:8px;padding:12px;margin:0 0 12px}
+    #mkWin .sec h4{margin:0 0 8px;color:var(--txt);font-size:13px}#mkWin .sec .it{background:var(--win)}
+    #mkWin .sec .logs{max-height:240px;overflow-y:auto}#mkWin .log{border-bottom:1px solid #23415F;padding:4px 0}
+    #mkWin form.f{min-width:0}#mkWin form.f label{color:var(--mut);min-width:0}#mkWin form.f input,#mkWin form.f select{width:100%}
+    #mkWin .sec .more input{min-width:0;width:100%}
+    #mkWin .empty.big{padding:40px 8px 140px;font-size:16px;text-shadow:none}
+    #mkCard{background:var(--area)}#mkCard .top{border-bottom:2px solid var(--bd)}#mkCard .big{background:#0F2238}`;
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css + css2 }));
 
   const btn = Object.assign(document.createElement('button'), { type: 'button', id: 'mkBtn', className: 'pbtn' });
   btn.innerHTML = '<img class="coin" src="assets/ui/market/kolikko.png" alt="" aria-hidden="true"><span class="n">–</span>';
@@ -189,7 +243,7 @@
     <div class="panel" style="position:relative"><div class="msg" role="status"></div><div class="body"></div><div id="mkCard" hidden></div></div>`;
   document.body.appendChild(win);
   const $ = q => win.querySelector(q), body = $('.body');
-  let me = null, market = null, adm = null, hist = null, tab = 'market', busy = false; const flt = { rar: 'all', q: '', sort: 'new' };
+  let me = null, market = null, adm = null, hist = null, tab = 'market', busy = false, sel = 0; const flt = { rar: 'all', q: '', sort: 'new' };
 
   btn.hidden = true; document.body.appendChild(btn);   // vasemmassa yläkulmassa huoneen pelaajamäärän alla
   function texts() {
@@ -203,6 +257,7 @@
 
   // nappi spritearkin tyyliin: väri (g vihreä, r punainen, p violetti, c syaani, s sininen) + kuvake + teksti
   const ic = n => `<img src="${MI}${n}.png" alt="" aria-hidden="true">`;
+  const priceTag = p => `<span class="ptag"><img src="${MI}kolikko.png" alt="" aria-hidden="true">${esc(fmt(p))}</span>`;
   const empty = key => `<div class="empty big"><img src="${MI}laatikko_iso.png" alt="" aria-hidden="true"><span>${esc(ISO.t(key))}</span></div>`;
   function itemRow(it, actions, more) {
     const pic = picUrl(it.def);
@@ -213,13 +268,22 @@
     if (!me) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_loading'))}</div>`; return; }
     const list = me.items.filter(it => listed ? it.location === 'listing' : it.location !== 'listing');
     if (!list.length) { body.innerHTML = empty(listed ? 'mk_none_listings' : 'mk_none_items'); return; }
-    body.innerHTML = list.map(it => {
-      const st = it.location === 'listing' ? `<span class="price">${esc(ISO.t('mk_on_sale', { n: fmt(it.price) }))}</span><span class="net">${esc(ISO.t('mk_net', { p: fmt(it.price), f: fmt(feeOf(it.price)), n: fmt(it.price - feeOf(it.price)) }))}</span>`
+    // Omat: kompakti ruudukko; valittu esine näkyy alla toimintoineen (myy, lahjoita)
+    let grid = '', rows = list;
+    if (!listed) {
+      if (!list.some(x => x.id === sel)) sel = (list.find(x => x.location === 'inventory') || list[0]).id;
+      grid = `<div class="grid">${list.map(it => { const pu = picUrl(it.def); return `<button type="button" class="tile${it.id === sel ? ' on' : ''}" data-id="${it.id}" title="${esc(it.name)}">` +
+        `<span class="tp">${pu ? `<img src="${esc(pu)}" alt="">` : ''}</span><span class="tn">${esc(it.name)}</span><span class="tb">${badge(it.rarity, it.serial, it.max)}</span></button>`; }).join('')}</div>`;
+      rows = list.filter(x => x.id === sel);
+    }
+    body.innerHTML = grid + rows.map(it => {
+      const st = it.location === 'listing' ? `<span class="kv3"><span>${esc(ISO.t('mk_l_price'))}</span><b>${esc(fmt(it.price))}</b><span>${esc(ISO.t('mk_l_fee'))} ${me.eco ? me.eco.feePct : 0} %</span><b>−${esc(fmt(feeOf(it.price)))}</b><span>${esc(ISO.t('mk_l_net'))}</span><b class="gold">${esc(fmt(it.price - feeOf(it.price)))}</b></span>`
         : it.location === 'room' ? `<span>${esc(ISO.t('mk_in_room'))}</span>` : '';
       const acts = it.location === 'listing' ? `<button type="button" class="mbtn s repr">${ic('lappu')}${esc(ISO.t('mk_reprice'))}</button><button type="button" class="mbtn r unsell">${ic('rasti')}${esc(ISO.t('mk_unsell'))}</button>`
         : it.location === 'inventory' ? `<button type="button" class="mbtn g sell">${ic('kolikot')}${esc(ISO.t('mk_sell'))}</button><button type="button" class="mbtn p gift">${ic('lahja')}${esc(ISO.t('mk_gift'))}</button>` : '';
       return itemRow(it, acts, st).replace(/<\/div>$/, `<div class="more" hidden></div></div>`);
     }).join('');
+    for (const t of body.querySelectorAll('.tile')) t.onclick = () => { sel = +t.dataset.id; renderMine(false); };
     for (const row of body.querySelectorAll('.it')) {
       const it = me.items.find(x => x.id === +row.dataset.id), more = row.querySelector('.more');
       const b = q => row.querySelector(q);
@@ -256,12 +320,12 @@
   function renderHist() {
     if (!hist) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_loading'))}</div>`; return; }
     if (!hist.length) { body.innerHTML = empty('mk_none_hist'); return; }
-    body.innerHTML = hist.map(h => `<div class="hrow"><span><b>${esc(h.name)}</b> ${h.serial ? '#' + h.serial + (h.max ? '/' + h.max : '') : ''}<br>${esc(ISO.t(h.sold ? 'mk_h_sold' : 'mk_h_bought', { o: h.other }))} · ${esc(new Date(h.at).toLocaleDateString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</span>` +
+    body.innerHTML = hist.map(h => `<div class="hrow ${h.sold ? 'in' : 'out'}"><span><b>${esc(h.name)}</b> ${h.serial ? '#' + h.serial + (h.max ? '/' + h.max : '') : ''}<br>${esc(ISO.t(h.sold ? 'mk_h_sold' : 'mk_h_bought', { o: h.other }))} · ${esc(new Date(h.at).toLocaleDateString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</span>` +
       `<span class="price">${h.sold ? '+' + fmt(h.price - h.fee) : '−' + fmt(h.price)}</span></div>`).join('');
   }
   function renderMarket() {
     if (!market) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_loading'))}</div>`; return; }
-    const fee = me && me.eco ? `<div class="sub" style="font-size:12px;color:#9fb0c8;margin:2px 2px 6px">${esc(ISO.t('mk_fee', { n: me.eco.feePct }))}</div>` : '';
+    const fee = me && me.eco ? `<div class="feeline">${esc(ISO.t('mk_fee', { n: me.eco.feePct }))}</div>` : '';
     if (me && me.eco && !me.eco.marketOn) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_closed_market'))}</div>`; return; }
     const filt = `<div class="flt"><select class="fr"><option value="all">${esc(ISO.t('mk_f_all'))}</option><option value="common">COMMON</option><option value="rare">RARE</option><option value="ltd">LTD</option></select>` +
       `<select class="fs"><option value="new">${esc(ISO.t('mk_s_new'))}</option><option value="cheap">${esc(ISO.t('mk_s_cheap'))}</option><option value="dear">${esc(ISO.t('mk_s_dear'))}</option></select>` +
@@ -269,8 +333,8 @@
     const q = flt.q.trim().toLowerCase();
     const shown = market.filter(l => (flt.rar === 'all' || l.rarity === flt.rar) && (!q || String(l.name).toLowerCase().includes(q)))
       .sort((a, b) => flt.sort === 'cheap' ? a.price - b.price : flt.sort === 'dear' ? b.price - a.price : b.id - a.id);
-    body.innerHTML = fee + filt + (shown.length ? shown.map(l => itemRow({ ...l, id: l.id }, l.mine ? `<button type="button" class="mbtn s" disabled>${esc(ISO.t('mk_own'))}</button>`
-      : `<button type="button" class="mbtn c buy">${ic('osta')}${esc(ISO.t('mk_buy'))}</button>`, `<span class="price">${esc(fmt(l.price))}</span><span>${esc(ISO.t('mk_seller', { n: l.seller }))}</span>`).replace(/<\/div>$/, `<div class="more" hidden></div></div>`)).join('')
+    body.innerHTML = filt + fee + (shown.length ? shown.map(l => itemRow({ ...l, id: l.id }, priceTag(l.price) + (l.mine ? `<button type="button" class="mbtn s" disabled>${esc(ISO.t('mk_own'))}</button>`
+      : `<button type="button" class="mbtn c buy">${ic('osta')}${esc(ISO.t('mk_buy'))}</button>`), `<span class="who">${esc(ISO.t('mk_seller', { n: l.seller }))}</span>`).replace(/<\/div>$/, `<div class="more" hidden></div></div>`)).join('')
       : empty('mk_none_market'));
     const fr = body.querySelector('.fr'), fs = body.querySelector('.fs'), fq = body.querySelector('.fq');
     fr.value = flt.rar; fs.value = flt.sort; fq.value = flt.q;
@@ -293,15 +357,15 @@
     if (!adm) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_loading'))}</div>`; return; }
     const can = p => adm.perms.includes(p), sprites = Object.keys(ISO.FURNI || {});
     let h = '';
-    if (can('item_define')) h += `<h4>${esc(ISO.t('adm_new'))}</h4><form class="f nd">
+    if (can('item_define')) h += `<section class="sec"><h4>${esc(ISO.t('adm_new'))}</h4><form class="f nd">
       <label>${esc(ISO.t('adm_pic'))}<select name="f_pic">${sprites.map(s => `<option value="${esc(s)}">${esc(ISO.furniName(s))}</option>`).join('')}</select></label>
       <label>${esc(ISO.t('adm_rarity'))}<select name="f_rar"><option value="common">COMMON</option><option value="rare">RARE</option><option value="ltd" selected>LTD</option></select></label>
       <label class="w">${esc(ISO.t('adm_id'))}<input name="f_id" maxlength="40" autocomplete="off" placeholder="kissapatsas_kulta"></label>
       <label class="w">${esc(ISO.t('adm_name'))}<input name="f_name" maxlength="60" autocomplete="off"></label>
       <label>${esc(ISO.t('adm_max'))}<input name="f_max" type="number" min="1" max="100000" value="50"></label>
       <label>${esc(ISO.t('adm_reason'))}<input name="f_reason" maxlength="200"></label>
-      <button type="submit" class="mbtn s">${ic('uusi')}${esc(ISO.t('adm_create'))}</button></form>`;
-    h += `<h4>${esc(ISO.t('adm_types'))}</h4>`;
+      <button type="submit" class="mbtn s">${ic('uusi')}${esc(ISO.t('adm_create'))}</button></form></section>`;
+    h += `<section class="sec"><h4>${esc(ISO.t('adm_types'))}</h4>`;
     if (!adm.defs.length) h += `<div class="empty">${esc(ISO.t('adm_none'))}</div>`;
     for (const d of adm.defs) {
       const st = d.releasedAt ? ISO.t('adm_released') : ISO.t('adm_draft');
@@ -311,12 +375,13 @@
       h += itemRow({ id: d.id, def: d.id, name: d.name, rarity: d.rarity, serial: null, max: null }, acts,
         `<span>${esc(d.id)}</span><span>${esc(st)}</span><span>${esc(ISO.t('adm_issued', { n: d.issued + (d.maxEdition ? '/' + d.maxEdition : '') }))}</span>`).replace(/<\/div>$/, `<div class="more" hidden></div></div>`);
     }
-    if (can('staff_admin')) h += `<h4>${esc(ISO.t('adm_perms'))}</h4><form class="f pm">
+    h += `</section>`;
+    if (can('staff_admin')) h += `<section class="sec"><h4>${esc(ISO.t('adm_perms'))}</h4><form class="f pm">
       <label>${esc(ISO.t('adm_perm_player'))}<input name="p_name" maxlength="16" autocomplete="off"></label>
       <label>&nbsp;<select name="p_perm">${PERMS.map(p => `<option value="${p}">${esc(ISO.t('perm_' + p))}</option>`).join('')}</select></label>
       <label class="w">${esc(ISO.t('adm_reason10'))}<input name="p_reason" maxlength="200"></label>
-      <button type="submit" class="mbtn s">${ic('kilpi')}${esc(ISO.t('adm_perm_give'))}</button><button type="button" class="mbtn r take">${ic('miinus')}${esc(ISO.t('adm_perm_take'))}</button></form>`;
-    if (adm.audit) h += `<h4>${esc(ISO.t('adm_log'))}</h4>` + adm.audit.map(r => `<div class="log"><time>${esc(new Date(r.at).toLocaleString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</time><b>${esc(r.who)}</b> ${esc(r.action)}${r.def ? ' · ' + esc(r.def) : ''}${r.copy ? ' #' + r.copy : ''}${r.reason ? ' – ' + esc(r.reason) : ''}</div>`).join('');
+      <button type="submit" class="mbtn s">${ic('kilpi')}${esc(ISO.t('adm_perm_give'))}</button><button type="button" class="mbtn r take">${ic('miinus')}${esc(ISO.t('adm_perm_take'))}</button></form></section>`;
+    if (adm.audit) h += `<section class="sec"><h4>${esc(ISO.t('adm_log'))}</h4><div class="logs">` + adm.audit.map(r => `<div class="log"><time>${esc(new Date(r.at).toLocaleString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</time><b>${esc(r.who)}</b> ${esc(r.action)}${r.def ? ' · ' + esc(r.def) : ''}${r.copy ? ' #' + r.copy : ''}${r.reason ? ' – ' + esc(r.reason) : ''}</div>`).join('') + '</div></section>';
     body.innerHTML = h;
     const nd = body.querySelector('form.nd'), F = (f, n) => f.querySelector(`[name=${n}]`);
     if (nd) {
@@ -377,6 +442,7 @@
     for (const b of win.querySelectorAll('.tabs button')) { b.setAttribute('aria-pressed', b.dataset.t === tab); b.classList.toggle('on', b.dataset.t === tab); }
     $('.tabs [data-t=admin]').hidden = !(me && me.perms && me.perms.length); $('.tabs').classList.toggle('n5', !$('.tabs [data-t=admin]').hidden);
     if (tab === 'mine') renderMine(false); else if (tab === 'listings') renderMine(true); else if (tab === 'market') renderMarket(); else if (tab === 'hist') renderHist(); else renderAdmin();
+    $('.panel').classList.toggle('sky', !!body.querySelector('.empty.big'));
     if (tab !== 'admin') for (const row of body.querySelectorAll('.it[data-item]')) for (const el of row.querySelectorAll('.pic,.nm')) el.onclick = () => openCard(+row.dataset.item);
   }
   const last = {}; let dirtyT = 0;
@@ -392,7 +458,9 @@
   ISO.net.on(pk => {
     switch (pk.h) {
       case 'auth_ok': me = null; market = null; adm = null; hist = null; setTimeout(() => send({ h: 'mk_me' }), 300); return;
-      case 'mk_me': me = pk; coins(pk.coins); if (!win.hidden) render(); return;
+      case 'mk_me': { const open = !win.hidden && (tab === 'mine' || tab === 'listings') && body.querySelector('.it .more:not([hidden])');
+        const keep = open && me && pk.items.some(x => x.id === +open.closest('.it').dataset.id && x.location === (me.items.find(y => y.id === x.id) || {}).location);
+        me = pk; coins(pk.coins); if (!win.hidden && !keep) render(); return; }   // avoin myynti-/lahjoituskenttä ei katoa kesken kirjoittamisen
       case 'mk_list': market = pk.list; if (!win.hidden && tab === 'market') render(); return;
       case 'mk_hist': hist = pk.list; if (!win.hidden && tab === 'hist') render(); return;
       case 'adm_data': adm = pk; if (!win.hidden && tab === 'admin') render(); return;
@@ -400,7 +468,7 @@
       case 'mk_item': renderCard(pk); return;
       case 'mk_dirty': clearTimeout(dirtyT); dirtyT = setTimeout(() => { if (win.hidden) return; if (tab === 'market') send({ h: 'mk_list' }); else if (tab === 'mine' || tab === 'listings') send({ h: 'mk_me' }); }, 250); return;
       case 'mk_ok': {
-        busy = false;
+        busy = false; for (const m of body.querySelectorAll('.it .more')) m.hidden = true;   // oma toiminto valmis: seuraava mk_me piirtää näkymän uudelleen
         const m = { mk_reprice: ISO.t('mk_repriced', { p: fmt(pk.price) }), mk_sell: ISO.t('mk_listed'), mk_unsell: ISO.t('mk_cancelled'), mk_gift: ISO.t('mk_gifted', { n: pk.to }),
           mk_buy: last.buy ? ISO.t('mk_bought', { n: last.buy.name, p: fmt(pk.price) }) : ISO.t('adm_done') }[pk.op] || ISO.t('adm_done');
         say(m, false, true); if (pk.op === 'mk_buy' || pk.op === 'mk_sell' || pk.op === 'mk_unsell') send({ h: 'mk_list' }); if (pk.op === 'mk_buy') send({ h: 'mk_hist' });

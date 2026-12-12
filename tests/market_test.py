@@ -59,7 +59,7 @@ async def main():
             # myynti 80
             await A.tap('#mkWin .it .sell'); await A.fill('#mkWin .it .more input', '80')
             await A.screenshot(path=str(ROOT / 'shots' / 'market_sell.png'))
-            ok('palkkio 4' in await A.inner_text('#mkWin .it .more .net') and 'saat 76' in await A.inner_text('#mkWin .it .more .net'), 'nettosumma näkyy ennen myyntiä')
+            ok('kauppamaksu 4' in await A.inner_text('#mkWin .it .more .net') and 'saat 76' in await A.inner_text('#mkWin .it .more .net'), 'nettosumma näkyy ennen myyntiä')
             await A.tap('#mkWin .it .more .go')
             await A.wait_for_function("ISO.market.me.items.some(i=>i.location==='listing')", timeout=5000); ok(True, 'myynnissä')
             await B.wait_for_selector('#mkWin .it .buy', timeout=5000); ok(True, 'ilmoitus ilmestyi ostajalle ilman päivitystä')
@@ -79,7 +79,7 @@ async def main():
             await A.tap('#mkWin .it .sell'); await A.fill('#mkWin .it .more input', '999'); await A.tap('#mkWin .it .more .go')
             await A.wait_for_function("ISO.market.me.items.some(i=>i.location==='listing')", timeout=5000)
             await A.tap('#mkWin .tabs [data-t=listings]'); await A.wait_for_selector('#mkWin .it .unsell', timeout=5000)
-            ok('saat 950' in await A.inner_text('#mkWin .body'), 'ilmoituksissa nettosumma')
+            ok('Sinulle jää' in await A.inner_text('#mkWin .body') and '950' in await A.inner_text('#mkWin .body'), 'ilmoituksissa nettosumma')
             await A.tap('#mkWin .it .repr'); await A.fill('#mkWin .it .more input', '500')
             ok('saat 475' in await A.inner_text('#mkWin .it .more .net'), 'hinnan muutos näyttää uuden nettosumman')
             await A.tap('#mkWin .it .more .go'); await A.wait_for_function("ISO.market.me.items.some(i=>i.price===500)", timeout=5000)
