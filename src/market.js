@@ -80,47 +80,77 @@
 
   const css = `#mkBtn{position:fixed;left:10px;top:calc(48px + env(safe-area-inset-top));z-index:6;height:36px;display:flex;align-items:center;gap:6px;padding:0 12px 0 8px;font-size:14px}
     #mkBtn[hidden]{display:none!important}
-    #mkBtn .coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe48a,#e3a92b 60%,#a8721a);border:2px solid #6e4a12;box-sizing:border-box;box-shadow:0 1px 0 #0c101a}
+    #mkBtn .coin{width:22px;height:22px;display:block}
     #mkBtn .n{min-width:1ch;font-variant-numeric:tabular-nums}
-    #mkWin{position:fixed;z-index:23;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100% - 16px));max-height:min(78vh,620px);display:flex;flex-direction:column;
-      box-sizing:border-box;border-radius:12px;background:rgba(20,26,40,.98);border:1px solid #4a5f86;box-shadow:0 8px 24px rgba(0,0,0,.55);color:#eef2f8;font:14px/1.35 'Ubuntu',system-ui,sans-serif}
+    /* kauppaikkuna: tummansininen kehys, kirkkaansininen reunus, oma paneeli alhaalla kaupunkisiluetti (käyttäjän mallikuvan mukaan) */
+    #mkWin{position:fixed;z-index:23;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 12px));height:min(86vh,640px);display:flex;flex-direction:column;
+      box-sizing:border-box;border-radius:16px;background:linear-gradient(#071d3c,#05162e);border:3px solid #2a6fd0;box-shadow:0 0 0 2px #01060c,inset 0 0 0 2px #0b2a55,0 12px 30px rgba(0,0,0,.6);
+      color:#fff;font:14px/1.35 'Ubuntu',system-ui,sans-serif;padding:8px}
     #mkWin[hidden]{display:none!important}
-    #mkWin header{display:flex;align-items:center;gap:8px;padding:10px 10px 8px 12px;border-bottom:1px solid #2e3850}
-    #mkWin header h3{flex:1;margin:0;font-size:16px}#mkWin header .bal{display:flex;align-items:center;gap:6px;font-weight:700;color:#ffd970}
-    #mkWin header .bal .coin{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe48a,#e3a92b 60%,#a8721a);border:2px solid #6e4a12;box-sizing:border-box}
-    #mkWin header .x{width:32px;height:32px;padding:0;font-size:18px}
-    #mkWin .tabs{display:flex;gap:4px;padding:8px 10px 0;flex-wrap:wrap}#mkWin .tabs button{flex:1 1 0;min-width:0;height:34px;padding:0 4px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    #mkWin .flt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 6px}#mkWin .flt input{grid-column:1 / -1}
-    #mkWin .net{width:100%;font-size:12px;color:#ffd970}#mkWin .warn{width:100%;font-size:12px;color:#ffcf8a}
-    #mkWin .hrow{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#cfd7e4;padding:6px 2px;border-bottom:1px solid #263049}#mkWin .hrow b{color:#fff}
+    #mkWin header{display:flex;align-items:center;gap:10px;padding:2px 2px 8px}
+    #mkWin header .logo{width:46px;height:auto;flex:none;image-rendering:auto}
+    #mkWin header h3{flex:1;margin:0;font:700 21px/1.1 'Ubuntu',system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 #01060c,0 0 2px #01060c;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #mkWin header .bal{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 8px;border-radius:10px;border:2px solid #2a6fd0;background:#08254a;font:700 19px 'Ubuntu',system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+    #mkWin header .bal img{width:26px;height:26px}
+    #mkWin header .x{flex:none;width:44px;height:42px;padding:0;border:0;background:none;cursor:pointer}#mkWin header .x img{width:44px;height:auto;display:block}
+    #mkWin header .x:active{transform:translateY(2px)}
+    #mkWin .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 0 8px;border-bottom:2px solid #0d3366;margin-bottom:8px}
+    #mkWin .mtab{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 6px;border-radius:10px;border:2px solid #2a6fd0;background:linear-gradient(#0e3266,#0a2650);
+      color:#fff;font:700 14px 'Ubuntu',system-ui,sans-serif;text-shadow:0 1px 0 #01060c;cursor:pointer;min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+    #mkWin .mtab img{width:28px;height:28px;object-fit:contain;flex:none}#mkWin .mtab span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #mkWin .mtab.on{background:linear-gradient(#3cc8f2,#1ea2da);border-color:#9be9ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 8px rgba(60,200,242,.35)}
+    #mkWin .mtab[hidden]{display:none}
+    /* 4 välilehteä: 2 + 2; 5 välilehteä (ylläpito): 3 + 2 */
+    #mkWin .tabs .mtab{grid-column:span 3}#mkWin .tabs.n5 .mtab{grid-column:span 2}#mkWin .tabs.n5 .mtab:nth-child(n+4){grid-column:span 3}
+    @media (max-width:430px){#mkWin header .logo{width:38px}#mkWin header h3{font-size:17px}#mkWin header .bal{height:34px;font-size:16px;padding:0 9px 0 6px;gap:6px}
+      #mkWin header .bal img{width:22px;height:22px}#mkWin header .x{width:38px;height:36px}#mkWin header .x img{width:38px}}
+    #mkWin .panel{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:12px;border:3px solid #2a6fd0;box-shadow:inset 0 0 0 1px #0a3a78;
+      background:url(assets/ui/market/siluetti.png) 50% 100%/100% auto no-repeat,linear-gradient(#06386f,#0c4b8f);overflow:hidden}
     #mkWin .body{flex:1;overflow-y:auto;padding:8px 10px 12px}
-    #mkWin .msg{min-height:18px;padding:0 12px 8px;font-size:13px;color:#9fd0ff}#mkWin .msg.err{color:#ff9b9b}
-    #mkWin .it{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:6px;margin:4px 0;border-radius:10px;background:#1b2335;border:1px solid #2e3850}
-    #mkWin .it .pic{width:52px;height:52px;display:flex;align-items:flex-end;justify-content:center;border-radius:8px;background:linear-gradient(#1f2a40,#141a28)}
+    #mkWin .msg{min-height:0;padding:6px 12px 0;font-size:13px;color:#bfe6ff;text-shadow:0 1px 0 #01060c}#mkWin .msg:empty{display:none}#mkWin .msg.err{color:#ffb3b3}
+    #mkWin .it{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:6px;margin:5px 0;border-radius:10px;background:rgba(4,22,48,.82);border:2px solid #1f5fb8}
+    #mkWin .it .pic{width:52px;height:52px;display:flex;align-items:flex-end;justify-content:center;border-radius:8px;background:linear-gradient(#0e3266,#082146)}
     #mkWin .it .pic img{max-width:48px;max-height:48px;object-fit:contain}
     #mkWin .it .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mkWin .it .sub{font-size:12px;color:#9fb0c8;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
     #mkWin .rb{padding:0 5px;border-radius:4px;border:1px solid #6f94c4;background:#22344f;color:#d6e6f8;font:700 10px/14px 'Ubuntu',system-ui,sans-serif;letter-spacing:.05em}
     #mkWin .rb.rare{border-color:#d19a3a;color:#f6cd74}#mkWin .rb.ltd{border-color:#a8873d;color:#e3c46e;background:#2a2d33}#mkWin .rb.rare{background:#3a2a12}
     #mkWin .ser{font-weight:700;color:#f3cf6f}#mkWin .price{font-weight:700;color:#ffd970;white-space:nowrap}
-    #mkWin .it .acts{display:flex;flex-direction:column;gap:4px}#mkWin .it .acts button{height:30px;padding:0 10px;font-size:12px}
+    #mkWin .it .acts{display:flex;flex-direction:column;gap:5px}
+    /* napit spritearkin mukaan: värillinen pohja, tumma reunus, vaalea yläreuna, kuvake + teksti */
+    #mkWin .mbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px 0 8px;border-radius:9px;border:2px solid #142a52;cursor:pointer;
+      color:#fff;font:700 13px 'Ubuntu',system-ui,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.55);white-space:nowrap;box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.25),0 2px 0 #01060c;
+      background:linear-gradient(#3a5b9a,#284478)}
+    #mkWin .mbtn img{width:22px;height:22px;object-fit:contain;flex:none}
+    @media (hover:hover){#mkWin .mbtn:hover{filter:brightness(1.1)}#mkWin .mtab:hover{background:linear-gradient(#134080,#0d2f60)}}
+    #mkWin .mbtn:focus{outline:none}#mkWin .mbtn:focus-visible{outline:2px solid #9be9ff;outline-offset:1px}#mkWin .mbtn:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(0,0,0,.3)}
+    #mkWin .mbtn.g{background:linear-gradient(#55c84f,#2f9131);border-color:#1b5a1c}
+    #mkWin .mbtn.r{background:linear-gradient(#ea5248,#b92c25);border-color:#6a1611}
+    #mkWin .mbtn.p{background:linear-gradient(#a95fe0,#7b38b3);border-color:#45196b}
+    #mkWin .mbtn.c{background:linear-gradient(#41cdf3,#1d9fd8);border-color:#0e5b82}
+    #mkWin .mbtn.s{background:linear-gradient(#3a5b9a,#284478);border-color:#142a52}
+    #mkWin .mbtn:disabled{opacity:.5;cursor:default;filter:none}
+    #mkWin form.f .mbtn{grid-column:1 / -1;height:38px}
     #mkWin .it .more{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap}#mkWin .it .more[hidden]{display:none}
     #mkWin input,#mkWin select{height:34px;box-sizing:border-box;padding:0 8px;border-radius:8px;border:1px solid #3a4560;background:#eef3fb;color:#0e1b33;font:14px 'Ubuntu',system-ui,sans-serif;min-width:0}
     #mkWin .more input{flex:1}#mkWin .more button{height:34px;padding:0 12px;font-size:13px}
     #mkWin button.main{background:linear-gradient(#3a76b4,#2c5f97);border-color:#7fb4e2}#mkWin button.buy{background:linear-gradient(#36a05e,#2a8049);border-color:#6fbf8a}
     #mkWin button.danger{background:linear-gradient(#8a3440,#6e2731);border-color:#c25a66}#mkWin button:disabled{opacity:.45;cursor:default}
-    #mkWin .empty{color:#9fb0c8;padding:14px 4px}
-    #mkWin h4{margin:12px 0 6px;font-size:13px;color:#9fb0c8;text-transform:uppercase;letter-spacing:.04em}
+    #mkWin .empty{color:#d9ecff;padding:14px 4px;text-shadow:0 1px 0 #01060c}
+    #mkWin .empty.big{display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 8px 120px;font-size:18px;text-align:center}#mkWin .empty.big img{width:120px;height:auto}
+    #mkWin h4{margin:12px 0 6px;font-size:13px;color:#bfe6ff;text-transform:uppercase;letter-spacing:.04em}
     #mkWin form.f{display:grid;grid-template-columns:1fr 1fr;gap:6px}#mkWin form.f label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#9fb0c8}
     #mkWin form.f label.w{grid-column:1 / -1}#mkWin form.f button{grid-column:1 / -1;height:36px}
     #mkWin .log{font-size:12px;color:#cfd7e4;border-bottom:1px solid #263049;padding:4px 0}#mkWin .log b{color:#fff}#mkWin .log time{color:#8392ab;margin-right:6px}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
 
   const btn = Object.assign(document.createElement('button'), { type: 'button', id: 'mkBtn', className: 'pbtn' });
-  btn.innerHTML = '<span class="coin" aria-hidden="true"></span><span class="n">–</span>';
+  btn.innerHTML = '<img class="coin" src="assets/ui/market/kolikko.png" alt="" aria-hidden="true"><span class="n">–</span>';
   const win = Object.assign(document.createElement('div'), { id: 'mkWin', hidden: true }); win.setAttribute('role', 'dialog');
-  win.innerHTML = `<header><h3></h3><span class="bal"><span class="coin" aria-hidden="true"></span><span class="v">–</span></span><button type="button" class="pbtn x">×</button></header>
-    <div class="tabs"><button type="button" class="pbtn" data-t="market"></button><button type="button" class="pbtn" data-t="listings"></button><button type="button" class="pbtn" data-t="mine"></button><button type="button" class="pbtn" data-t="hist"></button><button type="button" class="pbtn" data-t="admin" hidden></button></div>
-    <div class="msg" role="status"></div><div class="body"></div>`;
+  const MI = 'assets/ui/market/';   // kaupan omat kuvat (leikattu käyttäjän mallikuvasta, tools/kaupan_kuvat.py)
+  const tabBtn = (t, ic) => `<button type="button" class="mtab" data-t="${t}">${ic ? `<img src="${MI}${ic}.png" alt="" aria-hidden="true">` : ''}<span></span></button>`;
+  win.innerHTML = `<header><img class="logo" src="${MI}kori.png" alt="" aria-hidden="true"><h3></h3><span class="bal"><img src="${MI}kolikko.png" alt="" aria-hidden="true"><span class="v">–</span></span><button type="button" class="x"><img src="${MI}sulje.png" alt=""></button></header>
+    <div class="tabs">${tabBtn('market', 'kolikot')}${tabBtn('listings', 'lappu')}${tabBtn('mine', 'laatikko')}${tabBtn('hist', 'loki')}${tabBtn('admin', 'ratas')}</div>
+    <div class="panel"><div class="msg" role="status"></div><div class="body"></div></div>`;
   document.body.appendChild(win);
   const $ = q => win.querySelector(q), body = $('.body');
   let me = null, market = null, adm = null, hist = null, tab = 'market', busy = false; const flt = { rar: 'all', q: '', sort: 'new' };
@@ -128,12 +158,15 @@
   btn.hidden = true; document.body.appendChild(btn);   // vasemmassa yläkulmassa huoneen pelaajamäärän alla
   function texts() {
     btn.title = ISO.t('mk_open'); btn.setAttribute('aria-label', ISO.t('mk_open')); $('h3').textContent = ISO.t('mk_open'); $('.x').setAttribute('aria-label', ISO.t('mk_close'));
-    for (const b of win.querySelectorAll('.tabs button')) b.textContent = ISO.t('mk_tab_' + b.dataset.t);
+    for (const b of win.querySelectorAll('.tabs button')) b.querySelector('span').textContent = ISO.t('mk_tab_' + b.dataset.t);
   }
   function say(text, err) { const m = $('.msg'); m.textContent = text || ''; m.classList.toggle('err', !!err); }
   function coins(n) { btn.querySelector('.n').textContent = n == null ? '–' : fmt(n); $('.bal .v').textContent = n == null ? '–' : fmt(n); }
   const send = p => { ISO.net.send(p); };
 
+  // nappi spritearkin tyyliin: väri (g vihreä, r punainen, p violetti, c syaani, s sininen) + kuvake + teksti
+  const ic = n => `<img src="${MI}${n}.png" alt="" aria-hidden="true">`;
+  const empty = key => `<div class="empty big"><img src="${MI}laatikko_iso.png" alt="" aria-hidden="true"><span>${esc(ISO.t(key))}</span></div>`;
   function itemRow(it, actions, more) {
     const pic = picUrl(it.def);
     return `<div class="it" data-id="${it.id}"><div class="pic">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div>` +
@@ -142,31 +175,31 @@
   function renderMine(listed) {
     if (!me) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_loading'))}</div>`; return; }
     const list = me.items.filter(it => listed ? it.location === 'listing' : it.location !== 'listing');
-    if (!list.length) { body.innerHTML = `<div class="empty">${esc(ISO.t(listed ? 'mk_none_listings' : 'mk_none_items'))}</div>`; return; }
+    if (!list.length) { body.innerHTML = empty(listed ? 'mk_none_listings' : 'mk_none_items'); return; }
     body.innerHTML = list.map(it => {
       const st = it.location === 'listing' ? `<span class="price">${esc(ISO.t('mk_on_sale', { n: fmt(it.price) }))}</span><span class="net">${esc(ISO.t('mk_net', { p: fmt(it.price), f: fmt(feeOf(it.price)), n: fmt(it.price - feeOf(it.price)) }))}</span>`
         : it.location === 'room' ? `<span>${esc(ISO.t('mk_in_room'))}</span>` : '';
-      const acts = it.location === 'listing' ? `<button type="button" class="pbtn unsell">${esc(ISO.t('mk_unsell'))}</button>`
-        : it.location === 'inventory' ? `<button type="button" class="pbtn main sell">${esc(ISO.t('mk_sell'))}</button><button type="button" class="pbtn gift">${esc(ISO.t('mk_gift'))}</button>` : '';
+      const acts = it.location === 'listing' ? `<button type="button" class="mbtn r unsell">${ic('rasti')}${esc(ISO.t('mk_unsell'))}</button>`
+        : it.location === 'inventory' ? `<button type="button" class="mbtn g sell">${ic('kolikot')}${esc(ISO.t('mk_sell'))}</button><button type="button" class="mbtn p gift">${ic('lahja')}${esc(ISO.t('mk_gift'))}</button>` : '';
       return itemRow(it, acts, st).replace(/<\/div>$/, `<div class="more" hidden></div></div>`);
     }).join('');
     for (const row of body.querySelectorAll('.it')) {
       const it = me.items.find(x => x.id === +row.dataset.id), more = row.querySelector('.more');
       const b = q => row.querySelector(q);
       if (b('.sell')) b('.sell').onclick = () => {
-        more.hidden = !more.hidden; more.innerHTML = `<input type="number" min="1" max="1000000" inputmode="numeric" placeholder="${esc(ISO.t('mk_price'))}" aria-label="${esc(ISO.t('mk_price'))}"><button type="button" class="pbtn main go">${esc(ISO.t('mk_sell_go'))}</button><span class="net"></span>`;
+        more.hidden = !more.hidden; more.innerHTML = `<input type="number" min="1" max="1000000" inputmode="numeric" placeholder="${esc(ISO.t('mk_price'))}" aria-label="${esc(ISO.t('mk_price'))}"><button type="button" class="mbtn g go">${ic('kolikot')}${esc(ISO.t('mk_sell_go'))}</button><span class="net"></span>`;
         const inp = more.querySelector('input'), net = more.querySelector('.net'); inp.focus();
         inp.oninput = () => { const p = Math.floor(+inp.value); net.textContent = p >= 1 && p <= 1000000 ? ISO.t('mk_net', { p: fmt(p), f: fmt(feeOf(p)), n: fmt(p - feeOf(p)) }) : ''; };
         more.querySelector('.go').onclick = () => { const p = Math.floor(+inp.value); if (!(p >= 1 && p <= 1000000)) { say(errText('bad_price'), true); return; } act({ h: 'mk_sell', item: it.id, price: p, ref: ref() }); };
       };
       if (b('.gift')) b('.gift').onclick = () => {
-        more.hidden = !more.hidden; more.innerHTML = `<input type="text" maxlength="16" placeholder="${esc(ISO.t('mk_gift_to'))}" aria-label="${esc(ISO.t('mk_gift_to'))}"><button type="button" class="pbtn main go">${esc(ISO.t('mk_gift_go'))}</button>`;
+        more.hidden = !more.hidden; more.innerHTML = `<input type="text" maxlength="16" placeholder="${esc(ISO.t('mk_gift_to'))}" aria-label="${esc(ISO.t('mk_gift_to'))}"><button type="button" class="mbtn p go">${ic('lahja')}${esc(ISO.t('mk_gift_go'))}</button>`;
         const inp = more.querySelector('input'); inp.focus();
         more.querySelector('.go').onclick = () => {
           const n = inp.value.trim(); if (!n) return;
           const r = '' + ref();   // sama viite vahvistukseen asti: tuplapainallus ei lahjoita kahdesti
           more.innerHTML = `<span class="warn">${esc(ISO.t('mk_gift_warn', { to: n }))}</span><span class="sub">${esc(it.name)} ${badge(it.rarity, it.serial, it.max)}</span>` +
-            `<button type="button" class="pbtn main ok">${esc(ISO.t('mk_gift_confirm'))}</button><button type="button" class="pbtn no">${esc(ISO.t('mk_cancel'))}</button>`;
+            `<button type="button" class="mbtn p ok">${ic('lahja')}${esc(ISO.t('mk_gift_confirm'))}</button><button type="button" class="mbtn s no">${ic('rasti')}${esc(ISO.t('mk_cancel'))}</button>`;
           more.querySelector('.ok').onclick = () => act({ h: 'mk_gift', item: it.id, to: n, ref: r });
           more.querySelector('.no').onclick = () => { more.hidden = true; };
         };
@@ -176,7 +209,7 @@
   }
   function renderHist() {
     if (!hist) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_loading'))}</div>`; return; }
-    if (!hist.length) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_none_hist'))}</div>`; return; }
+    if (!hist.length) { body.innerHTML = empty('mk_none_hist'); return; }
     body.innerHTML = hist.map(h => `<div class="hrow"><span><b>${esc(h.name)}</b> ${h.serial ? '#' + h.serial + (h.max ? '/' + h.max : '') : ''}<br>${esc(ISO.t(h.sold ? 'mk_h_sold' : 'mk_h_bought', { o: h.other }))} · ${esc(new Date(h.at).toLocaleDateString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</span>` +
       `<span class="price">${h.sold ? '+' + fmt(h.price - h.fee) : '−' + fmt(h.price)}</span></div>`).join('');
   }
@@ -190,9 +223,9 @@
     const q = flt.q.trim().toLowerCase();
     const shown = market.filter(l => (flt.rar === 'all' || l.rarity === flt.rar) && (!q || String(l.name).toLowerCase().includes(q)))
       .sort((a, b) => flt.sort === 'cheap' ? a.price - b.price : flt.sort === 'dear' ? b.price - a.price : b.id - a.id);
-    body.innerHTML = fee + filt + (shown.length ? shown.map(l => itemRow({ ...l, id: l.id }, l.mine ? `<button type="button" class="pbtn" disabled>${esc(ISO.t('mk_own'))}</button>`
-      : `<button type="button" class="pbtn buy">${esc(ISO.t('mk_buy'))}</button>`, `<span class="price">${esc(fmt(l.price))}</span><span>${esc(ISO.t('mk_seller', { n: l.seller }))}</span>`).replace(/<\/div>$/, `<div class="more" hidden></div></div>`)).join('')
-      : `<div class="empty">${esc(ISO.t('mk_none_market'))}</div>`);
+    body.innerHTML = fee + filt + (shown.length ? shown.map(l => itemRow({ ...l, id: l.id }, l.mine ? `<button type="button" class="mbtn s" disabled>${esc(ISO.t('mk_own'))}</button>`
+      : `<button type="button" class="mbtn c buy">${ic('osta')}${esc(ISO.t('mk_buy'))}</button>`, `<span class="price">${esc(fmt(l.price))}</span><span>${esc(ISO.t('mk_seller', { n: l.seller }))}</span>`).replace(/<\/div>$/, `<div class="more" hidden></div></div>`)).join('')
+      : empty('mk_none_market'));
     const fr = body.querySelector('.fr'), fs = body.querySelector('.fs'), fq = body.querySelector('.fq');
     fr.value = flt.rar; fs.value = flt.sort; fq.value = flt.q;
     fr.onchange = () => { flt.rar = fr.value; renderMarket(); }; fs.onchange = () => { flt.sort = fs.value; renderMarket(); };
@@ -203,7 +236,7 @@
         const r = '' + ref(), after = me ? me.coins - l.price : null;
         more.hidden = false;
         more.innerHTML = `<span class="net">${esc(ISO.t('mk_buy_what', { n: l.name, s: l.serial ? '#' + l.serial + (l.max ? '/' + l.max : '') : '', p: fmt(l.price), b: after == null ? '–' : fmt(after) }))}</span>` +
-          `<button type="button" class="pbtn buy ok"${after != null && after < 0 ? ' disabled' : ''}>${esc(ISO.t('mk_confirm_buy'))}</button><button type="button" class="pbtn no">${esc(ISO.t('mk_cancel'))}</button>`;
+          `<button type="button" class="mbtn c buy ok"${after != null && after < 0 ? ' disabled' : ''}>${esc(ISO.t('mk_confirm_buy'))}</button><button type="button" class="mbtn s no">${ic('rasti')}${esc(ISO.t('mk_cancel'))}</button>`;
         more.querySelector('.ok').onclick = () => { last.buy = l; act({ h: 'mk_buy', listing: l.id, ref: r }); };
         more.querySelector('.no').onclick = () => { more.hidden = true; };
       };
@@ -220,14 +253,14 @@
       <label class="w">${esc(ISO.t('adm_name'))}<input name="f_name" maxlength="60" autocomplete="off"></label>
       <label>${esc(ISO.t('adm_max'))}<input name="f_max" type="number" min="1" max="100000" value="50"></label>
       <label>${esc(ISO.t('adm_reason'))}<input name="f_reason" maxlength="200"></label>
-      <button type="submit" class="pbtn main">${esc(ISO.t('adm_create'))}</button></form>`;
+      <button type="submit" class="mbtn s">${ic('uusi')}${esc(ISO.t('adm_create'))}</button></form>`;
     h += `<h4>${esc(ISO.t('adm_types'))}</h4>`;
     if (!adm.defs.length) h += `<div class="empty">${esc(ISO.t('adm_none'))}</div>`;
     for (const d of adm.defs) {
       const st = d.releasedAt ? ISO.t('adm_released') : ISO.t('adm_draft');
-      const acts = (!d.releasedAt && can('item_release') ? `<button type="button" class="pbtn main rel">${esc(ISO.t('adm_release'))}</button>` : '') +
-        (d.releasedAt && can('item_issue') ? `<button type="button" class="pbtn main iss">${esc(ISO.t('adm_issue_to'))}</button>` : '') +
-        (can('item_remove') ? `<button type="button" class="pbtn cps">${esc(ISO.t('adm_copies'))}</button>` : '');
+      const acts = (!d.releasedAt && can('item_release') ? `<button type="button" class="mbtn s rel">${ic('julkaise')}${esc(ISO.t('adm_release'))}</button>` : '') +
+        (d.releasedAt && can('item_issue') ? `<button type="button" class="mbtn s iss">${ic('anna')}${esc(ISO.t('adm_issue_to'))}</button>` : '') +
+        (can('item_remove') ? `<button type="button" class="mbtn s cps">${ic('loki')}${esc(ISO.t('adm_copies'))}</button>` : '');
       h += itemRow({ id: d.id, def: d.id, name: d.name, rarity: d.rarity, serial: null, max: null }, acts,
         `<span>${esc(d.id)}</span><span>${esc(st)}</span><span>${esc(ISO.t('adm_issued', { n: d.issued + (d.maxEdition ? '/' + d.maxEdition : '') }))}</span>`).replace(/<\/div>$/, `<div class="more" hidden></div></div>`);
     }
@@ -235,7 +268,7 @@
       <label>${esc(ISO.t('adm_perm_player'))}<input name="p_name" maxlength="16" autocomplete="off"></label>
       <label>&nbsp;<select name="p_perm">${PERMS.map(p => `<option value="${p}">${esc(ISO.t('perm_' + p))}</option>`).join('')}</select></label>
       <label class="w">${esc(ISO.t('adm_reason10'))}<input name="p_reason" maxlength="200"></label>
-      <button type="submit" class="pbtn main">${esc(ISO.t('adm_perm_give'))}</button><button type="button" class="pbtn danger take">${esc(ISO.t('adm_perm_take'))}</button></form>`;
+      <button type="submit" class="mbtn s">${ic('kilpi')}${esc(ISO.t('adm_perm_give'))}</button><button type="button" class="mbtn r take">${ic('miinus')}${esc(ISO.t('adm_perm_take'))}</button></form>`;
     if (adm.audit) h += `<h4>${esc(ISO.t('adm_log'))}</h4>` + adm.audit.map(r => `<div class="log"><time>${esc(new Date(r.at).toLocaleString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</time><b>${esc(r.who)}</b> ${esc(r.action)}${r.def ? ' · ' + esc(r.def) : ''}${r.copy ? ' #' + r.copy : ''}${r.reason ? ' – ' + esc(r.reason) : ''}</div>`).join('');
     body.innerHTML = h;
     const nd = body.querySelector('form.nd'), F = (f, n) => f.querySelector(`[name=${n}]`);
@@ -252,9 +285,9 @@
       pm.onsubmit = e => { e.preventDefault(); go(false); }; pm.querySelector('.take').onclick = () => go(true); }
     for (const row of body.querySelectorAll('.it')) {
       const id = row.dataset.id, more = row.querySelector('.more'), q = s => row.querySelector(s);
-      if (q('.rel')) q('.rel').onclick = () => { more.hidden = false; more.innerHTML = `<input placeholder="${esc(ISO.t('adm_reason'))}" maxlength="200"><button type="button" class="pbtn main go">${esc(ISO.t('adm_release'))}</button>`;
+      if (q('.rel')) q('.rel').onclick = () => { more.hidden = false; more.innerHTML = `<input placeholder="${esc(ISO.t('adm_reason'))}" maxlength="200"><button type="button" class="mbtn s go">${ic('julkaise')}${esc(ISO.t('adm_release'))}</button>`;
         more.querySelector('.go').onclick = () => act({ h: 'adm_release', id, reason: more.querySelector('input').value.trim() }); };
-      if (q('.iss')) q('.iss').onclick = () => { more.hidden = false; more.innerHTML = `<input class="who" placeholder="${esc(ISO.t('adm_perm_player'))}" maxlength="16"><input class="why" placeholder="${esc(ISO.t('adm_reason10'))}" maxlength="200"><button type="button" class="pbtn main go">${esc(ISO.t('adm_issue_go'))}</button>`;
+      if (q('.iss')) q('.iss').onclick = () => { more.hidden = false; more.innerHTML = `<input class="who" placeholder="${esc(ISO.t('adm_perm_player'))}" maxlength="16"><input class="why" placeholder="${esc(ISO.t('adm_reason10'))}" maxlength="200"><button type="button" class="mbtn s go">${ic('anna')}${esc(ISO.t('adm_issue_go'))}</button>`;
         more.querySelector('.go').onclick = () => act({ h: 'adm_issue', def: id, to: more.querySelector('.who').value.trim(), reason: more.querySelector('.why').value.trim(), ref: ref() }); };
       if (q('.cps')) q('.cps').onclick = () => { more.hidden = false; more.innerHTML = `<div class="empty">${esc(ISO.t('mk_loading'))}</div>`; copiesFor = { id, more }; send({ h: 'adm_items', def: id }); };
     }
@@ -264,7 +297,7 @@
     if (!copiesFor || copiesFor.id !== pk.def) return; const more = copiesFor.more;
     if (!pk.list.length) { more.innerHTML = `<div class="empty">${esc(ISO.t('adm_no_copies'))}</div>`; return; }
     more.innerHTML = pk.list.map(c => `<div class="log" style="width:100%;display:flex;gap:6px;align-items:center"><span style="flex:1">#${c.serial ?? c.id} · ${esc(ISO.t('adm_owner', { n: c.owner }))} · ${esc(c.location)}</span>` +
-      `<button type="button" class="pbtn danger rm" data-id="${c.id}" style="height:28px;padding:0 8px;font-size:12px">${esc(ISO.t('adm_remove'))}</button></div>`).join('') +
+      `<button type="button" class="mbtn r rm" data-id="${c.id}">${ic('poista')}${esc(ISO.t('adm_remove'))}</button></div>`).join('') +
       `<input class="why" placeholder="${esc(ISO.t('adm_reason10'))}" maxlength="200" style="width:100%">`;
     for (const b of more.querySelectorAll('.rm')) b.onclick = () => {
       if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = ISO.t('adm_remove_sure'); return; }
@@ -272,8 +305,8 @@
     };
   }
   function render() {
-    for (const b of win.querySelectorAll('.tabs button')) { b.setAttribute('aria-pressed', b.dataset.t === tab); b.classList.toggle('main', b.dataset.t === tab); }
-    $('.tabs [data-t=admin]').hidden = !(me && me.perms && me.perms.length);
+    for (const b of win.querySelectorAll('.tabs button')) { b.setAttribute('aria-pressed', b.dataset.t === tab); b.classList.toggle('on', b.dataset.t === tab); }
+    $('.tabs [data-t=admin]').hidden = !(me && me.perms && me.perms.length); $('.tabs').classList.toggle('n5', !$('.tabs [data-t=admin]').hidden);
     if (tab === 'mine') renderMine(false); else if (tab === 'listings') renderMine(true); else if (tab === 'market') renderMarket(); else if (tab === 'hist') renderHist(); else renderAdmin();
   }
   const last = {};

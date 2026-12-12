@@ -32,7 +32,7 @@ async def main():
             ok(r[0] and r[1] and r[2], f'kolikkonappi vasemmalla pelaajamäärän alla {r}')
             await A.tap('#mkBtn'); await A.wait_for_selector('#mkWin:not([hidden])')
             ok(await A.is_hidden('#mkWin .tabs [data-t=admin]'), 'pelaajalla ei ylläpitovälilehteä')
-            ok(await A.evaluate("document.querySelector('#mkWin .tabs [data-t=market]').classList.contains('main')"), 'kauppa aukeaa ensin')
+            ok(await A.evaluate("document.querySelector('#mkWin .tabs [data-t=market]').classList.contains('on')"), 'kauppa aukeaa ensin')
             await A.tap('#mkWin .tabs [data-t=mine]'); await A.wait_for_timeout(400)
             ok('esineitä' in (await A.inner_text('#mkWin .body')), 'tyhjä esinelista')
             # ylläpito: uusi LTD, julkaisu, anna Aalle
@@ -56,6 +56,7 @@ async def main():
             ok(await A.evaluate("(()=>{const r=document.querySelector('#mkWin').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()"), 'ikkuna mahtuu puhelimen näytölle')
             # myynti 80
             await A.tap('#mkWin .it .sell'); await A.fill('#mkWin .it .more input', '80')
+            await A.screenshot(path=str(ROOT / 'shots' / 'market_sell.png'))
             ok('palkkio 4' in await A.inner_text('#mkWin .it .more .net') and 'saat 76' in await A.inner_text('#mkWin .it .more .net'), 'nettosumma näkyy ennen myyntiä')
             await A.tap('#mkWin .it .more .go')
             await A.wait_for_function("ISO.market.me.items.some(i=>i.location==='listing')", timeout=5000); ok(True, 'myynnissä')
@@ -64,7 +65,7 @@ async def main():
             ok(f'Aa{T}' in await B.inner_text('#mkWin .body') and '80' in await B.inner_text('#mkWin .body'), 'kaupassa myyjä ja hinta')
             await B.select_option('#mkWin .flt .fr', 'rare'); ok(await B.evaluate("!document.querySelector('#mkWin .it .buy')"), 'suodatin RARE piilottaa LTD:n')
             await B.select_option('#mkWin .flt .fr', 'ltd'); await B.wait_for_selector('#mkWin .it .buy')
-            await B.click('#mkWin .it .buy'); t = await B.inner_text('#mkWin .it .more'); ok('80' in t and '#1/5' in t and '20' in t, f'vahvistus: esine, sarjanumero, hinta, saldo jälkeen {t!r}')
+            await B.click('#mkWin .it .buy'); t = await B.inner_text('#mkWin .it .more'); await B.screenshot(path=str(ROOT / 'shots' / 'market_buy.png')); ok('80' in t and '#1/5' in t and '20' in t, f'vahvistus: esine, sarjanumero, hinta, saldo jälkeen {t!r}')
             await B.click('#mkWin .it .more .ok'); await B.wait_for_function("document.querySelector('#mkBtn .n').textContent==='20'", timeout=5000); ok(True, 'ostajalle jää 20')
             await A.wait_for_function("document.querySelector('#mkBtn .n').textContent==='176'", timeout=5000); ok(True, 'myyjä saa 76 (palkkio 4)')
             # A: myynnin peruminen ja lahja
@@ -82,7 +83,11 @@ async def main():
             await A.tap('#mkWin .tabs [data-t=hist]'); await A.wait_for_function("document.querySelector('#mkWin .body').textContent.includes('+76')", timeout=5000); ok(True, 'historia: myyty, +76')
             await B.click('#mkWin .tabs [data-t=mine]'); await B.wait_for_selector('#mkWin .it .sell');
             ok(all(not e for e in (me + ae + be)), f'ei JS-virheitä {me+ae+be}')
+            await A.tap('#mkWin .tabs [data-t=mine]'); await A.wait_for_timeout(500)
+            await A.screenshot(path=str(ROOT / 'shots' / 'market_mobile_omat.png'))
+            await A.tap('#mkWin .tabs [data-t=hist]'); await A.wait_for_timeout(500)
             await A.screenshot(path=str(ROOT / 'shots' / 'market_mobile.png'))
+            await B.click('#mkWin .tabs [data-t=market]'); await B.wait_for_timeout(600); await B.screenshot(path=str(ROOT / 'shots' / 'market_desktop.png'))
             await M.screenshot(path=str(ROOT / 'shots' / 'market_admin.png'))
             await b.close()
     finally: srv.terminate()
