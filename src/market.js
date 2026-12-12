@@ -506,7 +506,8 @@
     const hl = pk.hist.map(h => `<div class="hl"><span>${esc(ISO.t('hk_' + h.kind, { f: h.from || 'Pixeltown', t: h.to || '', p: h.price != null ? fmt(h.price) : '' }))}</span><time>${esc(dfmt(h.at, true))}</time></div>`).join('');
     const coin = `<img src="${MI}kolikko.png" alt="" aria-hidden="true">`, num = v => v == null ? none : esc(fmt(v));
     let val = '';
-    if (!V || V.status === 'none' || it.rarity === 'common') val = `<div class="na">${esc(ISO.t('v_common'))}</div>`;
+    if (!V) val = '';   // vanha palvelin ilman arvoja: ei arvo-osiota
+    else if (V.status === 'none' || it.rarity === 'common') val = `<div class="na">${esc(ISO.t('v_common'))}</div>`;
     else {
       const chg = rangeChange(V, vr), dc = dirOf(chg);
       val += V.value != null
