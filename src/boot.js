@@ -10,10 +10,15 @@
 
   const D = 'assets/ui/boot/', SW = 1672, SH = 941;   // taustakuvan koko
   const css = `
-  #boot{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:linear-gradient(#141a5c 0%,#24237a 40%,#2a2056 60%,#1b1838 100%);
+  #boot{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:linear-gradient(#131a5a 0%,#1f2474 35%,#2a2160 62%,#1a1736 100%);
     font-family:'Ubuntu',system-ui,sans-serif;color:#fff;transition:opacity .35s ease;user-select:none;-webkit-user-select:none}
   #boot.out{opacity:0;pointer-events:none}
-  #boot .scene{position:absolute;background:url(${D}tausta.jpg) center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 90%,transparent)}
+  #boot::before{content:'';position:absolute;inset:-40px;background:url(${D}tausta.jpg) center/cover;filter:blur(22px) brightness(.55) saturate(1.1)}
+  #boot.port::before{filter:blur(28px) brightness(.42) saturate(1.15)}
+  #boot .scene{position:absolute;background:url(${D}tausta.jpg) center/100% 100% no-repeat;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+  #boot.port .scene{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent)}
   #boot .logo{position:absolute;transform:translate(-50%,-50%);display:block;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(5,8,40,.45))}
   #boot .bar{position:absolute;transform:translate(-50%,-50%);aspect-ratio:2153/442;background:url(${D}palkki.png) center/100% 100% no-repeat}
   #boot .txt,#boot .pct{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-weight:700;line-height:1;
@@ -36,24 +41,27 @@
 
   // asettelu: vaakanäytöllä kuva täyttää ruudun ja logo ja palkki ovat kuvan omilla paikoillaan;
   // pystynäytöllä hahmot mahtuvat leveyteen, logo nousee taivaalle ja palkki laskee alas
+  // Asettelu kuten mallikuvassa: koko kohtaus näkyy rajaamatta, logo ja palkki kohtauksen omilla paikoillaan.
+  // Vaakanäytöllä kohtaus mahtuu kokonaan ruutuun (sivuille sumea jatke); pystynäytöllä kohtaus on koko leveydellä,
+  // logo nousee sen yläpuolelle taivaalle ja palkki pysyy lattialla isompana, jotta teksti on luettava.
   function layout() {
-    const W = innerWidth, H = innerHeight;
-    const s = Math.min(Math.max(W / SW, H / SH), W / 820), w = SW * s, h = SH * s, left = (W - w) / 2;
+    const W = innerWidth, H = innerHeight, port = W / H < 1.15;
+    const s = port ? W / 1250 : Math.min(W / SW, H / SH), w = SW * s, h = SH * s, left = (W - w) / 2;
     let top, lw, ly, bw, by;
-    if (h >= H - 40) {   // vaaka: kuva täyttää ruudun, logo ja palkki kuvan omilla paikoilla
-      top = (H - h) / 2; lw = Math.min(735 * s, W * 0.86); ly = Math.max(lw * 0.21 + 6, top + 165 * s);
-      bw = Math.min(1040 * s, W * 0.94); by = Math.min(top + 772 * s, H - bw * 442 / 2153 / 2 - 8);
-    } else {             // pysty: logo taivaalle, hahmot keskelle, palkki alle
-      lw = Math.min(W * 0.86, 520); bw = Math.min(W * 0.92, 560);
-      const lh = lw * 418 / 1000, bh = bw * 442 / 2153, gap = Math.min(40, H * 0.04);
-      const group = lh + gap + h * 0.72 + bh * 0.55, y0 = Math.max(8, (H - group) / 2);   // logo, kohtaus ja palkki yhtenä ryhmänä keskelle
-      ly = y0 + lh / 2; top = y0 + lh + gap - h * 0.12; by = Math.min(top + h * 0.84, H - 8 - bh / 2);
+    if (!port) {
+      top = (H - h) / 2; lw = 735 * s; ly = top + 165 * s; bw = 1040 * s; by = top + 772 * s;
+    } else {
+      lw = Math.min(W * 0.84, 560); bw = Math.min(W * 0.92, 600);
+      const lh = lw * 748 / 1791, bh = bw * 442 / 2153, vis = h * 0.8;           // kohtauksesta näkyvissä 10–90 %
+      const g = Math.min(56, Math.max(10, (H - (lh + vis + bh)) / 5)), y0 = Math.max(8, (H - (lh + vis + bh + 2 * g)) / 2);
+      ly = y0 + lh / 2; top = y0 + lh + g - h * 0.1; by = top + h * 0.9 + g + bh / 2;
     }
     Object.assign(scene.style, { left: left + 'px', top: top + 'px', width: w + 'px', height: h + 'px' });
+    root.classList.toggle('port', port);
     Object.assign(logo.style, { width: lw + 'px', left: W / 2 + 'px', top: ly + 'px' });
     Object.assign(bar.style, { width: bw + 'px', left: W / 2 + 'px', top: by + 'px' });
     const bh = bw * 442 / 2153;
-    txt.style.fontSize = Math.max(13, bh * 0.2) + 'px'; pct.style.fontSize = Math.max(12, bh * 0.165) + 'px'; fill.style.fontSize = bh * 0.08 + 'px';
+    txt.style.fontSize = Math.max(12, bh * 0.2) + 'px'; pct.style.fontSize = Math.max(11, bh * 0.165) + 'px'; fill.style.fontSize = bh * 0.08 + 'px';
   }
   layout(); addEventListener('resize', layout);
 
