@@ -40,14 +40,14 @@
   function show(name, note) {
     screen = name; root.hidden = false; root.setAttribute('aria-label', ISO.t(name === 'login' ? 'a_dlg_login' : 'a_dlg_register')); const t = ISO.t;
     root.innerHTML = name === 'login' ? `<form class="card" novalidate>
-        <h1>SNOWSTORM</h1><h2>${t('a_login_title')}</h2>
+        <h1>PIXELTOWN</h1><h2>${t('a_login_title')}</h2>
         <label for="a-email">${t('a_email')}</label><input id="a-email" name="email" type="email" autocomplete="email" maxlength="120" required>
         <label for="a-pass">${t('a_pass')}</label><input id="a-pass" name="pass" type="password" autocomplete="current-password" required>
         <label class="row"><input name="remember" type="checkbox" checked> ${t('a_remember')}</label>
         <button class="main" type="submit">${t('a_login_btn')}</button><div class="msg" role="alert"></div>
         <p class="switch">${t('a_no_account')} <button type="button" data-to="register">${t('a_to_register')}</button></p></form>`
       : `<form class="card" novalidate>
-        <h1>SNOWSTORM</h1><h2>${t('a_register_title')}</h2>
+        <h1>PIXELTOWN</h1><h2>${t('a_register_title')}</h2>
         <label for="a-name">${t('a_name')}</label><input id="a-name" name="name" type="text" autocomplete="username" maxlength="16" required>
         <label for="a-email">${t('a_email')}</label><input id="a-email" name="email" type="email" autocomplete="email" maxlength="120" required>
         <label for="a-pass">${t('a_pass')}</label><input id="a-pass" name="pass" type="password" autocomplete="new-password" required>
@@ -115,7 +115,7 @@
   async function start() {
     const t = memToken || tab.get() || store.get(TOKEN);
     if (!t) { show('login'); return; }
-    screen = 'resume'; root.hidden = false; root.innerHTML = '<div class="card"><h1>SNOWSTORM</h1><h2>' + ISO.t('a_logging_in') + '</h2></div>';
+    screen = 'resume'; root.hidden = false; root.innerHTML = '<div class="card"><h1>PIXELTOWN</h1><h2>' + ISO.t('a_logging_in') + '</h2></div>';
     try { enter(await ISO.net.resume(t)); }
     catch (e) {
       if (e.message === 'session_expired') { if (tab.get() === t) tab.del(); if (store.get(TOKEN) === t) store.del(TOKEN); if (memToken === t) memToken = null; }
