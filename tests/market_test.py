@@ -65,7 +65,7 @@ async def main():
             await B.wait_for_selector('#mkWin .it .buy', timeout=5000); ok(True, 'ilmoitus ilmestyi ostajalle ilman päivitystä')
             # esinekortti
             await B.click('#mkWin .it .pic'); await B.wait_for_selector('#mkCard:not([hidden]) .kv', timeout=5000)
-            ct = await B.inner_text('#mkCard'); ok(f'Aa{T}' in ct and 'Myynnissä 80' in ct and 'Pixeltown → ' in ct and 'arvioita' in ct, f'esinekortti: omistaja, sijainti, historia {ct[:200]!r}')
+            ct = await B.inner_text('#mkCard'); ok(f'Aa{T}' in ct and 'Myynnissä 80' in ct and 'Pixeltown → ' in ct and 'Myyjän pyyntö' in ct and 'Ei riittävästi kauppatietoja' in ct, f'esinekortti: omistaja, sijainti, historia {ct[:200]!r}')
             await B.screenshot(path=str(ROOT / 'shots' / 'market_card.png')); await B.click('#mkCard .x'); ok(await B.is_hidden('#mkCard'), 'kortti sulkeutuu')
             # B ostaa (kaksoisvarmistus)
             ok(f'Aa{T}' in await B.inner_text('#mkWin .body') and '80' in await B.inner_text('#mkWin .body'), 'kaupassa myyjä ja hinta')

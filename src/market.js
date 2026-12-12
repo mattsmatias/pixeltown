@@ -13,6 +13,18 @@
   'use strict';
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
   Object.assign(ISO.T.fi, {
+    v_value: 'Markkina-arvo', v_ask: 'Myyjän pyyntö', v_last: 'Viimeisin kauppahinta', v_low: 'Halvin myynti-ilmoitus', v_high: 'Korkein hyväksytty kauppa',
+    v_count: 'Toteutuneet kaupat', v_count_n: '{n}', v_count_x: '{n} (+{x} ei mukana)', v_updated: 'Arvio päivitetty', v_edition: 'Painos', v_existing: 'Olemassa nyt', v_serial: 'Tämä kappale',
+    v_none: 'Ei riittävästi kauppatietoja', v_none_more: '{t}/{mt} kauppaa ja {p}/{mp} ostaja–myyjä-paria viimeisen {d} päivän aikana.',
+    v_stale: 'Vanhentunut', v_stale_more: 'Tuoreita kauppoja ei ole tarpeeksi: näytetään viimeisin tunnettu arvio.',
+    v_common: 'Tavallisella esineellä ei ole markkina-arvoa.', v_r7: '7 pv', v_r30: '30 pv', v_r90: '90 pv', v_rall: 'Kaikki',
+    v_nochange: 'ei vertailuarvoa', v_chart_none: 'Arvokäyrä tulee näkyviin, kun arvio on muodostunut.',
+    v_basis: 'Arvo on {d} päivän hyväksyttyjen kauppojen mediaani (vähintään {mt} kauppaa ja {mp} paria). Ilmoitukset, lahjat ja ylläpidon jaot eivät vaikuta.',
+    v_row: 'Arvo {v}', v_row_none: 'Arvo: ei tietoja', v_chart: 'Arvokäyrä', v_tip: '{v} · {d}',
+    adm_review: 'Kauppojen tarkistus', adm_trades: 'Viimeisimmät kaupat', adm_flags: 'Merkityt kaupat', adm_flag_test: 'Testikauppa', adm_flag_manip: 'Manipulointi',
+    adm_flag_go: 'Merkitse', adm_no_flags: 'Ei merkintöjä.', adm_counted: 'mukana arvossa', adm_left_out: 'ei mukana arvossa', perm_market_review: 'Tarkista kaupat',
+    fk_self_trade: 'Sama tili', fk_roundtrip: 'Edestakainen kauppa', fk_wash_cycle: 'Toistuva myynti', fk_pair_repeat: 'Toistuva pari', fk_pair_network: 'Tiliverkosto',
+    fk_coin_funnel: 'Kolikoiden siirto', fk_price_outlier: 'Poikkeava hinta', fk_test: 'Testikauppa', fk_manipulation: 'Manipulointi',
     mk_coins: 'Kolikot', mk_open: 'Esineet ja kauppa', mk_tab_mine: 'Omat', mk_tab_market: 'Kauppa', mk_tab_admin: 'Ylläpito', mk_close: 'Sulje',
     mk_balance: '{n} kolikkoa', mk_none_items: 'Sinulla ei ole vielä esineitä.', mk_none_market: 'Kaupassa ei ole nyt mitään myynnissä.',
     mk_sell: 'Myy', mk_price: 'Hinta', mk_sell_go: 'Laita myyntiin', mk_unsell: 'Peru myynti', mk_gift: 'Lahjoita', mk_gift_to: 'Pelaajan nimi', mk_gift_go: 'Lahjoita',
@@ -46,6 +58,18 @@
     mk_h_sold: 'Myit {o}:lle', mk_h_bought: 'Ostit {o}:lta', mk_h_got: 'sait {n}', adm_reason10: 'Syy (vähintään 10 merkkiä)',
   });
   Object.assign(ISO.T.en, {
+    v_value: 'Market value', v_ask: 'Asking price', v_last: 'Last sale price', v_low: 'Cheapest listing', v_high: 'Highest accepted sale',
+    v_count: 'Completed sales', v_count_n: '{n}', v_count_x: '{n} (+{x} not counted)', v_updated: 'Estimate updated', v_edition: 'Edition', v_existing: 'Existing now', v_serial: 'This copy',
+    v_none: 'Not enough trade data', v_none_more: '{t}/{mt} sales and {p}/{mp} buyer–seller pairs in the last {d} days.',
+    v_stale: 'Outdated', v_stale_more: 'Not enough recent sales: showing the last known estimate.',
+    v_common: 'Common items have no market value.', v_r7: '7 d', v_r30: '30 d', v_r90: '90 d', v_rall: 'All',
+    v_nochange: 'no comparison', v_chart_none: 'The value curve appears once an estimate exists.',
+    v_basis: 'The value is the median of accepted sales in the last {d} days (at least {mt} sales and {mp} pairs). Listings, gifts and staff issues do not count.',
+    v_row: 'Value {v}', v_row_none: 'Value: no data', v_chart: 'Value curve', v_tip: '{v} · {d}',
+    adm_review: 'Trade review', adm_trades: 'Latest sales', adm_flags: 'Flagged sales', adm_flag_test: 'Test sale', adm_flag_manip: 'Manipulation',
+    adm_flag_go: 'Flag', adm_no_flags: 'No flags.', adm_counted: 'counted in value', adm_left_out: 'left out of value', perm_market_review: 'Review trades',
+    fk_self_trade: 'Same account', fk_roundtrip: 'Round trip', fk_wash_cycle: 'Repeated resale', fk_pair_repeat: 'Repeated pair', fk_pair_network: 'Account network',
+    fk_coin_funnel: 'Coin funnelling', fk_price_outlier: 'Unusual price', fk_test: 'Test sale', fk_manipulation: 'Manipulation',
     mk_coins: 'Coins', mk_open: 'Items and market', mk_tab_mine: 'Mine', mk_tab_market: 'Market', mk_tab_admin: 'Admin', mk_close: 'Close',
     mk_balance: '{n} coins', mk_none_items: "You don't have any items yet.", mk_none_market: 'Nothing is for sale right now.',
     mk_sell: 'Sell', mk_price: 'Price', mk_sell_go: 'Put on sale', mk_unsell: 'Cancel sale', mk_gift: 'Gift', mk_gift_to: 'Player name', mk_gift_go: 'Gift',
@@ -78,7 +102,7 @@
     hk_issue: 'Pixeltown → {t}', hk_gift: 'Gift {f} → {t}', hk_trade: 'Trade {f} → {t} ({p})', hk_admin: 'Admin {f} → {t}', hk_remove: 'Removed ({f})',
     mk_h_sold: 'Sold to {o}', mk_h_bought: 'Bought from {o}', mk_h_got: 'you got {n}', adm_reason10: 'Reason (at least 10 characters)',
   });
-  const PERMS = ['item_define', 'item_release', 'item_issue', 'item_transfer', 'item_remove', 'audit_read', 'staff_admin'];
+  const PERMS = ['item_define', 'item_release', 'item_issue', 'item_transfer', 'item_remove', 'audit_read', 'staff_admin', 'market_review'];
   const errText = c => ISO.has('me_' + c) ? ISO.t('me_' + c) : ISO.t('me_error');
   const ref = () => { try { return crypto.randomUUID().replace(/-/g, ''); } catch (e) { return Array.from({ length: 24 }, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.random() * 36 | 0]).join(''); } };
   const feeOf = p => Math.floor(p * ((me && me.eco && me.eco.feePct) || 0) / 100);   // sama laskutapa kuin palvelimella (pyöristys alas)
@@ -231,7 +255,24 @@
     #mkWin .sec .more input{min-width:0;width:100%}
     #mkWin .empty.big{padding:40px 8px 140px;font-size:16px;text-shadow:none}
     #mkCard{background:var(--area)}#mkCard .top{border-bottom:2px solid var(--bd)}#mkCard .big{background:#0F2238}`;
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css + css2 }));
+  const css3 = `
+    #mkWin .it .mv{display:inline-flex;align-items:center;gap:4px;width:100%;color:var(--mut);white-space:nowrap;overflow:hidden}
+    #mkWin .it .mv svg{flex:none;width:44px;height:14px}#mkWin .it .mv b{font-weight:700;color:var(--txt)}
+    #mkWin .up{color:#5FD36A!important}#mkWin .dn{color:#FF7A6E!important}#mkWin .fl{color:#9DB3CB!important}
+    #mkWin .ptag{flex-direction:column;align-items:flex-end;line-height:1.05}#mkWin .ptag small{font-size:10px;font-weight:400;color:var(--mut)}
+    #mkCard .val{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:8px 0 4px}
+    #mkCard .val .big2{display:flex;align-items:center;gap:6px;font-size:24px;font-weight:700;color:var(--gold)}#mkCard .val .big2 img{width:22px;height:22px;image-rendering:pixelated}
+    #mkCard .val .chg{font-size:14px;font-weight:700}#mkCard .val .lbl{width:100%;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+    #mkCard .chip2{font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;background:#3a3f4a;color:#E6EEF7}
+    #mkCard .na{padding:10px;border:1px dashed var(--bd);border-radius:6px;color:var(--mut);font-size:13px;margin:8px 0}#mkCard .na b{display:block;color:var(--txt);margin-bottom:2px}
+    #mkCard .rng{display:flex;gap:4px;margin:6px 0}#mkCard .rng button{flex:1;height:28px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--txt);font:700 12px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
+    #mkCard .rng button.on{background:var(--act);border-color:var(--act);color:#06213a}
+    #mkCard .chart{position:relative;height:150px;border:1px solid var(--bd);border-radius:6px;background:#0F2238;touch-action:pan-y;user-select:none}
+    #mkCard .chart svg{display:block;width:100%;height:100%}#mkCard .chart .tip{position:absolute;top:4px;transform:translateX(-50%);padding:3px 6px;border-radius:4px;background:#06213a;border:1px solid var(--bd);font-size:11px;white-space:nowrap;pointer-events:none}
+    #mkWin .sec h5.sh{margin:8px 0 4px;font-size:12px;color:var(--mut)}#mkWin .log.tr .more{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;width:100%}#mkWin .log.tr .more[hidden]{display:none}#mkWin .log.tr .more input{flex:1;min-width:120px}
+    #mkCard .chgs{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--mut);margin-bottom:4px}#mkCard .chgs b{font-weight:700}
+    #mkCard .kv{grid-template-columns:minmax(0,1fr) auto}#mkCard .kv b{white-space:nowrap}#mkCard .kv .g{color:var(--gold)}`;
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css + css2 + css3 }));
 
   const btn = Object.assign(document.createElement('button'), { type: 'button', id: 'mkBtn', className: 'pbtn' });
   btn.innerHTML = '<img class="coin" src="assets/ui/market/kolikko.png" alt="" aria-hidden="true"><span class="n">–</span>';
@@ -243,7 +284,7 @@
     <div class="panel" style="position:relative"><div class="msg" role="status"></div><div class="body"></div><div id="mkCard" hidden></div></div>`;
   document.body.appendChild(win);
   const $ = q => win.querySelector(q), body = $('.body');
-  let me = null, market = null, adm = null, hist = null, tab = 'market', busy = false, sel = 0; const flt = { rar: 'all', q: '', sort: 'new' };
+  let me = null, market = null, adm = null, hist = null, values = {}, vr = '30', cardPk = null, tab = 'market', busy = false, sel = 0; const flt = { rar: 'all', q: '', sort: 'new' };
 
   btn.hidden = true; document.body.appendChild(btn);   // vasemmassa yläkulmassa huoneen pelaajamäärän alla
   function texts() {
@@ -258,6 +299,23 @@
   // nappi spritearkin tyyliin: väri (g vihreä, r punainen, p violetti, c syaani, s sininen) + kuvake + teksti
   const ic = n => `<img src="${MI}${n}.png" alt="" aria-hidden="true">`;
   const priceTag = p => `<span class="ptag"><img src="${MI}kolikko.png" alt="" aria-hidden="true">${esc(fmt(p))}</span>`;
+  const askTag = p => `<span class="ptag"><small>${esc(ISO.t('v_ask'))}</small><span style="display:inline-flex;align-items:center;gap:4px"><img src="${MI}kolikko.png" alt="" aria-hidden="true">${esc(fmt(p))}</span></span>`;
+  const dirOf = pct => pct == null ? 'fl' : pct > 0 ? 'up' : pct < 0 ? 'dn' : 'fl';
+  const pctTxt = pct => pct == null ? '' : (pct > 0 ? '▲ +' : pct < 0 ? '▼ ' : '■ ') + String(pct).replace('.', ISO.LANG === 'fi' ? ',' : '.') + ' %';
+  // pieni arvokäyrä kauppariville (arvot palvelimelta; ei keksittyjä pisteitä)
+  function spark(arr, cls) {
+    const col = { up: '#5FD36A', dn: '#FF7A6E', fl: '#9DB3CB' }[cls];
+    if (!arr || arr.length < 2) return `<svg viewBox="0 0 44 14" aria-hidden="true"><line x1="1" y1="7" x2="43" y2="7" stroke="#55708f" stroke-width="1.5" stroke-dasharray="3 3"/></svg>`;
+    const lo = Math.min(...arr), hi = Math.max(...arr), sp = hi - lo || 1;
+    const pts = arr.map((v, i) => `${(1 + i * 42 / (arr.length - 1)).toFixed(1)},${(12 - (v - lo) * 10 / sp).toFixed(1)}`).join(' ');
+    return `<svg viewBox="0 0 44 14" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  }
+  function valueLine(def, rarity) {
+    if (rarity === 'common') return '';
+    const v = values[def]; if (!v || v.value == null) return `<span class="mv">${spark(null)}${esc(ISO.t('v_row_none'))}</span>`;
+    const d = v.status === 'stale' ? 'fl' : dirOf(v.pct30);
+    return `<span class="mv" title="${esc(ISO.t('v_value'))}">${spark(v.spark, d)}<span>${esc(ISO.t('v_row', { v: '' }))}<b>${esc(fmt(v.value))}</b></span>${v.status === 'stale' ? `<span class="fl">· ${esc(ISO.t('v_stale'))}</span>` : v.pct30 != null ? `<span class="${d}">${esc(pctTxt(v.pct30))}</span>` : ''}</span>`;
+  }
   const empty = key => `<div class="empty big"><img src="${MI}laatikko_iso.png" alt="" aria-hidden="true"><span>${esc(ISO.t(key))}</span></div>`;
   function itemRow(it, actions, more) {
     const pic = picUrl(it.def);
@@ -283,7 +341,7 @@
         : it.location === 'inventory' ? `<button type="button" class="mbtn g sell">${ic('kolikot')}${esc(ISO.t('mk_sell'))}</button><button type="button" class="mbtn p gift">${ic('lahja')}${esc(ISO.t('mk_gift'))}</button>` : '';
       return itemRow(it, acts, st).replace(/<\/div>$/, `<div class="more" hidden></div></div>`);
     }).join('');
-    for (const t of body.querySelectorAll('.tile')) t.onclick = () => { sel = +t.dataset.id; renderMine(false); };
+    for (const t of body.querySelectorAll('.tile')) t.onclick = () => { sel = +t.dataset.id; render(); };   // render() kytkee myös kortin avauksen
     for (const row of body.querySelectorAll('.it')) {
       const it = me.items.find(x => x.id === +row.dataset.id), more = row.querySelector('.more');
       const b = q => row.querySelector(q);
@@ -333,8 +391,8 @@
     const q = flt.q.trim().toLowerCase();
     const shown = market.filter(l => (flt.rar === 'all' || l.rarity === flt.rar) && (!q || String(l.name).toLowerCase().includes(q)))
       .sort((a, b) => flt.sort === 'cheap' ? a.price - b.price : flt.sort === 'dear' ? b.price - a.price : b.id - a.id);
-    body.innerHTML = filt + fee + (shown.length ? shown.map(l => itemRow({ ...l, id: l.id }, priceTag(l.price) + (l.mine ? `<button type="button" class="mbtn s" disabled>${esc(ISO.t('mk_own'))}</button>`
-      : `<button type="button" class="mbtn c buy">${ic('osta')}${esc(ISO.t('mk_buy'))}</button>`), `<span class="who">${esc(ISO.t('mk_seller', { n: l.seller }))}</span>`).replace(/<\/div>$/, `<div class="more" hidden></div></div>`)).join('')
+    body.innerHTML = filt + fee + (shown.length ? shown.map(l => itemRow({ ...l, id: l.id }, askTag(l.price) + (l.mine ? `<button type="button" class="mbtn s" disabled>${esc(ISO.t('mk_own'))}</button>`
+      : `<button type="button" class="mbtn c buy">${ic('osta')}${esc(ISO.t('mk_buy'))}</button>`), `<span class="who">${esc(ISO.t('mk_seller', { n: l.seller }))}</span>` + valueLine(l.def, l.rarity)).replace(/<\/div>$/, `<div class="more" hidden></div></div>`)).join('')
       : empty('mk_none_market'));
     const fr = body.querySelector('.fr'), fs = body.querySelector('.fs'), fq = body.querySelector('.fq');
     fr.value = flt.rar; fs.value = flt.sort; fq.value = flt.q;
@@ -381,6 +439,15 @@
       <label>&nbsp;<select name="p_perm">${PERMS.map(p => `<option value="${p}">${esc(ISO.t('perm_' + p))}</option>`).join('')}</select></label>
       <label class="w">${esc(ISO.t('adm_reason10'))}<input name="p_reason" maxlength="200"></label>
       <button type="submit" class="mbtn s">${ic('kilpi')}${esc(ISO.t('adm_perm_give'))}</button><button type="button" class="mbtn r take">${ic('miinus')}${esc(ISO.t('adm_perm_take'))}</button></form></section>`;
+    if (adm.trades) {
+      const fl = adm.flags || [], when = t => new Date(t).toLocaleDateString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB');
+      h += `<section class="sec"><h4>${esc(ISO.t('adm_review'))}</h4><h5 class="sh">${esc(ISO.t('adm_flags'))}</h5><div class="logs">` +
+        (fl.length ? fl.map(f => `<div class="log"><time>${esc(when(f.at))}</time><b>${esc(ISO.t('fk_' + f.kind))}</b> ${esc(f.name)}${f.serial ? ' #' + f.serial : ''} · ${esc(fmt(f.price))} · ` +
+          `<span class="${f.excluded ? 'dn' : 'fl'}">${esc(ISO.t(f.excluded ? 'adm_left_out' : 'adm_counted'))}</span><br><span class="fl">${esc(f.note)}${f.by ? ' (' + esc(f.by) + ')' : ''}</span></div>`).join('')
+          : `<div class="log">${esc(ISO.t('adm_no_flags'))}</div>`) + `</div>` +
+        `<h5 class="sh">${esc(ISO.t('adm_trades'))}</h5><div class="logs">` + adm.trades.map(t => `<div class="log tr" data-l="${t.listing}"><time>${esc(when(t.at))}</time><b>${esc(t.name)}${t.serial ? ' #' + t.serial : ''}</b> ${esc(fmt(t.price))} · ${esc(t.seller)} → ${esc(t.buyer)}` +
+          (can('market_review') ? ` <button type="button" class="mbtn s fg" style="height:24px;min-height:24px;padding:0 6px">${esc(ISO.t('adm_flag_go'))}</button><div class="more" hidden></div>` : '') + `</div>`).join('') + `</div></section>`;
+    }
     if (adm.audit) h += `<section class="sec"><h4>${esc(ISO.t('adm_log'))}</h4><div class="logs">` + adm.audit.map(r => `<div class="log"><time>${esc(new Date(r.at).toLocaleString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</time><b>${esc(r.who)}</b> ${esc(r.action)}${r.def ? ' · ' + esc(r.def) : ''}${r.copy ? ' #' + r.copy : ''}${r.reason ? ' – ' + esc(r.reason) : ''}</div>`).join('') + '</div></section>';
     body.innerHTML = h;
     const nd = body.querySelector('form.nd'), F = (f, n) => f.querySelector(`[name=${n}]`);
@@ -395,6 +462,10 @@
     const pm = body.querySelector('form.pm');
     if (pm) { const go = off => act({ h: 'adm_grant', name: F(pm, 'p_name').value.trim(), perm: F(pm, 'p_perm').value, reason: F(pm, 'p_reason').value.trim(), off });
       pm.onsubmit = e => { e.preventDefault(); go(false); }; pm.querySelector('.take').onclick = () => go(true); }
+    for (const row of body.querySelectorAll('.log.tr')) { const b = row.querySelector('.fg'), more = row.querySelector('.more'); if (!b) continue;
+      b.onclick = () => { more.hidden = !more.hidden; more.innerHTML = `<select class="k"><option value="test">${esc(ISO.t('adm_flag_test'))}</option><option value="manipulation">${esc(ISO.t('adm_flag_manip'))}</option></select>` +
+        `<input class="why" placeholder="${esc(ISO.t('adm_reason10'))}" maxlength="200"><button type="button" class="mbtn r go">${esc(ISO.t('adm_flag_go'))}</button>`;
+        more.querySelector('.go').onclick = () => act({ h: 'adm_flag', listing: +row.dataset.l, kind: more.querySelector('.k').value, reason: more.querySelector('.why').value.trim() }); }; }
     for (const row of body.querySelectorAll('.it')) {
       const id = row.dataset.id, more = row.querySelector('.more'), q = s => row.querySelector(s);
       if (q('.rel')) q('.rel').onclick = () => { more.hidden = false; more.innerHTML = `<input placeholder="${esc(ISO.t('adm_reason'))}" maxlength="200"><button type="button" class="mbtn s go">${ic('julkaise')}${esc(ISO.t('adm_release'))}</button>`;
@@ -421,22 +492,91 @@
   let cardT = 0;
   function openCard(id) {
     const c = card(); c.hidden = false; c.dataset.wait = id; c.innerHTML = `<div class="top"><b>${esc(ISO.t('mk_loading'))}</b><button type="button" class="x" aria-label="${esc(ISO.t('mk_close'))}">${ic('rasti')}</button></div>`;
-    c.querySelector('.x').onclick = () => { c.hidden = true; };
+    c.querySelector('.x').onclick = () => { c.hidden = true; cardPk = null; };
     send({ h: 'mk_item', item: id });
     clearTimeout(cardT); cardT = setTimeout(() => { if (!c.hidden && c.dataset.wait == id) { c.hidden = true; say(ISO.t('me_error'), true); } }, 8000);   // ei vastausta: suljetaan ja kerrotaan
   }
+  const dfmt = (t, long) => new Date(t).toLocaleDateString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB', long ? { day: 'numeric', month: 'numeric', year: 'numeric' } : { day: 'numeric', month: 'numeric' });
+  // arvokortti: myyjän pyyntö, viimeisin toteutunut kauppa ja arvioitu markkina-arvo pidetään erillään
   function renderCard(pk) {
-    const c = card(); if (c.hidden) return; clearTimeout(cardT); c.dataset.wait = ''; const it = pk.item, mk = pk.market || {}, none = ISO.t('mk_card_none');
+    const c = card(); if (c.hidden) return; clearTimeout(cardT); c.dataset.wait = ''; cardPk = pk;
+    const it = pk.item, V = pk.value, none = ISO.t('mk_card_none'), sc0 = c.querySelector('.sc') ? c.querySelector('.sc').scrollTop : 0;
     const k = spriteOf(it.def), d = k && ISO.FURNI[k], pic = d ? d.base + (d.card ? 'card/kortti_0' : 'rot_0') + '.png' : '';
     const where = ISO.t('loc_' + it.location, { p: it.price != null ? fmt(it.price) : '' });
-    const hl = pk.hist.map(h => `<div class="hl"><span>${esc(ISO.t('hk_' + h.kind, { f: h.from || 'Pixeltown', t: h.to || '', p: h.price != null ? fmt(h.price) : '' }))}</span><time>${esc(new Date(h.at).toLocaleDateString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</time></div>`).join('');
+    const hl = pk.hist.map(h => `<div class="hl"><span>${esc(ISO.t('hk_' + h.kind, { f: h.from || 'Pixeltown', t: h.to || '', p: h.price != null ? fmt(h.price) : '' }))}</span><time>${esc(dfmt(h.at, true))}</time></div>`).join('');
+    const coin = `<img src="${MI}kolikko.png" alt="" aria-hidden="true">`, num = v => v == null ? none : esc(fmt(v));
+    let val = '';
+    if (!V || V.status === 'none' || it.rarity === 'common') val = `<div class="na">${esc(ISO.t('v_common'))}</div>`;
+    else {
+      const chg = rangeChange(V, vr), dc = dirOf(chg);
+      val += V.value != null
+        ? `<div class="val"><span class="lbl">${esc(ISO.t('v_value'))}</span><span class="big2">${coin}${esc(fmt(V.value))}</span>` +
+          (chg != null ? `<span class="chg ${dc}">${esc(pctTxt(chg))}</span>` : `<span class="chg fl">${esc(ISO.t('v_nochange'))}</span>`) +
+          (V.status === 'stale' ? `<span class="chip2">${esc(ISO.t('v_stale'))}</span>` : '') + `</div>` +
+          `<div class="chgs">${['24h', '7d', '30d', '90d'].map(k => { const x = V.change ? V.change[k] : null; return `<span>${esc(k === '24h' ? '24 h' : ISO.t('v_r' + parseInt(k)))} <b class="${dirOf(x)}">${x == null ? '–' : esc(pctTxt(x))}</b></span>`; }).join('')}</div>` +
+          (V.status === 'stale' ? `<div class="note">${esc(ISO.t('v_stale_more'))}</div>` : '')
+        : `<div class="na"><b>${esc(ISO.t('v_none'))}</b>${esc(ISO.t('v_none_more', { t: V.trades, mt: V.minTrades, p: V.pairs, mp: V.minPairs, d: V.windowDays }))}</div>`;
+      val += `<div class="rng" role="group" aria-label="${esc(ISO.t('v_chart'))}">${['7', '30', '90', 'all'].map(r => `<button type="button" data-r="${r}" class="${r === vr ? 'on' : ''}" aria-pressed="${r === vr}">${esc(ISO.t('v_r' + r))}</button>`).join('')}</div>` +
+        `<div class="chart" aria-label="${esc(ISO.t('v_chart'))}"></div>` +
+        `<div class="kv"><span>${esc(ISO.t('v_value'))}</span><b class="g">${num(V.value)}</b><span>${esc(ISO.t('v_last'))}</span><b>${num(V.lastPrice)}</b>` +
+        `<span>${esc(ISO.t('v_low'))}</span><b>${num(V.lowAsk)}</b><span>${esc(ISO.t('v_high'))}</span><b>${num(V.high)}</b>` +
+        `<span>${esc(ISO.t('v_count'))}</span><b>${esc(V.excluded ? ISO.t('v_count_x', { n: fmt(V.count), x: fmt(V.excluded) }) : fmt(V.count || 0))}</b>` +
+        `<span>${esc(ISO.t('v_updated'))}</span><b>${V.updated ? esc(new Date(V.updated).toLocaleString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })) : none}</b>` +
+        (it.rarity === 'ltd' ? `<span>${esc(ISO.t('v_edition'))}</span><b>${num(V.maxEdition)}</b><span>${esc(ISO.t('v_existing'))}</span><b>${num(V.existing)}</b>` +
+          `<span>${esc(ISO.t('v_serial'))}</span><b>${it.serial ? '#' + it.serial + (V.maxEdition ? '/' + V.maxEdition : '') : none}</b>` : '') +
+        `</div><div class="note">${esc(ISO.t('v_basis', { d: V.windowDays, mt: V.minTrades, mp: V.minPairs }))}</div>`;
+    }
     c.innerHTML = `<div class="top"><b>${esc(it.name)}</b><button type="button" class="x" aria-label="${esc(ISO.t('mk_close'))}">${ic('rasti')}</button></div><div class="sc">` +
-      `<div class="big">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div><div class="sub">${badge(it.rarity, it.serial, it.max)}</div>` +
+      `<div class="big">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div><div class="sub">${badge(it.rarity, it.serial, it.max)}</div>` + val +
       `<div class="kv"><span>${esc(ISO.t('mk_card_owner'))}</span><b>${esc(it.owner)}</b><span>${esc(ISO.t('mk_card_where'))}</span><b>${esc(where)}</b>` +
-      `<span>${esc(ISO.t('mk_card_last'))}</span><b>${mk.last != null ? esc(fmt(mk.last)) : none}</b><span>${esc(ISO.t('mk_card_low'))}</span><b>${mk.low != null ? esc(fmt(mk.low)) : none}</b>` +
-      `<span>${esc(ISO.t('mk_card_sales'))}</span><b>${esc(fmt(mk.sales || 0))}</b></div><div class="note">${esc(ISO.t('mk_card_note'))}</div>` +
+      (it.price != null ? `<span>${esc(ISO.t('v_ask'))}</span><b>${esc(fmt(it.price))}</b>` : '') + `</div>` +
       `<h5>${esc(ISO.t('mk_card_hist'))}</h5>${hl}</div>`;
-    c.querySelector('.x').onclick = () => { c.hidden = true; };
+    c.querySelector('.x').onclick = () => { c.hidden = true; cardPk = null; };
+    c.querySelector('.sc').scrollTop = sc0;
+    for (const b of c.querySelectorAll('.rng button')) b.onclick = () => { vr = b.dataset.r; renderCard(cardPk); };
+    const ch = c.querySelector('.chart'); if (ch) drawChart(ch, V, vr);
+  }
+  // muutos valitulla aikavälillä: 7/30/90 pv palvelimelta; "Kaikki" = ensimmäisestä toteutuneesta arviosta nykyiseen
+  function rangeChange(V, r) {
+    if (V.value == null) return null;
+    if (r !== 'all') return V.change ? V.change[r + 'd'] ?? null : null;
+    const first = (V.seriesAll || []).find(p => p[2] === 'ok'); if (!first || first[0] * 1000 > Date.now() - 86400000) return null;
+    return Math.round((V.value - first[1]) * 1000 / first[1]) / 10;
+  }
+  function drawChart(el, V, r) {
+    const W = Math.max(200, el.clientWidth), H = el.clientHeight || 150, now = Date.now() / 1000;
+    const all = (r === 'all' ? V.seriesAll : V.series90) || [], start = r === 'all' ? (all.length ? all[0][0] : now - 86400) : now - (+r) * 86400;
+    // porrasviiva: arvo pysyy samana seuraavaan arvioon asti; alkuun vain jos ennen aikaväliä oli todellinen arvo
+    const before = all.filter(p => p[0] <= start).pop(), inside = all.filter(p => p[0] > start);
+    const steps = [...(before ? [[start, before[1]]] : []), ...inside.map(p => [p[0], p[1]])];
+    if (!steps.length || V.value == null) {
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="10" y1="${H / 2}" x2="${W - 10}" y2="${H / 2}" stroke="#55708f" stroke-width="2" stroke-dasharray="6 6"/></svg>` +
+        `<div class="tip" style="left:50%;top:${H / 2 + 8}px;background:none;border:0;color:#9DB3CB">${esc(ISO.t('v_chart_none'))}</div>`; return;
+    }
+    steps.push([now, steps[steps.length - 1][1]]);
+    const t0 = steps[0][0], vals = steps.map(p => p[1]); let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = Math.max(1, (hi - lo) * 0.15); lo = Math.max(0, lo - pad); hi += pad;
+    const L = 40, R = 8, T = 10, B = 20, X = t => L + (t - start) * (W - L - R) / Math.max(1, now - start), Y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+    let path = `M${X(t0).toFixed(1)},${Y(steps[0][1]).toFixed(1)}`;
+    for (let i = 1; i < steps.length; i++) path += `H${X(steps[i][0]).toFixed(1)}V${Y(steps[i][1]).toFixed(1)}`;
+    const dc = dirOf(rangeChange(V, r)), col = { up: '#5FD36A', dn: '#FF7A6E', fl: '#9DB3CB' }[dc], fillA = `${path}V${H - B}H${X(t0).toFixed(1)}Z`;
+    const lbl = (x, y, t, a) => `<text x="${x}" y="${y}" fill="#9DB3CB" font-size="10" font-family="Ubuntu,system-ui,sans-serif" text-anchor="${a}">${esc(t)}</text>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ISO.t('v_chart'))}">` +
+      `<line x1="${L}" y1="${Y(hi - pad).toFixed(1)}" x2="${W - R}" y2="${Y(hi - pad).toFixed(1)}" stroke="#244464" stroke-dasharray="2 4"/><line x1="${L}" y1="${Y(lo + pad).toFixed(1)}" x2="${W - R}" y2="${Y(lo + pad).toFixed(1)}" stroke="#244464" stroke-dasharray="2 4"/>` +
+      lbl(L - 5, Y(hi - pad) + 3, fmt(Math.round(hi - pad)), 'end') + lbl(L - 5, Y(lo + pad) + 3, fmt(Math.round(lo + pad)), 'end') +
+      lbl(L, H - 5, dfmt(start * 1000), 'start') + lbl(W - R, H - 5, dfmt(now * 1000), 'end') +
+      `<path d="${fillA}" fill="${col}" opacity=".12"/><path d="${path}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"${V.status === 'stale' ? ' stroke-dasharray="6 4"' : ''}/>` +
+      `<line class="gx" x1="0" y1="${T}" x2="0" y2="${H - B}" stroke="#E6EEF7" stroke-opacity=".5" visibility="hidden"/><circle class="gd" r="4" fill="${col}" stroke="#06213a" stroke-width="2" visibility="hidden"/></svg><div class="tip" hidden></div>`;
+    const svg = el.querySelector('svg'), gx = el.querySelector('.gx'), gd = el.querySelector('.gd'), tip = el.querySelector('.tip');
+    const show = e => {
+      const rc = svg.getBoundingClientRect(), x = Math.min(W - R, Math.max(L, (e.clientX - rc.left) * W / rc.width)), t = start + (x - L) * (now - start) / (W - L - R);
+      if (t < t0) { hide(); return; }
+      let v = steps[0][1]; for (const p of steps) if (p[0] <= t) v = p[1];
+      gx.setAttribute('x1', x); gx.setAttribute('x2', x); gx.setAttribute('visibility', 'visible'); gd.setAttribute('cx', x); gd.setAttribute('cy', Y(v)); gd.setAttribute('visibility', 'visible');
+      tip.hidden = false; tip.textContent = ISO.t('v_tip', { v: fmt(v), d: dfmt(t * 1000, true) }); tip.style.left = Math.min(rc.width - 50, Math.max(50, x * rc.width / W)) + 'px';
+    };
+    const hide = () => { gx.setAttribute('visibility', 'hidden'); gd.setAttribute('visibility', 'hidden'); tip.hidden = true; };
+    el.onpointermove = show; el.onpointerdown = show; el.onpointerleave = e => { if (e.pointerType === 'mouse') hide(); };
   }
   function render() {
     for (const b of win.querySelectorAll('.tabs button')) { b.setAttribute('aria-pressed', b.dataset.t === tab); b.classList.toggle('on', b.dataset.t === tab); }
@@ -460,13 +600,14 @@
       case 'auth_ok': me = null; market = null; adm = null; hist = null; setTimeout(() => send({ h: 'mk_me' }), 300); return;
       case 'mk_me': { const open = !win.hidden && (tab === 'mine' || tab === 'listings') && body.querySelector('.it .more:not([hidden])');
         const keep = open && me && pk.items.some(x => x.id === +open.closest('.it').dataset.id && x.location === (me.items.find(y => y.id === x.id) || {}).location);
-        me = pk; coins(pk.coins); if (!win.hidden && !keep) render(); return; }   // avoin myynti-/lahjoituskenttä ei katoa kesken kirjoittamisen
-      case 'mk_list': market = pk.list; if (!win.hidden && tab === 'market') render(); return;
+        me = pk; Object.assign(values, pk.values || {}); coins(pk.coins); if (!win.hidden && !keep) render(); return; }   // avoin myynti-/lahjoituskenttä ei katoa kesken kirjoittamisen
+      case 'mk_list': market = pk.list; Object.assign(values, pk.values || {}); if (!win.hidden && tab === 'market') render(); return;
       case 'mk_hist': hist = pk.list; if (!win.hidden && tab === 'hist') render(); return;
       case 'adm_data': adm = pk; if (!win.hidden && tab === 'admin') render(); return;
       case 'adm_items': renderCopies(pk); return;
       case 'mk_item': renderCard(pk); return;
-      case 'mk_dirty': clearTimeout(dirtyT); dirtyT = setTimeout(() => { if (win.hidden) return; if (tab === 'market') send({ h: 'mk_list' }); else if (tab === 'mine' || tab === 'listings') send({ h: 'mk_me' }); }, 250); return;
+      case 'mk_dirty': clearTimeout(dirtyT); dirtyT = setTimeout(() => { if (win.hidden) return; if (tab === 'market') send({ h: 'mk_list' }); else if (tab === 'mine' || tab === 'listings') send({ h: 'mk_me' });
+        const c = card(); if (!c.hidden && cardPk && !c.dataset.wait) send({ h: 'mk_item', item: cardPk.item.id }); }, 250); return;   // avoin arvokortti päivittyy itsestään
       case 'mk_ok': {
         busy = false; for (const m of body.querySelectorAll('.it .more')) m.hidden = true;   // oma toiminto valmis: seuraava mk_me piirtää näkymän uudelleen
         const m = { mk_reprice: ISO.t('mk_repriced', { p: fmt(pk.price) }), mk_sell: ISO.t('mk_listed'), mk_unsell: ISO.t('mk_cancelled'), mk_gift: ISO.t('mk_gifted', { n: pk.to }),
