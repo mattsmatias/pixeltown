@@ -108,6 +108,7 @@ async def main():
             ok(not merr, f'Maestro: ei virheitä {merr}')
             await M.context.close(); await A.wait_for_function("ISO.app.renderer.actors.length===2", timeout=5000)
             # este muille pelaajille: B kävelee A:n ohi, ei läpi
+            await B.evaluate("ISO.app.setScale(ISO.app.renderer.fitScale())")   # oletuszoom ×3: koko huone näkyviin, ettei klikkaus osu käyttöliittymään
             x, y = await tile_px(B, 4, 3); await B.mouse.click(x, y)
             cells = set()
             for _ in range(60):
@@ -243,7 +244,7 @@ async def main():
             ok(True, 'Lisää kaveri nimellä: pyyntö lähetetty')
             await A.click('#fbar .gear'); await A.wait_for_selector('#friendPop:not([hidden]) .langpick')
             ok(await A.evaluate("!!document.querySelector('#friendPop .out')"), 'asetuksissa kieli ja kirjaudu ulos')
-            ok(await A.evaluate("(()=>{const ok=(sel,n)=>{const i=document.querySelector(sel+' img');return !!i&&i.complete&&i.naturalWidth>100&&i.src.endsWith(n+'.png')};return ok('#fbar .gear','asetukset')&&ok('#fbar .flist','kaverilista')&&ok('#fbar .news','uutiset')&&ok('#chatBar .hist','keskusteluhistoria')})()"), 'kuvakkeet paikoillaan (asetukset, kaverilista, uutiset, historia)')
+            ok(await A.evaluate("(()=>{const ok=(sel,n)=>{const i=document.querySelector(sel+' img');return !!i&&i.complete&&i.naturalWidth>100&&(i.src.endsWith(n+'.png')||(i.dataset.uiIc===n&&i.src.startsWith('data:image/png')))};return ok('#fbar .gear','asetukset')&&ok('#fbar .flist','kaverilista')&&ok('#fbar .news','uutiset')&&ok('#chatBar .hist','keskusteluhistoria')})()"), 'kuvakkeet paikoillaan (asetukset, kaverilista, uutiset, historia)')
             ok(await A.evaluate("!document.querySelector('#fbar .news .ndot').hidden"), 'uusia uutisia: keltainen piste')
             await A.click('#fbar .news'); await A.wait_for_function("document.querySelectorAll('#friendPop .news').length>0", timeout=4000)
             ok(await A.evaluate("document.querySelector('#fbar .news .ndot').hidden"), 'uutisten avaus poistaa pisteen')

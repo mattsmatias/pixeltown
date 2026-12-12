@@ -20,7 +20,7 @@
     .pbtn:active,.pbtn.down{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(0,0,0,.35),0 0 0 #0c101a}
     .pbtn:focus-visible{outline:2px solid #8fc8ff;outline-offset:1px}
     .pbtn[aria-expanded=true]{background:linear-gradient(#3a6ea6,#2c5a8c);border-color:#7fb4e2}
-    .pbtn img.ic{width:34px;height:34px;display:block;pointer-events:none}
+    .pbtn img.ic{width:34px;height:34px;display:block;pointer-events:none;object-fit:contain;image-rendering:auto}
     #chatBar{gap:6px!important}#chatBar input{height:40px!important;border-radius:8px!important}
     #chatBar .pbtn{height:40px;border-radius:8px;border-width:1px}#chatBar .pbtn.hist{width:40px;padding:0;display:flex;align-items:center;justify-content:center}#chatBar .pbtn.hist img{width:34px;height:34px}
     #chatBar .pbtn[type=submit]{padding:0 14px;background:linear-gradient(#3a76b4,#2c5f97);border-color:#7fb4e2}#chatBar .pbtn[type=submit]:hover{background:linear-gradient(#4785c4,#346aa4)}
@@ -29,7 +29,7 @@
     #fbar[hidden]{display:none!important}
     #fbar .icon{flex:none;position:relative;width:40px;padding:0;display:flex;align-items:center;justify-content:center}
     #fbar .arrow{flex:none;width:var(--aw);padding:0;display:flex;align-items:center;justify-content:center}
-    #fbar .arrow img{width:12px;height:16px;display:block;pointer-events:none}
+    #fbar .arrow img{width:12px;height:18px;display:block;pointer-events:none;object-fit:contain;image-rendering:auto}
     #fbar .arrow:disabled{opacity:.35;cursor:default}#fbar .arrow:disabled:active{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 0 #0c101a}
     #fbar .arrow[hidden]{display:none}
     #fbar .area{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
@@ -71,16 +71,16 @@
     .fpop .news{margin:8px 0 12px}.fpop .news time{color:#8392ab;font-size:12px}.fpop .news h4{margin:2px 0 4px;font-size:15px}.fpop .news p{margin:0;color:#dfe5ee;white-space:pre-line}
     .fpop form{margin:0}.fpop .sep{height:1px;background:#2e3850;margin:12px 0 10px}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
-  const ic = n => `<img class="ic" src="assets/ui/icons/s/${n}.png" alt="" aria-hidden="true">`;
+  const ic = n => `<img class="ic" src="assets/ui/icons/s/${n}.png" data-ui-ic="${n}" alt="" aria-hidden="true">`;   // uusi ikoni arkista (src/uiicons.js)
   const bar = Object.assign(document.createElement('nav'), { id: 'fbar', hidden: true });
   bar.style.setProperty('--cw', ISO.FBAR.cardW + 'px'); bar.style.setProperty('--gap', ISO.FBAR.gap + 'px'); bar.style.setProperty('--aw', ISO.FBAR.arrowW + 'px');
   bar.innerHTML = `<button type="button" class="pbtn icon flist" aria-expanded="false">${ic('kaverilista')}</button>` +
-    `<div class="area"><button type="button" class="pbtn arrow prev" hidden><img src="assets/ui/icons/s/nuoli_vasen.png" alt=""></button>` +
-    `<div class="vp"><div class="track" role="list"></div></div><button type="button" class="pbtn arrow next" hidden><img src="assets/ui/icons/s/nuoli_oikea.png" alt=""></button></div>` +
+    `<div class="area"><button type="button" class="pbtn arrow prev" hidden><img src="assets/ui/icons/s/nuoli_vasen.png" data-ui-ic="nuoli_vasen" alt=""></button>` +
+    `<div class="vp"><div class="track" role="list"></div></div><button type="button" class="pbtn arrow next" hidden><img src="assets/ui/icons/s/nuoli_oikea.png" data-ui-ic="nuoli_oikea" alt=""></button></div>` +
     `<button type="button" class="pbtn icon add" aria-expanded="false">${ic('kaveripyynnot')}<span class="badge" hidden></span></button>` +
     `<button type="button" class="pbtn icon news" aria-expanded="false">${ic('uutiset')}<span class="ndot" hidden></span></button>` +
     `<button type="button" class="pbtn icon gear" aria-expanded="false">${ic('asetukset')}</button>`;
-  document.body.appendChild(bar);
+  document.body.appendChild(bar); if (ISO.uiIcons) ISO.uiIcons.apply(bar);
   const $ = q => bar.querySelector(q);
   const area = $('.area'), vp = $('.vp'), track = $('.track'), prevBtn = $('.prev'), nextBtn = $('.next');
   const listBtn = $('.flist'), addBtn = $('.add'), newsBtn = $('.news'), gearBtn = $('.gear'), badge = $('.badge'), ndot = $('.ndot');

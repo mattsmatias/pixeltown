@@ -129,6 +129,7 @@
   const css = `#mkBtn{position:fixed;left:10px;top:calc(48px + env(safe-area-inset-top));z-index:6;height:36px;display:flex;align-items:center;gap:6px;padding:0 12px 0 8px;font-size:14px}
     #mkBtn[hidden]{display:none!important}
     #mkBtn .coin{width:22px;height:22px;display:block}
+    #mkBtn .shop{width:30px;height:26px;display:block;object-fit:contain;image-rendering:auto;margin-right:2px}
     #mkBtn .n{min-width:1ch;font-variant-numeric:tabular-nums}
     /* kauppaikkuna: tummansininen kehys, kirkkaansininen reunus, oma paneeli alhaalla kaupunkisiluetti (käyttäjän mallikuvan mukaan) */
     #mkWin{position:fixed;z-index:23;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 12px));height:min(86vh,640px);display:flex;flex-direction:column;
@@ -481,7 +482,8 @@
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css + css2 + css3 + css4 + css6 }));
 
   const btn = Object.assign(document.createElement('button'), { type: 'button', id: 'mkBtn', className: 'pbtn' });
-  btn.innerHTML = '<img class="coin" src="assets/ui/market/kolikko.png" alt="" aria-hidden="true"><span class="n">–</span>';
+  btn.innerHTML = '<img class="shop" src="assets/ui/market/kolikot.png" data-ui-ic="kauppa" alt="" aria-hidden="true"><img class="coin" src="assets/ui/market/kolikko.png" alt="" aria-hidden="true"><span class="n">–</span>';
+  if (ISO.uiIcons) ISO.uiIcons.apply(btn);   // kauppaikoni arkista (src/uiicons.js)
   const win = Object.assign(document.createElement('div'), { id: 'mkWin', hidden: true }); win.setAttribute('role', 'dialog');
   const MI = 'assets/ui/market/';   // kaupan omat kuvat (leikattu käyttäjän mallikuvasta, tools/kaupan_kuvat.py)
   const tabBtn = (t, ic) => `<button type="button" class="mtab" data-t="${t}">${ic ? `<img src="${MI}${ic}.png" alt="" aria-hidden="true">` : ''}<span></span></button>`;
