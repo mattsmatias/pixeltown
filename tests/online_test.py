@@ -151,7 +151,7 @@ async def main():
             await A.keyboard.press('Escape')
             ok(await A.evaluate("document.querySelector('#fbar .add .badge').hidden"), 'hyväksynnän jälkeen punainen numero pois')
             ok(await A.evaluate("[...document.querySelectorAll('#fbar .chip')].every(c=>{const r=c.getBoundingClientRect();return r.width===120&&r.height===40})"), 'kaverikortit samankokoiset 120×40')
-            ok(await A.evaluate("(()=>{const ic=[...document.querySelectorAll('#fbar img.ic,#chatBar .hist img')];return ic.length>=5&&ic.every(i=>{const r=i.getBoundingClientRect();return r.width===28&&r.height===28})})()"), 'kuvakkeet 28×28')
+            ok(await A.evaluate("(()=>{const ic=[...document.querySelectorAll('#fbar img.ic,#chatBar .hist img')];return ic.length>=5&&ic.every(i=>{const r=i.getBoundingClientRect();return r.width===34&&r.height===34})})()"), 'kuvakkeet 34×34')
             ok(await A.evaluate("[...document.querySelectorAll('#fbar .icon,#fbar .chip,#chatBar button')].every(b=>Math.round(b.getBoundingClientRect().height)===40&&getComputedStyle(b).borderTopLeftRadius==='8px')"), 'napit samankorkuiset (40) ja samat kulmat')
             await A.click('#fbar .chip'); await A.wait_for_timeout(200)
             ok(await A.evaluate("!ISO.profile.el.hidden && ISO.profile.current && ISO.profile.current.name") == bn, 'kaverikortin painallus avaa B:n profiilin')

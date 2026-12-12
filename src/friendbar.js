@@ -9,7 +9,7 @@
  * - Uutiset: assets/news.json; keltainen piste, kun on lukemattomia uutisia. Asetukset: kieli, kirjaudu ulos.
  * - Kaveri tulee paikalle: pieni ilmoitus alapalkin yläpuolella.
  * - Kaikki napit samaa tyyliä (.pbtn): kulmat 8 px, reunus, pikselivarjo, korkeus 40 px; hiiri päällä = vaaleampi,
- *   painettu = painuu alas. Kuvakkeet 28 × 28 px.
+ *   painettu = painuu alas. Kuvakkeet 34 × 34 px.
  * - Palkin korkeus muuttujassa --fbar: viestikenttä nousee sen yläpuolelle. */
 (function (ISO) {
   'use strict';
@@ -20,9 +20,9 @@
     .pbtn:active,.pbtn.down{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(0,0,0,.35),0 0 0 #0c101a}
     .pbtn:focus-visible{outline:2px solid #8fc8ff;outline-offset:1px}
     .pbtn[aria-expanded=true]{background:linear-gradient(#3a6ea6,#2c5a8c);border-color:#7fb4e2}
-    .pbtn img.ic{width:28px;height:28px;display:block;pointer-events:none}
+    .pbtn img.ic{width:34px;height:34px;display:block;pointer-events:none}
     #chatBar{gap:6px!important}#chatBar input{height:40px!important;border-radius:8px!important}
-    #chatBar .pbtn{height:40px;border-radius:8px;border-width:1px}#chatBar .pbtn.hist{width:40px;padding:0;display:flex;align-items:center;justify-content:center}#chatBar .pbtn.hist img{width:28px;height:28px}
+    #chatBar .pbtn{height:40px;border-radius:8px;border-width:1px}#chatBar .pbtn.hist{width:40px;padding:0;display:flex;align-items:center;justify-content:center}#chatBar .pbtn.hist img{width:34px;height:34px}
     #chatBar .pbtn[type=submit]{padding:0 14px;background:linear-gradient(#3a76b4,#2c5f97);border-color:#7fb4e2}#chatBar .pbtn[type=submit]:hover{background:linear-gradient(#4785c4,#346aa4)}
     #fbar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:6;max-width:760px;margin:0 auto;display:flex;gap:6px;align-items:center;
       padding:6px;box-sizing:border-box;border-radius:12px;background:linear-gradient(#252c3f,#1a2030);border:1px solid #444d66;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.4);font-family:'Ubuntu',system-ui,sans-serif}
