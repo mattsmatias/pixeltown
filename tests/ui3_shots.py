@@ -61,7 +61,7 @@ async def main():
                 for pg in (A, M): await pg.set_viewport_size({'width': w, 'height': h})
                 await tab(A, 'market'); await shot(A, f'{dev}_01_kauppa_lista')
                 if dev == 'puhelin':
-                    await A.click('#mkWin .vw [data-v=grid]'); await A.wait_for_timeout(200); ok(await A.locator('#mkWin .rows.grid3 .it').count() >= 2, 'ruudukkonäkymä'); await shot(A, f'{dev}_02_kauppa_ruudukko'); await A.click('#mkWin .vw [data-v=list]')
+                    ok(await A.locator('#mkWin .vw').count() == 0, 'lista/ruudukko-napit poistettu')
                     rows = await A.locator('#mkWin .rows .it').count(); ok(rows >= 4, f'puhelimessa näkyy useita rivejä ({rows})')
                     vis = await A.evaluate("(()=>{const b=document.querySelector('#mkWin .body').getBoundingClientRect();return [...document.querySelectorAll('#mkWin .rows .it')].filter(r=>{const x=r.getBoundingClientRect();return x.bottom<=b.bottom&&x.top>=b.top}).length})()")
                     ok(vis >= 3, f'390 px: vähintään 3 kokonaista esineriviä näkyvissä ({vis})')

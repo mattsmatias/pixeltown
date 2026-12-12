@@ -16,7 +16,7 @@
     m_cats: 'Kategoriat', m_filters: 'Suodattimet',
     m_c_all: 'Kaikki kategoriat', m_c_all2: 'Kaikki', m_c_up: 'Arvo nousussa', m_c_down: 'Arvo laskussa', m_rarity: 'Harvinaisuus', m_common: 'Perus',
     m_price: 'Hinta (kolikot)', m_min: 'Min', m_max: 'Max', m_order: 'Järjestys', m_refresh: 'Päivitä', m_s_value: 'Suurin arvo ensin', m_s_trend: 'Suurin nousu ensin',
-    m_view_list: 'Lista', m_view_grid: 'Ruudukko', m_edition: 'Painos: {n} kpl', m_circ: 'Kierrossa: {n} kpl', m_30d: '30 päivää', m_noval: 'Ei arvoa', m_page: 'Sivu {n}',
+    m_edition: 'Painos: {n} kpl', m_circ: 'Kierrossa: {n} kpl', m_30d: '30 päivää', m_noval: 'Ei arvoa', m_page: 'Sivu {n}',
     m_prev: 'Edellinen sivu', m_next: 'Seuraava sivu', m_first: 'Ensimmäinen sivu', m_last: 'Viimeinen sivu',
     m_buy_btn: 'Osta: {p}', m_buy_sure: 'Vahvista osto: {p}', m_tab_value: 'Arvo & historia', m_tab_info: 'Tiedot', m_none_found: 'Haulla ei löytynyt esineitä.',
     m_noval2: 'Ei vielä markkina-arvoa', m_val_short: 'Arvo', m_30d_short: '30 pv', v_none2: 'Markkina-arvo muodostuu toteutuneiden kauppojen perusteella.', v_req: 'Hyväksytyt kaupat: {t}/{mt} · Erilliset kauppaparit: {p}/{mp}', v_curve_cap: 'Arvo {v} · {r}', v_name: 'Nimi', v_rarity: 'Harvinaisuus', v_serialno: 'Sarjanumero', v_edition_n: '{n} kpl', h_sold: 'Myynti', h_bought: 'Osto', h_with: 'Ostaja {o}', h_from: 'Myyjä {o}',
@@ -68,7 +68,7 @@
     m_cats: 'Categories', m_filters: 'Filters',
     m_c_all: 'All categories', m_c_all2: 'All', m_c_up: 'Value rising', m_c_down: 'Value falling', m_rarity: 'Rarity', m_common: 'Common',
     m_price: 'Price (coins)', m_min: 'Min', m_max: 'Max', m_order: 'Order', m_refresh: 'Refresh', m_s_value: 'Highest value first', m_s_trend: 'Biggest rise first',
-    m_view_list: 'List', m_view_grid: 'Grid', m_edition: 'Edition: {n}', m_circ: 'In circulation: {n}', m_30d: '30 days', m_noval: 'No value', m_page: 'Page {n}',
+    m_edition: 'Edition: {n}', m_circ: 'In circulation: {n}', m_30d: '30 days', m_noval: 'No value', m_page: 'Page {n}',
     m_prev: 'Previous page', m_next: 'Next page', m_first: 'First page', m_last: 'Last page',
     m_buy_btn: 'Buy: {p}', m_buy_sure: 'Confirm purchase: {p}', m_tab_value: 'Value & history', m_tab_info: 'Details', m_none_found: 'No items match.',
     m_noval2: 'No market value yet', m_val_short: 'Value', m_30d_short: '30 d', v_none2: 'The market value forms from completed sales.', v_req: 'Accepted sales: {t}/{mt} · Separate trading pairs: {p}/{mp}', v_curve_cap: 'Value {v} · {r}', v_name: 'Name', v_rarity: 'Rarity', v_serialno: 'Serial number', v_edition_n: '{n}', h_sold: 'Sale', h_bought: 'Purchase', h_with: 'Buyer {o}', h_from: 'Seller {o}',
@@ -292,11 +292,9 @@
     #mkWin.wide:not(.tmk) .body{max-width:760px;margin:0 auto;width:100%;box-sizing:border-box}
     #mkWin.wide.tmk .body{padding-right:384px}#mkWin.wide.tmk #mkCard{left:auto;width:372px;border-left:2px solid var(--bd);border-radius:0 9px 9px 0}#mkWin.wide.tmk #mkCard .x{display:none}#mkWin.wide.tmk #mkCard .big{height:112px}#mkWin.wide.tmk #mkCard .big img{height:100px}
     #mkWin .flt3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-bottom:6px}#mkWin .flt3 select{min-width:0;width:100%}
-    #mkWin .vw{display:flex;gap:4px}#mkWin .vw button,#mkWin .pager button{min-width:34px;height:34px;border:2px solid var(--bd);border-radius:6px;background:var(--card);color:var(--txt);cursor:pointer;font:700 14px 'Ubuntu',system-ui,sans-serif}
-    #mkWin .vw button.on,#mkWin .pager button.on{background:var(--act);border-color:var(--act);color:#06213a}
-    #mkWin .vw i{display:block;width:14px;height:14px;margin:auto}#mkWin .vw .gi{background:conic-gradient(currentColor 0 0) 0 0/6px 6px,conic-gradient(currentColor 0 0) 8px 0/6px 6px,conic-gradient(currentColor 0 0) 0 8px/6px 6px,conic-gradient(currentColor 0 0) 8px 8px/6px 6px;background-repeat:no-repeat}
-    #mkWin .vw .li{background:linear-gradient(currentColor 0 0) 0 1px/14px 2px,linear-gradient(currentColor 0 0) 0 6px/14px 2px,linear-gradient(currentColor 0 0) 0 11px/14px 2px;background-repeat:no-repeat}
-    #mkWin .flt4{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:4px}#mkWin .cks{display:flex;gap:4px}
+    #mkWin .pager button{min-width:34px;height:34px;border:2px solid var(--bd);border-radius:6px;background:var(--card);color:var(--txt);cursor:pointer;font:700 14px 'Ubuntu',system-ui,sans-serif}
+    #mkWin .pager button.on{background:var(--act);border-color:var(--act);color:#06213a}
+    #mkWin .flt4{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-items:center;margin-bottom:4px}#mkWin .cks{display:flex;gap:4px}
     #mkWin .ck{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 7px;border:2px solid var(--bd);border-radius:6px;background:var(--card);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
     #mkWin .ck input{position:absolute;opacity:0;width:1px;height:1px}#mkWin .ck .bx{width:14px;height:14px;border:2px solid #8FA6C0;border-radius:3px;box-sizing:border-box;display:inline-block}
     #mkWin .ck .bx.ltd{border-color:var(--gold)}#mkWin .ck .bx.rare{border-color:#B98CFF}
@@ -347,7 +345,6 @@
     #mkWin.ui .mbtn.g{border-image:none;background:#2FA84F!important}#mkCard .cfoot .mbtn.g{background:#2FA84F}
     #mkWin.ui select{${B9('valinta', '20 52 20 20', '8px 26px 8px 8px')};appearance:none;-webkit-appearance:none;color:#0e1b33;padding:0 28px 0 10px;height:36px}
     #mkWin.ui .fqw,#mkWin.ui .more input{${B9('kentta', 18, '8px')}}#mkWin.ui .side .mm input{${B9('kentta-t', 16, '7px')};color:#fff}
-    #mkWin.ui .vw button{${B9('nak', 18, '7px')}}#mkWin.ui .vw button.on{${B9('nak-on', 20, '8px')};color:#06213a}
     #mkWin.ui .ck .bx{border:0;width:18px;height:18px;background:var(--ui-ruutu) center/100% 100%!important;box-shadow:none!important}
     #mkWin.ui .ck input:checked+.bx{background:var(--ui-ruutu-ok) center/100% 100%!important}
     #mkWin.ui .fr{border:0;background:var(--ui-k-perus) center/100% 100%;box-shadow:none}#mkWin.ui .fr.ltd{background-image:var(--ui-k-ltd)}#mkWin.ui .fr.rare{background-image:var(--ui-k-rare)}
@@ -385,7 +382,7 @@
     /* painikkeet: sama rakenne, vain väri vaihtuu */
     #mkWin .mbtn{height:36px;min-height:36px;padding:0 12px;font:700 13px/1 'Ubuntu',system-ui,sans-serif;white-space:nowrap;justify-content:center;transition:filter .1s}
     #mkWin.ui .mbtn{${S9b('sin', 20, '10px')};color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45)}
-    #mkWin.ui .mbtn:hover:not(:disabled),#mkWin.ui .mtab:hover{filter:brightness(1.08)}#mkWin.ui .mbtn:hover,#mkWin.ui .mtab:hover,#mkWin.ui .mtab.on{background:none!important;box-shadow:none!important}#mkWin .mbtn:focus-visible,#mkWin .mtab:focus-visible,#mkCard button:focus-visible,#mkWin .pager button:focus-visible,#mkWin .vw button:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+    #mkWin.ui .mbtn:hover:not(:disabled),#mkWin.ui .mtab:hover{filter:brightness(1.08)}#mkWin.ui .mbtn:hover,#mkWin.ui .mtab:hover,#mkWin.ui .mtab.on{background:none!important;box-shadow:none!important}#mkWin .mbtn:focus-visible,#mkWin .mtab:focus-visible,#mkCard button:focus-visible,#mkWin .pager button:focus-visible,{outline:2px solid var(--act);outline-offset:2px}
     #mkWin.ui .mbtn:active:not(:disabled){border-image-source:var(--ui-sin-p)}
     #mkWin.ui .mbtn.c{border-image-source:var(--ui-syaani);color:#05202f;text-shadow:none}#mkWin.ui .mbtn.c:active:not(:disabled){border-image-source:var(--ui-syaani-p)}
     #mkWin.ui .mbtn.g{border-image-source:var(--ui-vihr)}#mkWin.ui .mbtn.g:active:not(:disabled){border-image-source:var(--ui-vihr-p)}
@@ -403,13 +400,11 @@
     #mkWin.ui .side .mm input{${S9('kentta-t', 16, '8px', '')};background:#1E4974;background-clip:padding-box;height:34px;padding:0 4px;color:#fff}
     /* suodattimet */
     #mkWin .flt3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
-    #mkWin .flt4{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:8px;align-items:center}#mkWin .flt4 .fqw,#mkWin .flt2 .fqw{grid-column:auto}
+    #mkWin .flt4{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:8px;align-items:center}#mkWin .flt4 .fqw,#mkWin .flt2 .fqw{grid-column:auto}
     #mkWin .cks{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px}#mkWin .cks .feeline{margin:0 0 0 auto}
     #mkWin .own{font-size:11px;color:var(--fl);white-space:nowrap;padding:8px 0}
     #mkWin .ck{height:28px;padding:0;border:0!important;background:none!important;gap:6px;font:700 13px 'Ubuntu',system-ui,sans-serif;border-image:none!important}
     #mkWin.ui .ck .bx{width:18px;height:18px;border:0;border-radius:0;background:var(--ui-ruutu) center/100% 100% no-repeat!important;box-shadow:none!important}#mkWin.ui .ck input:checked+.bx{background-image:var(--ui-ruutu-ok)!important}
-    #mkWin .vw{gap:4px}#mkWin .vw button{width:36px;min-width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center}
-    #mkWin.ui .vw button{${S9b('nak', 18, '9px')}}#mkWin.ui .vw button.on{${S9b('nak-on', 20, '10px')};color:#05202f}
     #mkWin .feeline{font-size:11px;color:var(--fl);margin:0 0 8px}
     @media (max-width:359px){#mkWin .flt3{grid-template-columns:minmax(0,1fr)}}
     /* kauppaan kompaktit rivit */
@@ -427,9 +422,6 @@
     #mkWin .it.r3 .acts .mbtn{height:32px;min-height:32px;min-width:72px;font-size:13px}
     #mkWin .it.r3 .more{grid-column:1 / -1}
     #mkWin.ui .it.r3.sel{${S9('valittu', 30, '8px', '')};background:var(--card);background-clip:padding-box;padding:1px}
-    #mkWin .rows.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-    #mkWin .it.r3.g3{grid-template-columns:1fr;justify-items:stretch}#mkWin .it.r3.g3 .pic{width:100%;height:84px}#mkWin .it.r3.g3 .pic img{max-width:68px;max-height:68px}
-    #mkWin .it.r3.g3 .acts{flex-direction:row;justify-content:space-between;align-items:center}#mkWin .it.r3.g3 .acts .ptag{align-items:flex-start}
     /* harvinaisuuskehykset: kehys (9-viipale) + oma taustataso + esine erillään */
     #mkWin .fr,#mkCard .fr{border-radius:6px;box-shadow:none}
     #mkWin.ui .fr,#mkWin.ui #mkCard .fr{${S9('k-perus', 20, '6px', '')};background:radial-gradient(circle at 50% 42%,#264b7d,#0e1f38 72%);background-clip:padding-box}
@@ -677,7 +669,7 @@
         nums.map(n => n === '…' ? '<span>…</span>' : `<button type="button" data-p="${n}" class="${n === flt.page ? 'on' : ''}" aria-label="${esc(ISO.t('m_page', { n }))}"${n === flt.page ? ' aria-current="page"' : ''}>${n}</button>`).join('') +
         `<button type="button" data-p="${flt.page + 1}" aria-label="${esc(ISO.t('m_next'))}"${flt.page === pages ? ' disabled' : ''}>›</button>${W ? `<button type="button" data-p="${pages}" aria-label="${esc(ISO.t('m_last'))}">»</button>` : ''}</nav>`;
     }
-    const rows = list.length ? `<div class="rows${flt.view === 'grid' && !W ? ' grid3' : ''}">${list.map(l => marketRow(l, flt.view === 'grid' && !W)).join('')}</div>`
+    const rows = list.length ? `<div class="rows">${list.map(l => marketRow(l, false)).join('')}</div>`
       : market.length ? `<div class="empty">${esc(ISO.t('m_none_found'))}</div>` : empty('mk_none_market');
     if (W) {
       body.innerHTML = `<div class="mk3"><aside class="side"><section class="box"><h4>${esc(ISO.t('m_cats'))}</h4>${cats.map(([v, k]) => `<button type="button" class="cat${flt.cat === v ? ' on' : ''}" data-c="${v}">${esc(ISO.t(k))}</button>`).join('')}</section>` +
@@ -687,8 +679,7 @@
         `<div class="mid"><div class="flt2">${search}</div>${fee}${rows}${pager}</div></div>`;
     } else {
       body.innerHTML = `<div class="flt3"><select class="fc" aria-label="${esc(ISO.t('m_cats'))}">${cats.map(([v, k]) => `<option value="${v}">${esc(ISO.t(k))}</option>`).join('')}</select>${sorts}</div>` +
-        `<div class="flt4">${search}<div class="vw"><button type="button" data-v="grid" class="${flt.view === 'grid' ? 'on' : ''}" aria-label="${esc(ISO.t('m_view_grid'))}" aria-pressed="${flt.view === 'grid'}"><i class="gi"></i></button>` +
-        `<button type="button" data-v="list" class="${flt.view === 'list' ? 'on' : ''}" aria-label="${esc(ISO.t('m_view_list'))}" aria-pressed="${flt.view === 'list'}"><i class="li"></i></button></div></div>` +
+        `<div class="flt4">${search}</div>` +
         `<div class="cks">${rarChecks}${fee}</div>${rows}${pager}`;
     }
     const $b = x => body.querySelector(x), fs = $b('.fs'), fq = $b('.fq'), fc = $b('.fc');
@@ -698,7 +689,6 @@
     fq.oninput = () => { flt.q = fq.value; flt.page = 1; const pos = fq.selectionStart; renderMarket(); const f2 = body.querySelector('.fq'); f2.focus(); try { f2.setSelectionRange(pos, pos); } catch (e) { /* - */ } };
     for (const c of body.querySelectorAll('.ck input')) c.onchange = () => { flt.rars[c.dataset.r] = c.checked; flt.page = 1; renderMarket(); };
     for (const c of body.querySelectorAll('.cat')) c.onclick = () => { flt.cat = c.dataset.c; flt.page = 1; renderMarket(); };
-    for (const v of body.querySelectorAll('.vw button')) v.onclick = () => { flt.view = v.dataset.v; renderMarket(); };
     for (const p of body.querySelectorAll('.pager button')) p.onclick = () => { flt.page = +p.dataset.p; renderMarket(); body.scrollTop = 0; };
     const pm = (el, k) => { if (el) el.onchange = () => { const v = el.value.replace(/\D/g, ''); flt[k] = v; flt.page = 1; renderMarket(); }; };
     pm($b('.pmin'), 'min'); pm($b('.pmax'), 'max'); if ($b('.rf')) $b('.rf').onclick = () => { send({ h: 'mk_list' }); send({ h: 'mk_me' }); };
