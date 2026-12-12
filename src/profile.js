@@ -14,7 +14,7 @@
     #profile header{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 10px;background:linear-gradient(#2c6fa8,#245c8c);font-weight:700;font-size:14px}
     #profile header span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     #profile header button{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;font-size:18px;line-height:1;cursor:pointer}
-    #profile .pic{display:flex;justify-content:center;align-items:flex-end;aspect-ratio:20/17;box-sizing:border-box;padding:0 0 22.4%;background:#1b2a4a url(assets/ui/profile/tausta_talvi.png) 50% 100%/cover no-repeat}   /* jalat renkaan keskelle (25.8 %), käyttäjän pyynnöstä hieman alempana (~6 px) */
+    #profile .pic{display:flex;justify-content:center;align-items:flex-end;aspect-ratio:20/17;box-sizing:border-box;padding:0 0 22.4%;background:#1b2a4a url(assets/ui/profile/s/tausta_talvi.png) 50% 100%/cover no-repeat}   /* jalat renkaan keskelle (25.8 %), käyttäjän pyynnöstä hieman alempana (~6 px) */
     #profile .bhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
     #profile .bcount{color:#8d9ab0;font-size:12px}
     #profile .badges{display:flex;gap:6px;margin-top:8px}
@@ -45,8 +45,8 @@
     <div class="pic"><canvas width="1" height="1"></canvas></div>
     <div class="rows"><div class="lbl l-motto"></div><input class="motto" type="text" autocomplete="off"><div class="motto-view"></div>
     <div class="sep"></div><div class="bhead"><div class="lbl l-badges" style="margin:0"></div><div class="bcount"></div></div>
-    <div class="badges"><img src="assets/ui/badges/beta.png" width="40" height="40" alt="Beta" decoding="async"><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span></div>
-    <button type="button" class="friend" hidden></button><div class="mod2" hidden><button type="button" class="mute"><img src="assets/ui/icons/mykista.png" alt="" aria-hidden="true"><span></span></button><button type="button" class="report"><img src="assets/ui/icons/ilmoita.png" alt="" aria-hidden="true"><span></span></button></div></div>`;
+    <div class="badges"><img src="assets/ui/badges/s/beta.png" width="40" height="40" alt="Beta" decoding="async"><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span></div>
+    <button type="button" class="friend" hidden></button><div class="mod2" hidden><button type="button" class="mute"><img src="assets/ui/icons/s/mykista.png" alt="" aria-hidden="true"><span></span></button><button type="button" class="report"><img src="assets/ui/icons/s/ilmoita.png" alt="" aria-hidden="true"><span></span></button></div></div>`;
   document.body.appendChild(box);
   const $ = q => box.querySelector(q), mottoIn = $('.motto'); mottoIn.maxLength = ISO.PROFILE.mottoMax;
   function texts() {

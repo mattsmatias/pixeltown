@@ -48,7 +48,7 @@
     const f = current; if (!f) return; const d = ISO.FURNI[f.id], r = ((f.rot % d.rots) + d.rots) % d.rots;
     $('.turn').hidden = !canRotate(); $('.rows').hidden = $('.turn').hidden;   // ilman Käännä-nappia ei tyhjää aluetta                                    // online: vain Maestro (ISO.DEV_USERS) kääntää
     // kortissa tarkka kuva (huoneessa pieni)
-    const nm = ISO.furniName(f.id); $('.name').textContent = nm; $('.pic img').src = d.base + (d.card ? 'kortti_' : 'rot_') + r + '.png'; $('.pic img').alt = nm;
+    const nm = ISO.furniName(f.id); $('.name').textContent = nm; $('.pic img').src = d.base + (d.card ? 'card/kortti_' : 'rot_') + r + '.png'; $('.pic img').alt = nm;
     box.classList.remove(...ISO.FURNI_RARITY, 'exhibit');
     // Huoneen oma esine (kuten aulan kissapatsas) on näyttelyesine: ei LTD-merkintää, hintaa eikä sarjanumeroa, vaikka grafiikka
     // olisi sama kuin keräilyesineellä. Harvinaisuus näytetään vain pelaajan omistamalle rekisterin kappaleelle (copyId).

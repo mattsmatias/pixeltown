@@ -71,12 +71,12 @@
     .fpop .news{margin:8px 0 12px}.fpop .news time{color:#8392ab;font-size:12px}.fpop .news h4{margin:2px 0 4px;font-size:15px}.fpop .news p{margin:0;color:#dfe5ee;white-space:pre-line}
     .fpop form{margin:0}.fpop .sep{height:1px;background:#2e3850;margin:12px 0 10px}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
-  const ic = n => `<img class="ic" src="assets/ui/icons/${n}.png" alt="" aria-hidden="true">`;
+  const ic = n => `<img class="ic" src="assets/ui/icons/s/${n}.png" alt="" aria-hidden="true">`;
   const bar = Object.assign(document.createElement('nav'), { id: 'fbar', hidden: true });
   bar.style.setProperty('--cw', ISO.FBAR.cardW + 'px'); bar.style.setProperty('--gap', ISO.FBAR.gap + 'px'); bar.style.setProperty('--aw', ISO.FBAR.arrowW + 'px');
   bar.innerHTML = `<button type="button" class="pbtn icon flist" aria-expanded="false">${ic('kaverilista')}</button>` +
-    `<div class="area"><button type="button" class="pbtn arrow prev" hidden><img src="assets/ui/icons/nuoli_vasen.png" alt=""></button>` +
-    `<div class="vp"><div class="track" role="list"></div></div><button type="button" class="pbtn arrow next" hidden><img src="assets/ui/icons/nuoli_oikea.png" alt=""></button></div>` +
+    `<div class="area"><button type="button" class="pbtn arrow prev" hidden><img src="assets/ui/icons/s/nuoli_vasen.png" alt=""></button>` +
+    `<div class="vp"><div class="track" role="list"></div></div><button type="button" class="pbtn arrow next" hidden><img src="assets/ui/icons/s/nuoli_oikea.png" alt=""></button></div>` +
     `<button type="button" class="pbtn icon add" aria-expanded="false">${ic('kaveripyynnot')}<span class="badge" hidden></span></button>` +
     `<button type="button" class="pbtn icon news" aria-expanded="false">${ic('uutiset')}<span class="ndot" hidden></span></button>` +
     `<button type="button" class="pbtn icon gear" aria-expanded="false">${ic('asetukset')}</button>`;
@@ -164,9 +164,9 @@
   // kaveripyynnöt: saapuneet (hyväksy / hylkää) + kaverin lisäys nimellä
   function openAdd() {
     const ins = [...ISO.social.info].filter(([id]) => ISO.social.friends.get(id) === 'in');
-    const ok = '<img class="ok-ic" src="assets/ui/icons/hyvaksy.png" alt="" aria-hidden="true">';
+    const ok = '<img class="ok-ic" src="assets/ui/icons/s/hyvaksy.png" alt="" aria-hidden="true">';
     show('add', addBtn, `<h3>${esc(ISO.t('fb_req_title'))}</h3>` +
-      (ins.length ? ins.map(([id, f]) => `<div class="req" data-id="${id}"><span class="nm">${esc(f.name)}</span><button type="button" class="yes">${ok}${esc(ISO.t('fr_yes'))}</button><button type="button" class="no"><img class="ok-ic" src="assets/ui/icons/hylkaa.png" alt="" aria-hidden="true">${esc(ISO.t('fr_no'))}</button></div>`).join('')
+      (ins.length ? ins.map(([id, f]) => `<div class="req" data-id="${id}"><span class="nm">${esc(f.name)}</span><button type="button" class="yes">${ok}${esc(ISO.t('fr_yes'))}</button><button type="button" class="no"><img class="ok-ic" src="assets/ui/icons/s/hylkaa.png" alt="" aria-hidden="true">${esc(ISO.t('fr_no'))}</button></div>`).join('')
         : `<div class="st">${esc(ISO.t('fb_req_none'))}</div>`) +
       `<div class="sep"></div><form><input name="n" type="text" maxlength="16" autocomplete="off" placeholder="${esc(ISO.t('fb_add_ph'))}" aria-label="${esc(ISO.t('fb_add_ph'))}">` +
       `<button type="submit" class="act main">${esc(ISO.t('fb_send'))}</button></form>`);

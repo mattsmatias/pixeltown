@@ -50,7 +50,7 @@ async def main():
             await A.wait_for_function("ISO.market.me && ISO.market.me.items.length===2", timeout=8000)
             await A.tap('#mkWin .tabs [data-t=mine]'); await A.wait_for_selector('#mkWin .it .pic img')
             ok('#1/5' in await A.inner_text('#mkWin .body') and 'LTD' in await A.inner_text('#mkWin .body'), 'sarjanumero ja LTD näkyvät')
-            ok(await A.evaluate("document.querySelector('#mkWin .it .pic img').src.includes('kissapatsas/kortti_0')"), 'kuva pelin kissapatsaasta')
+            ok(await A.evaluate("document.querySelector('#mkWin .it .pic img').src.includes('kissapatsas/card/kortti_0')"), 'kuva pelin kissapatsaasta')
             ok(await A.evaluate("(()=>{const r=document.querySelector('#mkWin').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()"), 'ikkuna mahtuu puhelimen näytölle')
             # myynti 80
             await A.tap('#mkWin .it .sell'); await A.fill('#mkWin .it .more input', '80'); await A.tap('#mkWin .it .more .go')

@@ -61,7 +61,7 @@
   const fmt = n => Number(n).toLocaleString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB');
   // esineen kuva pelin huonekaluista
   function spriteOf(def) { let best = null; for (const k of Object.keys(ISO.FURNI || {})) if ((def === k || def.startsWith(k + '_')) && (!best || k.length > best.length)) best = k; return best; }
-  function picUrl(def) { const k = spriteOf(def); if (!k) return ''; const d = ISO.FURNI[k]; return d.base + (d.card ? 'kortti_0' : 'rot_0') + '.png'; }
+  function picUrl(def) { const k = spriteOf(def); if (!k) return ''; const d = ISO.FURNI[k]; return d.base + (d.card ? 'card/kortti_0' : 'rot_0') + '.png'; }
   const badge = (rar, serial, max) => `<span class="rb ${esc(rar)}">${esc(ISO.t('rar_' + rar))}</span>` + (serial ? `<span class="ser">#${serial}${max ? '/' + max : ''}</span>` : '');
 
   const css = `#mkBtn{position:fixed;left:10px;top:calc(48px + env(safe-area-inset-top));z-index:6;height:36px;display:flex;align-items:center;gap:6px;padding:0 12px 0 8px;font-size:14px}

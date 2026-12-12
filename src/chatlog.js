@@ -23,7 +23,7 @@
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const bar = document.getElementById('chatBar');
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'hist'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'chatLog');
-  btn.innerHTML = '<img src="assets/ui/icons/keskusteluhistoria.png" alt="" aria-hidden="true">';
+  btn.innerHTML = '<img src="assets/ui/icons/s/keskusteluhistoria.png" alt="" aria-hidden="true">';
   if (bar) bar.prepend(btn);
   const box = document.createElement('section'); box.id = 'chatLog'; box.hidden = true;
   box.innerHTML = '<header><span class="title"></span><button type="button" class="close">×</button></header><ol></ol>';

@@ -132,7 +132,7 @@ async def main():
             ok(await B.evaluate("!document.querySelector('#profile').hidden && document.querySelector('#profile .name').textContent") == an, 'A:n profiili aukeaa samalla')
             # profiilin tausta ja merkki
             ok('tausta_talvi.png' in await B.evaluate("getComputedStyle(document.querySelector('#profile .pic')).backgroundImage"), 'profiilikuvan taustakuva')
-            ok(await B.evaluate("(()=>{const i=document.querySelector('#profile .badges img');const r=i.getBoundingClientRect();return i.complete&&i.naturalWidth===1074&&r.width===40&&r.height===40})()"), 'Beta-merkki: alkuperäinen kuva reunat rajattuna (1074) näytetään 40×40')
+            ok(await B.evaluate("(()=>{const i=document.querySelector('#profile .badges img');const r=i.getBoundingClientRect();return i.complete&&i.naturalWidth===128&&i.src.includes('/badges/s/')&&r.width===40&&r.height===40})()"), 'Beta-merkki: laadukas pienennös (128) näytetään 40×40')
             # kaveripyyntö: B lähettää, A hyväksyy
             ok(await B.inner_text('#profile .friend') == 'Lisää kaveriksi', 'profiilissa Lisää kaveriksi')
             await B.click('#profile .friend'); await B.wait_for_timeout(200)
