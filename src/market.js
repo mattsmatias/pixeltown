@@ -13,7 +13,7 @@
   'use strict';
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
   Object.assign(ISO.T.fi, {
-    m_banner: '<i>RARE</i> & <i>LTD</i> -markkina', m_banner_sub: 'Seuraa esineiden arvoa ja hintakehitystä!', m_cats: 'Kategoriat', m_filters: 'Suodattimet',
+    m_cats: 'Kategoriat', m_filters: 'Suodattimet',
     m_c_all: 'Kaikki kategoriat', m_c_all2: 'Kaikki', m_c_up: 'Arvo nousussa', m_c_down: 'Arvo laskussa', m_rarity: 'Harvinaisuus', m_common: 'Perus',
     m_price: 'Hinta (kolikot)', m_min: 'Min', m_max: 'Max', m_order: 'Järjestys', m_refresh: 'Päivitä', m_s_value: 'Suurin arvo ensin', m_s_trend: 'Suurin nousu ensin',
     m_view_list: 'Lista', m_view_grid: 'Ruudukko', m_edition: 'Painos: {n} kpl', m_circ: 'Kierrossa: {n} kpl', m_30d: '30 päivää', m_noval: 'Ei arvoa', m_page: 'Sivu {n}',
@@ -65,7 +65,7 @@
     mk_h_sold: 'Myit {o}:lle', mk_h_bought: 'Ostit {o}:lta', mk_h_got: 'sait {n}', adm_reason10: 'Syy (vähintään 10 merkkiä)',
   });
   Object.assign(ISO.T.en, {
-    m_banner: '<i>RARE</i> & <i>LTD</i> market', m_banner_sub: 'Follow item values and price trends!', m_cats: 'Categories', m_filters: 'Filters',
+    m_cats: 'Categories', m_filters: 'Filters',
     m_c_all: 'All categories', m_c_all2: 'All', m_c_up: 'Value rising', m_c_down: 'Value falling', m_rarity: 'Rarity', m_common: 'Common',
     m_price: 'Price (coins)', m_min: 'Min', m_max: 'Max', m_order: 'Order', m_refresh: 'Refresh', m_s_value: 'Highest value first', m_s_trend: 'Biggest rise first',
     m_view_list: 'List', m_view_grid: 'Grid', m_edition: 'Edition: {n}', m_circ: 'In circulation: {n}', m_30d: '30 days', m_noval: 'No value', m_page: 'Page {n}',
@@ -291,9 +291,6 @@
     #mkWin{height:min(86vh,780px)}#mkWin.wide{width:min(1120px,calc(100% - 24px));height:min(92vh,780px)}
     #mkWin.wide:not(.tmk) .body{max-width:760px;margin:0 auto;width:100%;box-sizing:border-box}
     #mkWin.wide.tmk .body{padding-right:384px}#mkWin.wide.tmk #mkCard{left:auto;width:372px;border-left:2px solid var(--bd);border-radius:0 9px 9px 0}#mkWin.wide.tmk #mkCard .x{display:none}#mkWin.wide.tmk #mkCard .big{height:112px}#mkWin.wide.tmk #mkCard .big img{height:100px}
-    #mkWin .bnr{position:relative;aspect-ratio:1015/145;background:url(assets/ui/market/banneri.png) center/100% 100% no-repeat;margin-bottom:8px;display:flex;flex-direction:column;justify-content:center;padding:0 23% 0 32%;box-sizing:border-box;min-width:0}
-    #mkWin .bnr b{font-size:clamp(11px,3.5vw,19px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 0 #1a0b3d}#mkWin .bnr b i{font-style:normal;color:var(--gold)}
-    #mkWin .bnr span{font-size:clamp(8px,2.5vw,12px);color:#E6E0FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #mkWin .flt3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-bottom:6px}#mkWin .flt3 select{min-width:0;width:100%}
     #mkWin .vw{display:flex;gap:4px}#mkWin .vw button,#mkWin .pager button{min-width:34px;height:34px;border:2px solid var(--bd);border-radius:6px;background:var(--card);color:var(--txt);cursor:pointer;font:700 14px 'Ubuntu',system-ui,sans-serif}
     #mkWin .vw button.on,#mkWin .pager button.on{background:var(--act);border-color:var(--act);color:#06213a}
@@ -360,6 +357,8 @@
   // ---------- Market UI 3.0: yhteinen design system (värit, mitat, spritepohjat 9-viipaleina) ----------
   // 9-viipaleen reunaleveys = puolet arkin pikseleistä: 2× näytöillä arkin pikselit osuvat 1:1 laitteen pikseleihin.
   const S9 = (v, sl, w, fill = ' fill') => `border-style:solid;border-color:transparent;border-width:${w};border-image:var(--ui-${v}) ${sl}${fill} / ${w} stretch`;
+  // painikkeet: spriten takana ei saa olla CSS-taustaa tai varjoa, muuten pyöristettyjen kulmien läpi näkyy värejä
+  const S9b = (v, sl, w) => S9(v, sl, w) + ';background:none!important;box-shadow:none!important';
   const ARROW = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h5v1H0zM1 1h3v1H1zM2 2h1v1H2z' fill='%230e1b33'/%3E%3C/svg%3E")`;
   const css6 = `
     #mkWin .yla{display:none}#mkWin.ui .yla{display:block}
@@ -378,25 +377,25 @@
     /* navigointi */
     #mkWin .tabs{flex:none;gap:8px;padding:0 0 8px;margin-bottom:8px;border-bottom:1px solid var(--bd)}
     #mkWin .mtab{height:40px;gap:6px;padding:0 2px;font:700 13px/1 'Ubuntu',system-ui,sans-serif;justify-content:center}#mkWin .mtab img{width:22px;height:22px}
-    #mkWin.ui .tabs button{${S9('tab', 22, '8px')}}#mkWin.ui .tabs button.on{${S9('tab-on', 22, '8px')};color:#05202f}
+    #mkWin.ui .tabs button{${S9b('tab', 22, '8px')}}#mkWin.ui .tabs button.on{${S9b('tab-on', 22, '8px')};color:#05202f}
     @media (max-width:430px){#mkWin .tabs{gap:4px}#mkWin .mtab{font-size:12px;gap:4px}#mkWin .mtab img{width:18px;height:18px}}
     @media (max-width:340px){#mkWin .mtab img{display:none}}@media (max-width:380px){#mkWin .tabs.n5 .mtab img{display:none}}
     @media (min-width:600px){#mkWin:not(.wide){width:min(560px,calc(100% - 24px))}}
     #mkWin.wide .tabs{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}#mkWin.wide .tabs .mtab{grid-column:auto!important}
     /* painikkeet: sama rakenne, vain väri vaihtuu */
     #mkWin .mbtn{height:36px;min-height:36px;padding:0 12px;font:700 13px/1 'Ubuntu',system-ui,sans-serif;white-space:nowrap;justify-content:center;transition:filter .1s}
-    #mkWin.ui .mbtn{${S9('sin', 20, '10px')};color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45)}
-    #mkWin.ui .mbtn:hover:not(:disabled){filter:brightness(1.08)}#mkWin .mbtn:focus-visible,#mkWin .mtab:focus-visible,#mkCard button:focus-visible,#mkWin .pager button:focus-visible,#mkWin .vw button:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+    #mkWin.ui .mbtn{${S9b('sin', 20, '10px')};color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+    #mkWin.ui .mbtn:hover:not(:disabled),#mkWin.ui .mtab:hover{filter:brightness(1.08)}#mkWin.ui .mbtn:hover,#mkWin.ui .mtab:hover,#mkWin.ui .mtab.on{background:none!important;box-shadow:none!important}#mkWin .mbtn:focus-visible,#mkWin .mtab:focus-visible,#mkCard button:focus-visible,#mkWin .pager button:focus-visible,#mkWin .vw button:focus-visible{outline:2px solid var(--act);outline-offset:2px}
     #mkWin.ui .mbtn:active:not(:disabled){border-image-source:var(--ui-sin-p)}
     #mkWin.ui .mbtn.c{border-image-source:var(--ui-syaani);color:#05202f;text-shadow:none}#mkWin.ui .mbtn.c:active:not(:disabled){border-image-source:var(--ui-syaani-p)}
-    #mkWin.ui .mbtn.g{border-image-source:var(--ui-vihr);background:none!important}#mkWin.ui .mbtn.g:active:not(:disabled){border-image-source:var(--ui-vihr-p)}
+    #mkWin.ui .mbtn.g{border-image-source:var(--ui-vihr)}#mkWin.ui .mbtn.g:active:not(:disabled){border-image-source:var(--ui-vihr-p)}
     #mkWin.ui .mbtn.p{border-image-source:var(--ui-viol)}#mkWin.ui .mbtn.p:active:not(:disabled){border-image-source:var(--ui-viol-p)}
     #mkWin.ui .mbtn.r{border-image-source:var(--ui-pun)}
     #mkWin.ui .mbtn:disabled{border-image-source:var(--ui-harm);color:#33465a;text-shadow:none;cursor:default;opacity:1}
     /* kentät: tyhjä kenttäpohja + erillinen nuoli; teksti ei mene nuolen päälle */
     #mkWin.ui select{${S9('kentta', 18, '9px', '')};background:#CFE0EF ${ARROW} no-repeat right 10px center/10px 6px;background-clip:padding-box;height:36px;padding:0 26px 0 4px;
       font:400 13px/1 'Ubuntu',system-ui,sans-serif;color:#0e1b33;appearance:none;-webkit-appearance:none;min-width:0;text-overflow:ellipsis}
-    #mkWin.ui .fqw{${S9('kentta', 18, '9px')};height:36px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 4px;background:none}
+    #mkWin.ui .fqw{${S9b('kentta', 18, '9px')};height:36px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 4px;background:none}
     #mkWin.ui .fqw img{width:18px;height:18px;flex:none;position:static;transform:none;margin:0}#mkWin.ui .fqw input{flex:1;min-width:0;height:100%;border:0!important;background:none!important;outline:none;padding:0;font:400 14px 'Ubuntu',system-ui,sans-serif;color:#0e1b33;border-image:none!important}
     #mkWin.ui .fqw:focus-within{filter:drop-shadow(0 0 0 var(--act)) brightness(1.04)}
     #mkWin.ui form.f input,#mkWin.ui .more input,#mkWin.ui .log.tr input{${S9('kentta', 18, '9px', '')};background:#CFE0EF;background-clip:padding-box;height:36px;box-sizing:border-box;padding:0 4px;font:400 14px 'Ubuntu',system-ui,sans-serif;color:#0e1b33;outline:none;min-width:0}
@@ -410,11 +409,9 @@
     #mkWin .ck{height:28px;padding:0;border:0!important;background:none!important;gap:6px;font:700 13px 'Ubuntu',system-ui,sans-serif;border-image:none!important}
     #mkWin.ui .ck .bx{width:18px;height:18px;border:0;border-radius:0;background:var(--ui-ruutu) center/100% 100% no-repeat!important;box-shadow:none!important}#mkWin.ui .ck input:checked+.bx{background-image:var(--ui-ruutu-ok)!important}
     #mkWin .vw{gap:4px}#mkWin .vw button{width:36px;min-width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center}
-    #mkWin.ui .vw button{${S9('nak', 18, '9px')}}#mkWin.ui .vw button.on{${S9('nak-on', 20, '10px')};color:#05202f}
+    #mkWin.ui .vw button{${S9b('nak', 18, '9px')}}#mkWin.ui .vw button.on{${S9b('nak-on', 20, '10px')};color:#05202f}
     #mkWin .feeline{font-size:11px;color:var(--fl);margin:0 0 8px}
-    /* banneri: alkuperäinen kuvasuhde */
-    #mkWin .bnr{margin-bottom:8px;padding:0 22% 0 33%}#mkWin .bnr b{font-size:clamp(11px,3.3vw,18px)}#mkWin .bnr span{font-size:clamp(10px,2.6vw,12px)}
-    @media (max-width:359px){#mkWin .bnr span{display:none}#mkWin .flt3{grid-template-columns:minmax(0,1fr)}}
+    @media (max-width:359px){#mkWin .flt3{grid-template-columns:minmax(0,1fr)}}
     /* kauppaan kompaktit rivit */
     #mkWin .rows{gap:8px}
     #mkWin .it.r3{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);margin:0}
@@ -439,11 +436,11 @@
     #mkWin.ui .fr.rare,#mkWin.ui #mkCard .fr.rare{border-image-source:var(--ui-k-ltd);background:radial-gradient(circle at 50% 42%,#6b5220,#231706 74%);background-clip:padding-box}
     #mkWin.ui .fr.ltd,#mkWin.ui #mkCard .fr.ltd{border-image-source:var(--ui-k-ltd);background:radial-gradient(circle at 50% 42%,#262a36,#08090d 76%);background-clip:padding-box}
     #mkWin .rb{font:700 10px/14px 'Ubuntu',system-ui,sans-serif;letter-spacing:.04em}
-    #mkWin.ui .rb{${S9('p-perus', 16, '5px')};padding:0 3px;color:#DCE8F5}#mkWin.ui .rb.rare{border-image-source:var(--ui-p-ltd);color:#FFE3A0}#mkWin.ui .rb.ltd{border-image-source:var(--ui-p-ltd);color:var(--gold)}
+    #mkWin.ui .rb{${S9b('p-perus', 16, '5px')};padding:0 3px;color:#DCE8F5}#mkWin.ui .rb.rare{border-image-source:var(--ui-p-ltd);color:#FFE3A0}#mkWin.ui .rb.ltd{border-image-source:var(--ui-p-ltd);color:var(--gold)}
     #mkWin .sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#mkWin .ser{margin:0;font:700 11px 'Ubuntu',system-ui,sans-serif;color:var(--gold)}
     /* sivutus */
     #mkWin .pager{gap:4px;margin:12px 0 4px}#mkWin .pager button{min-width:36px;height:36px;padding:0 4px;font:700 13px 'Ubuntu',system-ui,sans-serif}
-    #mkWin.ui .pager button{${S9('sivu', 20, '10px')}}#mkWin.ui .pager button.on{${S9('sivu-on', 22, '10px')};color:#05202f}
+    #mkWin.ui .pager button{${S9b('sivu', 20, '10px')}}#mkWin.ui .pager button.on{${S9b('sivu-on', 22, '10px')};color:#05202f}
     /* esinenäkymä */
     #mkCard{background:var(--area);display:flex;flex-direction:column}
     #mkCard .top{flex:none;display:flex;align-items:center;gap:4px;min-height:44px;padding:4px 4px 4px 12px;border-bottom:1px solid var(--bd)}
@@ -454,11 +451,11 @@
     #mkWin.wide.tmk #mkCard .big{height:clamp(96px,18vh,132px)}#mkWin.wide.tmk #mkCard .big img{height:auto}
     #mkCard .sub{display:flex;align-items:center;gap:8px;margin-bottom:8px}#mkCard .sub .ed{font-size:11px;color:var(--mut)}
     #mkCard .ctabs{margin:0 0 8px;gap:8px}#mkCard .ctabs button{height:34px;font:700 13px 'Ubuntu',system-ui,sans-serif}
-    #mkWin.ui #mkCard .ctabs button{${S9('tab', 22, '11px')};background:none}#mkWin.ui #mkCard .ctabs button.on{${S9('tab-on', 22, '11px')};color:#05202f}
+    #mkWin.ui #mkCard .ctabs button{${S9b('tab', 22, '11px')}}#mkWin.ui #mkCard .ctabs button.on{${S9b('tab-on', 22, '11px')};color:#05202f}
     #mkCard .val{margin:4px 0}#mkCard .val .big2{font-size:22px}#mkCard .val .big2 .coin{width:20px;height:20px}
     #mkCard .chgs{gap:4px 12px;margin:0 0 8px;font-size:11px}
     #mkCard .rng{gap:4px;margin:0 0 4px}#mkCard .rng button{height:32px;font:700 12px 'Ubuntu',system-ui,sans-serif}
-    #mkWin.ui #mkCard .rng button{${S9('sivu', 20, '10px')};background:none}#mkWin.ui #mkCard .rng button.on{${S9('sivu-on', 22, '10px')};color:#05202f}
+    #mkWin.ui #mkCard .rng button{${S9b('sivu', 20, '10px')}}#mkWin.ui #mkCard .rng button.on{${S9b('sivu-on', 22, '10px')};color:#05202f}
     #mkCard .ccap{font-size:11px;color:var(--mut);margin:4px 0}
     #mkCard .chart{height:140px;margin-bottom:8px}
     #mkCard .nov{display:flex;flex-direction:column;gap:2px;margin:4px 0 8px}#mkCard .nov b{font-size:14px}#mkCard .nov span{font-size:12px;color:var(--mut)}#mkCard .nov small{font-size:11px;color:var(--fl)}
@@ -689,8 +686,7 @@
         `<div class="grp"><span>${esc(ISO.t('m_order'))}</span>${sorts}</div><button type="button" class="mbtn c rf">${esc(ISO.t('m_refresh'))}</button></section></aside>` +
         `<div class="mid"><div class="flt2">${search}</div>${fee}${rows}${pager}</div></div>`;
     } else {
-      body.innerHTML = `<div class="bnr"><b>${ISO.t('m_banner')}</b><span>${esc(ISO.t('m_banner_sub'))}</span></div>` +
-        `<div class="flt3"><select class="fc" aria-label="${esc(ISO.t('m_cats'))}">${cats.map(([v, k]) => `<option value="${v}">${esc(ISO.t(k))}</option>`).join('')}</select>${sorts}</div>` +
+      body.innerHTML = `<div class="flt3"><select class="fc" aria-label="${esc(ISO.t('m_cats'))}">${cats.map(([v, k]) => `<option value="${v}">${esc(ISO.t(k))}</option>`).join('')}</select>${sorts}</div>` +
         `<div class="flt4">${search}<div class="vw"><button type="button" data-v="grid" class="${flt.view === 'grid' ? 'on' : ''}" aria-label="${esc(ISO.t('m_view_grid'))}" aria-pressed="${flt.view === 'grid'}"><i class="gi"></i></button>` +
         `<button type="button" data-v="list" class="${flt.view === 'list' ? 'on' : ''}" aria-label="${esc(ISO.t('m_view_list'))}" aria-pressed="${flt.view === 'list'}"><i class="li"></i></button></div></div>` +
         `<div class="cks">${rarChecks}${fee}</div>${rows}${pager}`;
