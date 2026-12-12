@@ -18,9 +18,13 @@ async def login(ctx, name, lang):
     await pg.fill('#auth [name=email]', name.lower() + '@t.fi'); await pg.fill('#auth [name=pass]', 'salasana1'); await pg.click('#auth button.main')
     await pg.wait_for_function("ISO.online && ISO.online.active", timeout=10000); await pg.wait_for_timeout(600); return pg, errs
 async def market(pg):
-    await pg.evaluate("ISO.market.close()"); await pg.click('#mkBtn'); await pg.click('#mkWin .tabs [data-t=market]'); await pg.wait_for_selector('#mkWin .it .mv', timeout=5000); await pg.wait_for_timeout(400)
+    await pg.evaluate("ISO.market.close()"); await pg.click('#mkBtn'); await pg.click('#mkWin .tabs [data-t=market]'); await pg.wait_for_selector('#mkWin .it .trb', timeout=5000); await pg.wait_for_timeout(400)
 async def card(pg, item, rng=None):
-    await pg.click(f'#mkWin .it[data-item="{item}"] .nm'); await pg.wait_for_selector('#mkCard .sc', timeout=6000)
+    if await pg.locator(f'#mkWin .it[data-item="{item}"]').count() == 0:   # toisella sivulla
+        for _ in range(5):
+            await pg.click('#mkWin .pager button[aria-label]:not([disabled]) >> nth=-1'); await pg.wait_for_timeout(200)
+            if await pg.locator(f'#mkWin .it[data-item="{item}"]').count(): break
+    await pg.click(f'#mkWin .it[data-item="{item}"] .nm'); await pg.wait_for_function(f"document.querySelector('#mkCard .sc') && !document.querySelector('#mkCard').hidden && document.querySelector('#mkCard .top b').textContent !== '' && !document.querySelector('#mkCard').dataset.wait", timeout=6000)
     if rng: await pg.click(f'#mkCard .rng [data-r="{rng}"]')
     await pg.wait_for_timeout(300)
 async def no_hscroll(pg, name):
@@ -39,9 +43,9 @@ async def main():
             await market(D); await D.screenshot(path=str(OUT / 'fi_kauppa_tietokone.png'))
             rows = await text(D, '#mkWin .body')
             ok('Arvo' in rows and 'Myyjän pyyntö' in rows, 'kaupparivillä arvo ja myyjän pyyntö erikseen')
-            ok(await D.locator(f'#mkWin .it[data-item="{ASK["juhla"]}"] .mv .up').count() == 1, 'nouseva arvo: vihreä ▲ rivillä')
-            ok(await D.locator(f'#mkWin .it[data-item="{ASK["sini"]}"] .mv .dn').count() == 1, 'laskeva arvo: punainen ▼ rivillä')
-            ok('ei tietoja' in await text(D, f'#mkWin .it[data-item="{ASK["uusi"]}"] .mv'), 'ei arvoa: "ei tietoja"')
+            ok(await D.locator(f'#mkWin .it[data-item="{ASK["juhla"]}"] .trb.up').count() == 1, 'nouseva arvo: vihreä ▲ rivillä')
+            ok(await D.locator(f'#mkWin .it[data-item="{ASK["sini"]}"] .trb.dn').count() == 1, 'laskeva arvo: punainen ▼ rivillä')
+            ok('Ei arvoa' in await text(D, f'#mkWin .it[data-item="{ASK["uusi"]}"] .trb'), 'ei arvoa: "Ei arvoa"')
             await card(D, ASK['juhla']); c = await text(D, '#mkCard .sc')
             for k in ('Markkina-arvo', 'Viimeisin kauppahinta', 'Halvin myynti-ilmoitus', 'Korkein hyväksytty kauppa', 'Toteutuneet kaupat', 'Arvio päivitetty', 'Painos', 'Olemassa nyt', 'Tämä kappale', 'Myyjän pyyntö'):
                 ok(k in c, f'arvokortissa: {k}')
@@ -54,14 +58,13 @@ async def main():
                 await D.click(f'#mkCard .rng [data-r="{r}"]'); await D.wait_for_timeout(200)
                 ok(await D.locator(f'#mkCard .rng [data-r="{r}"].on').count() == 1, f'aikaväli {r} valittu')
             await D.screenshot(path=str(OUT / 'fi_arvokortti_nouseva_kaikki.png'))
-            await D.click('#mkCard .x'); await card(D, ASK['sini'], '30')
+            await card(D, ASK['sini'], '30')
             ok(await D.locator('#mkCard .val .chg.dn').count() == 1, 'laskeva: punainen nuoli alas'); await D.screenshot(path=str(OUT / 'fi_arvokortti_laskeva_30pv.png'))
-            await D.click('#mkCard .x'); await card(D, ASK['tasa'], '30')
+            await card(D, ASK['tasa'], '30')
             ok(await D.locator('#mkCard .val .chg.fl').count() == 1 and '0 %' in await text(D, '#mkCard .val .chg'), 'muuttumaton: harmaa 0 %'); await D.screenshot(path=str(OUT / 'fi_arvokortti_tasainen.png'))
-            await D.click('#mkCard .x'); await card(D, ASK['uusi'])
+            await card(D, ASK['uusi'])
             c = await text(D, '#mkCard .sc'); ok('Ei riittävästi kauppatietoja' in c and '2/5' in c, 'liian vähän kauppoja: selittävä teksti, ei arvoa')
             ok('Arvokäyrä tulee näkyviin' in c, 'ei arvoa: neutraali viiva ja selitys'); await D.screenshot(path=str(OUT / 'fi_arvokortti_ei_tietoja.png'))
-            await D.click('#mkCard .x')
             await D.click('#mkWin .tabs [data-t=admin]'); await D.wait_for_selector('#mkWin .log.tr', timeout=5000)
             await D.evaluate("document.querySelector('#mkWin .log.tr').scrollIntoView()"); await D.screenshot(path=str(OUT / 'fi_yllapito_tarkistus.png'))
             ok(await D.locator('#mkWin .log.tr .fg').count() >= 5, 'ylläpito näkee kaupat ja merkintäpainikkeet')
@@ -69,6 +72,8 @@ async def main():
             for lang in ('fi', 'en'):
                 Mo, me = await login(await b.new_context(**mob), 'Aino' + T, lang)
                 await market(Mo); await no_hscroll(Mo, f'{lang} kauppa puhelin'); await Mo.screenshot(path=str(OUT / f'{lang}_kauppa_puhelin.png'))
+                await Mo.click('#mkWin .vw [data-v=grid]'); await Mo.wait_for_timeout(200); await no_hscroll(Mo, f'{lang} ruudukko'); await Mo.screenshot(path=str(OUT / f'{lang}_ruudukko_puhelin.png'))
+                ok(await Mo.locator('#mkWin .rows.grid2 .it').count() >= 2, f'{lang}: ruudukkonäkymä'); await Mo.click('#mkWin .vw [data-v=list]')
                 await card(Mo, ASK['juhla']); await no_hscroll(Mo, f'{lang} arvokortti puhelin'); await Mo.screenshot(path=str(OUT / f'{lang}_arvokortti_puhelin.png'))
                 await Mo.evaluate("document.querySelector('#mkCard .sc').scrollTop=400"); await Mo.wait_for_timeout(150); await Mo.screenshot(path=str(OUT / f'{lang}_arvokortti_puhelin_alas.png'))
                 if lang == 'en': ok('Market value' in await text(Mo, '#mkCard .sc') and 'Asking price' in await text(Mo, '#mkCard .sc'), 'englanniksi')
@@ -78,11 +83,11 @@ async def main():
                 await Mo.screenshot(path=str(OUT / f'{lang}_tavallinen_puhelin.png'))
                 ok(not me, f'{lang}: ei JS-virheitä {me[:1]}')
             # --- reaaliaikainen päivitys: avoin kortti päivittyy, kun joku ostaa
-            await D.click('#mkWin .tabs [data-t=market]'); await D.wait_for_selector('#mkWin .it .mv'); await card(D, ASK['tasa'])
+            await D.click('#mkWin .tabs [data-t=market]'); await D.wait_for_selector('#mkWin .it .trb'); await card(D, ASK['tasa'])
             before = await text(D, '#mkCard .sc')
             E, ee = Mo, []   # Aino (puhelin) ostaa – uusi kirjautuminen ylittäisi testipalvelimen kirjautumisrajan
             await E.evaluate(f"""new Promise(r => {{ const off = ISO.net.on(m => {{ if (m.h === 'mk_list') {{ off(); const l = m.list.find(x => x.item === {ASK['tasa']}); ISO.net.send({{ h: 'mk_buy', listing: l.id, price: l.price, ref: 'shot' + Date.now() }}); setTimeout(r, 800); }} }}); ISO.net.send({{ h: 'mk_list' }}); }})""")
-            await D.wait_for_function("!document.querySelector('#mkCard .sc').innerText.includes('64') || document.querySelector('#mkCard .sc').innerText.includes('Tavaraluettelossa')", timeout=6000)
+            await D.wait_for_function('b => document.querySelector("#mkCard .sc").innerText !== b', arg=before, timeout=6000)
             after = await text(D, '#mkCard .sc')
             ok(before != after, 'avoin arvokortti päivittyi toisen pelaajan oston jälkeen')
             ok(not de and not ee, f'tietokone: ei JS-virheitä {de[:1]} {ee[:1]}')

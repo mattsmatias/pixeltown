@@ -13,11 +13,17 @@
   'use strict';
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
   Object.assign(ISO.T.fi, {
+    m_banner: '<i>RARE</i> & <i>LTD</i> -markkina', m_banner_sub: 'Seuraa esineiden arvoa ja hintakehitystä!', m_cats: 'Kategoriat', m_filters: 'Suodattimet',
+    m_c_all: 'Kaikki kategoriat', m_c_all2: 'Kaikki', m_c_fav: 'Suosikit', m_c_up: 'Arvo nousussa', m_c_down: 'Arvo laskussa', m_rarity: 'Harvinaisuus', m_common: 'Perus',
+    m_price: 'Hinta (kolikot)', m_min: 'Min', m_max: 'Max', m_order: 'Järjestys', m_refresh: 'Päivitä', m_s_value: 'Suurin arvo ensin', m_s_trend: 'Suurin nousu ensin',
+    m_view_list: 'Lista', m_view_grid: 'Ruudukko', m_edition: 'Painos: {n} kpl', m_circ: 'Kierrossa: {n} kpl', m_30d: '30 päivää', m_noval: 'Ei arvoa', m_page: 'Sivu {n}',
+    m_prev: 'Edellinen sivu', m_next: 'Seuraava sivu', m_first: 'Ensimmäinen sivu', m_last: 'Viimeinen sivu', m_fav_add: 'Lisää suosikkeihin', m_fav_del: 'Poista suosikeista',
+    m_buy_btn: 'Osta: {p}', m_buy_sure: 'Vahvista osto: {p}', m_tab_value: 'Arvo & historia', m_tab_info: 'Tiedot', m_none_fav: 'Ei suosikkeja vielä – lisää sydämellä.', m_none_found: 'Haulla ei löytynyt esineitä.',
     v_value: 'Markkina-arvo', v_ask: 'Myyjän pyyntö', v_last: 'Viimeisin kauppahinta', v_low: 'Halvin myynti-ilmoitus', v_high: 'Korkein hyväksytty kauppa',
     v_count: 'Toteutuneet kaupat', v_count_n: '{n}', v_count_x: '{n} (+{x} ei mukana)', v_updated: 'Arvio päivitetty', v_edition: 'Painos', v_existing: 'Olemassa nyt', v_serial: 'Tämä kappale',
     v_none: 'Ei riittävästi kauppatietoja', v_none_more: '{t}/{mt} kauppaa ja {p}/{mp} ostaja–myyjä-paria viimeisen {d} päivän aikana.',
     v_stale: 'Vanhentunut', v_stale_more: 'Tuoreita kauppoja ei ole tarpeeksi: näytetään viimeisin tunnettu arvio.',
-    v_common: 'Tavallisella esineellä ei ole markkina-arvoa.', v_r7: '7 pv', v_r30: '30 pv', v_r90: '90 pv', v_rall: 'Kaikki',
+    v_common: 'Tavallisella esineellä ei ole markkina-arvoa.', v_common_short: 'Ei arvoa (Perus)', v_r7: '7 pv', v_r30: '30 pv', v_r90: '90 pv', v_rall: 'Kaikki',
     v_nochange: 'ei vertailuarvoa', v_chart_none: 'Arvokäyrä tulee näkyviin, kun arvio on muodostunut.',
     v_basis: 'Arvo on {d} päivän hyväksyttyjen kauppojen mediaani (vähintään {mt} kauppaa ja {mp} paria). Ilmoitukset, lahjat ja ylläpidon jaot eivät vaikuta.',
     v_row: 'Arvo {v}', v_row_none: 'Arvo: ei tietoja', v_chart: 'Arvokäyrä', v_tip: '{v} · {d}',
@@ -58,11 +64,17 @@
     mk_h_sold: 'Myit {o}:lle', mk_h_bought: 'Ostit {o}:lta', mk_h_got: 'sait {n}', adm_reason10: 'Syy (vähintään 10 merkkiä)',
   });
   Object.assign(ISO.T.en, {
+    m_banner: '<i>RARE</i> & <i>LTD</i> market', m_banner_sub: 'Follow item values and price trends!', m_cats: 'Categories', m_filters: 'Filters',
+    m_c_all: 'All categories', m_c_all2: 'All', m_c_fav: 'Favourites', m_c_up: 'Value rising', m_c_down: 'Value falling', m_rarity: 'Rarity', m_common: 'Common',
+    m_price: 'Price (coins)', m_min: 'Min', m_max: 'Max', m_order: 'Order', m_refresh: 'Refresh', m_s_value: 'Highest value first', m_s_trend: 'Biggest rise first',
+    m_view_list: 'List', m_view_grid: 'Grid', m_edition: 'Edition: {n}', m_circ: 'In circulation: {n}', m_30d: '30 days', m_noval: 'No value', m_page: 'Page {n}',
+    m_prev: 'Previous page', m_next: 'Next page', m_first: 'First page', m_last: 'Last page', m_fav_add: 'Add to favourites', m_fav_del: 'Remove from favourites',
+    m_buy_btn: 'Buy: {p}', m_buy_sure: 'Confirm purchase: {p}', m_tab_value: 'Value & history', m_tab_info: 'Details', m_none_fav: 'No favourites yet – add one with the heart.', m_none_found: 'No items match.',
     v_value: 'Market value', v_ask: 'Asking price', v_last: 'Last sale price', v_low: 'Cheapest listing', v_high: 'Highest accepted sale',
     v_count: 'Completed sales', v_count_n: '{n}', v_count_x: '{n} (+{x} not counted)', v_updated: 'Estimate updated', v_edition: 'Edition', v_existing: 'Existing now', v_serial: 'This copy',
     v_none: 'Not enough trade data', v_none_more: '{t}/{mt} sales and {p}/{mp} buyer–seller pairs in the last {d} days.',
     v_stale: 'Outdated', v_stale_more: 'Not enough recent sales: showing the last known estimate.',
-    v_common: 'Common items have no market value.', v_r7: '7 d', v_r30: '30 d', v_r90: '90 d', v_rall: 'All',
+    v_common: 'Common items have no market value.', v_common_short: 'No value (Common)', v_r7: '7 d', v_r30: '30 d', v_r90: '90 d', v_rall: 'All',
     v_nochange: 'no comparison', v_chart_none: 'The value curve appears once an estimate exists.',
     v_basis: 'The value is the median of accepted sales in the last {d} days (at least {mt} sales and {mp} pairs). Listings, gifts and staff issues do not count.',
     v_row: 'Value {v}', v_row_none: 'Value: no data', v_chart: 'Value curve', v_tip: '{v} · {d}',
@@ -272,7 +284,60 @@
     #mkWin .sec h5.sh{margin:8px 0 4px;font-size:12px;color:var(--mut)}#mkWin .log.tr .more{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;width:100%}#mkWin .log.tr .more[hidden]{display:none}#mkWin .log.tr .more input{flex:1;min-width:120px}
     #mkCard .chgs{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--mut);margin-bottom:4px}#mkCard .chgs b{font-weight:700}
     #mkCard .kv{grid-template-columns:minmax(0,1fr) auto}#mkCard .kv b{white-space:nowrap}#mkCard .kv .g{color:var(--gold)}`;
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css + css2 + css3 }));
+  const css4 = `
+    #mkWin .mbtn img{display:none}#mkWin .mbtn{padding:0 12px}
+    #mkWin{height:min(86vh,780px)}#mkWin.wide{width:min(1120px,calc(100% - 24px));height:min(92vh,780px)}
+    #mkWin.wide:not(.tmk) .body{max-width:760px;margin:0 auto;width:100%;box-sizing:border-box}
+    #mkWin.wide.tmk .body{padding-right:384px}#mkWin.wide.tmk #mkCard{left:auto;width:372px;border-left:2px solid var(--bd);border-radius:0 9px 9px 0}#mkWin.wide.tmk #mkCard .x{display:none}
+    #mkWin .bnr{position:relative;aspect-ratio:1015/145;background:url(assets/ui/market/banneri.png) center/100% 100% no-repeat;margin-bottom:8px;display:flex;flex-direction:column;justify-content:center;padding:0 23% 0 32%;box-sizing:border-box;min-width:0}
+    #mkWin .bnr b{font-size:clamp(11px,3.5vw,19px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 0 #1a0b3d}#mkWin .bnr b i{font-style:normal;color:var(--gold)}
+    #mkWin .bnr span{font-size:clamp(8px,2.5vw,12px);color:#E6E0FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #mkWin .flt3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-bottom:6px}#mkWin .flt3 select{min-width:0;width:100%}
+    #mkWin .vw{display:flex;gap:4px}#mkWin .vw button,#mkWin .pager button{min-width:34px;height:34px;border:2px solid var(--bd);border-radius:6px;background:var(--card);color:var(--txt);cursor:pointer;font:700 14px 'Ubuntu',system-ui,sans-serif}
+    #mkWin .vw button.on,#mkWin .pager button.on{background:var(--act);border-color:var(--act);color:#06213a}
+    #mkWin .vw i{display:block;width:14px;height:14px;margin:auto}#mkWin .vw .gi{background:conic-gradient(currentColor 0 0) 0 0/6px 6px,conic-gradient(currentColor 0 0) 8px 0/6px 6px,conic-gradient(currentColor 0 0) 0 8px/6px 6px,conic-gradient(currentColor 0 0) 8px 8px/6px 6px;background-repeat:no-repeat}
+    #mkWin .vw .li{background:linear-gradient(currentColor 0 0) 0 1px/14px 2px,linear-gradient(currentColor 0 0) 0 6px/14px 2px,linear-gradient(currentColor 0 0) 0 11px/14px 2px;background-repeat:no-repeat}
+    #mkWin .flt4{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:4px}#mkWin .cks{display:flex;gap:4px}
+    #mkWin .ck{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 7px;border:2px solid var(--bd);border-radius:6px;background:var(--card);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+    #mkWin .ck input{position:absolute;opacity:0;width:1px;height:1px}#mkWin .ck .bx{width:14px;height:14px;border:2px solid #8FA6C0;border-radius:3px;box-sizing:border-box;display:inline-block}
+    #mkWin .ck .bx.ltd{border-color:var(--gold)}#mkWin .ck .bx.rare{border-color:#B98CFF}
+    #mkWin .ck input:checked+.bx{background:currentColor;box-shadow:inset 0 0 0 2px var(--card)}#mkWin .ck input:checked+.bx.ltd{background:var(--gold)}#mkWin .ck input:checked+.bx.rare{background:#B98CFF}#mkWin .ck input:checked+.bx.common{background:#8FA6C0}
+    #mkWin .ck input:focus-visible+.bx{outline:2px solid var(--act);outline-offset:2px}
+    #mkWin .rows{display:flex;flex-direction:column;gap:6px}
+    #mkWin .it.r2{display:grid;grid-template-columns:58px minmax(0,1fr) auto;grid-template-areas:'p i a' 'p t a';gap:4px 8px;align-items:center;position:relative;padding:8px}
+    #mkWin .it.r2 .pic{grid-area:p;align-self:start}#mkWin .it.r2 .inf{grid-area:i}#mkWin .it.r2 .trb{grid-area:t}#mkWin .it.r2 .acts{grid-area:a}
+    #mkWin.wide .it.r2{grid-template-columns:64px minmax(0,1fr) 118px auto;grid-template-areas:'p i t a'}#mkWin.wide .it.r2 .pic{align-self:center}
+    #mkWin .trb.r{flex-direction:row}
+    #mkWin .it.r2.sel{border-color:var(--act);box-shadow:0 0 0 1px var(--act)}
+    #mkWin .it.r2 .fav{position:absolute;left:2px;top:2px;width:24px;height:24px;padding:4px;border:0;border-radius:6px;background:rgba(6,33,58,.6);cursor:pointer;z-index:1}#mkWin .it.r2 .fav svg,#mkCard .hf svg{width:100%;height:100%;display:block}
+    #mkWin .fr{border-radius:8px;border:2px solid #4C7BB0;background:radial-gradient(circle at 50% 45%,#2b4f86,#0f2240 75%);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+    #mkWin .fr.ltd{border-color:#EAC76B;background:radial-gradient(circle at 50% 45%,#7a5a17,#2a1d07 78%)}#mkWin .fr.rare{border-color:#B98CFF;background:radial-gradient(circle at 50% 45%,#5a2f99,#1f0f3d 78%)}
+    #mkWin .it.r2 .pic{width:58px;height:58px;display:flex;align-items:center;justify-content:center;cursor:pointer}#mkWin .it.r2 .pic img{max-width:46px;max-height:48px}
+    #mkWin .it.r2 .inf{min-width:0;display:flex;flex-direction:column;gap:1px}#mkWin .it.r2 .nm{font-size:15px;cursor:pointer}#mkWin .it.r2 .who,#mkWin .it.r2 .cnt{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #mkWin .trb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:4px;border:1px solid var(--bd);border-radius:6px;background:#0F2238;cursor:pointer;min-width:0}
+    #mkWin .trb{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-areas:'b s' 'c c';align-items:center;column-gap:6px}#mkWin .trb .pb{grid-area:b}#mkWin .trb svg{grid-area:s}#mkWin .trb .cap{grid-area:c}
+    #mkWin.wide .trb{grid-template-columns:1fr;grid-template-areas:'b' 's' 'c'}#mkWin .trb svg{width:100%;height:22px}#mkWin .trb .cap{font-size:9px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    #mkWin .pb{font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
+    #mkWin .it.r2 .acts{flex-direction:column;align-items:flex-end;gap:4px}#mkWin .it.r2 .acts .mbtn{height:30px;min-width:64px}
+    #mkWin .it.r2 .more{grid-column:1 / -1}
+    #mkWin .rows.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    #mkWin .it.r2.g2{grid-template-columns:1fr;grid-template-areas:'p' 'i' 't' 'a';justify-items:stretch;padding:8px}#mkWin .it.r2.g2 .pic{width:100%;height:84px}#mkWin .it.r2.g2 .pic img{max-width:70px;max-height:76px}
+    #mkWin .it.r2.g2 .acts{flex-direction:row;justify-content:space-between;align-items:center;padding-top:2px}#mkWin .it.r2.g2 .acts .ptag{align-items:flex-start}
+    #mkWin .pager{display:flex;justify-content:center;align-items:center;gap:4px;margin:10px 0 4px;flex-wrap:wrap}#mkWin .pager button:disabled{opacity:.4;cursor:default}#mkWin .pager span{color:var(--mut)}
+    #mkWin .mk3{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px;align-items:start}
+    #mkWin .side{position:sticky;top:0;display:flex;flex-direction:column;gap:8px}#mkWin .side .box{border:2px solid var(--bd);border-radius:8px;background:var(--card);padding:8px;display:flex;flex-direction:column;gap:5px}
+    #mkWin .side h4{margin:0 0 2px;font-size:14px}#mkWin .side .cat{height:32px;text-align:left;padding:0 10px;border:2px solid var(--bd);border-radius:6px;background:#0F2238;color:var(--txt);font:700 13px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
+    #mkWin .side .cat.on{background:var(--act);border-color:var(--act);color:#06213a}#mkWin .side .grp{display:flex;flex-direction:column;gap:4px;padding:4px 0;border-top:1px solid var(--bd)}#mkWin .side .grp>span{font-size:12px;color:var(--mut)}
+    #mkWin .side .ck{height:28px}#mkWin .side .mm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:center}
+    #mkWin .side .mm input{min-width:0;height:30px;border:2px solid var(--bd);border-radius:6px;background:#0F2238;color:var(--txt);padding:0 6px;font:400 13px 'Ubuntu',system-ui,sans-serif}
+    #mkWin .side select{width:100%}#mkWin .flt2{margin-bottom:6px}
+    #mkCard .top .hf{width:30px;height:30px;padding:5px;border:0;border-radius:6px;background:rgba(6,33,58,.6);cursor:pointer}
+    #mkCard .big.fr{border-radius:10px}#mkCard .ctabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 0}
+    #mkCard .ctabs button{height:30px;border:2px solid var(--bd);border-radius:6px;background:var(--card);color:var(--txt);font:700 13px 'Ubuntu',system-ui,sans-serif;cursor:pointer}#mkCard .ctabs button.on{background:var(--act);border-color:var(--act);color:#06213a}
+    #mkCard .cfoot{display:flex;flex-direction:column;gap:6px;padding:8px 12px 10px;border-top:2px solid var(--bd)}#mkCard .cfoot .mbtn{width:100%;height:38px;font-size:15px}
+    #mkWin .flt3 select{font-size:13px}
+    @media (max-width:380px){#mkWin .it.r2{grid-template-columns:50px minmax(0,1fr) auto;gap:3px 6px}#mkWin .it.r2 .pic{width:50px;height:50px}#mkWin .ck{padding:0 5px;font-size:11px}}`;
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css + css2 + css3 + css4 }));
 
   const btn = Object.assign(document.createElement('button'), { type: 'button', id: 'mkBtn', className: 'pbtn' });
   btn.innerHTML = '<img class="coin" src="assets/ui/market/kolikko.png" alt="" aria-hidden="true"><span class="n">–</span>';
@@ -284,7 +349,7 @@
     <div class="panel" style="position:relative"><div class="msg" role="status"></div><div class="body"></div><div id="mkCard" hidden></div></div>`;
   document.body.appendChild(win);
   const $ = q => win.querySelector(q), body = $('.body');
-  let me = null, market = null, adm = null, hist = null, values = {}, vr = '30', cardPk = null, tab = 'market', busy = false, sel = 0; const flt = { rar: 'all', q: '', sort: 'new' };
+  let me = null, market = null, adm = null, hist = null, values = {}, vr = '30', cardPk = null, tab = 'market', busy = false, sel = 0; const flt = { rar: 'all', q: '', sort: 'new', cat: 'all', rars: { ltd: true, rare: true, common: true }, min: '', max: '', view: 'list', page: 1 }; let pick = 0, ctab = 'value';
 
   btn.hidden = true; document.body.appendChild(btn);   // vasemmassa yläkulmassa huoneen pelaajamäärän alla
   function texts() {
@@ -381,35 +446,101 @@
     body.innerHTML = hist.map(h => `<div class="hrow ${h.sold ? 'in' : 'out'}"><span><b>${esc(h.name)}</b> ${h.serial ? '#' + h.serial + (h.max ? '/' + h.max : '') : ''}<br>${esc(ISO.t(h.sold ? 'mk_h_sold' : 'mk_h_bought', { o: h.other }))} · ${esc(new Date(h.at).toLocaleDateString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</span>` +
       `<span class="price">${h.sold ? '+' + fmt(h.price - h.fee) : '−' + fmt(h.price)}</span></div>`).join('');
   }
+  // suosikit: esinetyypit, tallessa tässä selaimessa pelaajakohtaisesti (ei vaikuta kauppaan eikä arvoihin)
+  const favKey = () => 'pixeltown.fav.' + ((ISO.auth && ISO.auth.user && ISO.auth.user.id) || 0);
+  let favs = null;
+  const favSet = () => { if (!favs) { try { favs = new Set(JSON.parse(localStorage.getItem(favKey()) || '[]')); } catch (e) { favs = new Set(); } } return favs; };
+  function favToggle(def) { const f = favSet(); if (f.has(def)) f.delete(def); else f.add(def); try { localStorage.setItem(favKey(), JSON.stringify([...f].slice(-300))); } catch (e) { /* - */ } }
+  const heart = on => `<svg viewBox="0 0 16 14" aria-hidden="true"><path d="M8 13 1.8 7A3.6 3.6 0 0 1 8 2.6 3.6 3.6 0 0 1 14.2 7Z" fill="${on ? '#FF6B8A' : 'none'}" stroke="${on ? '#FF6B8A' : '#C9D7E8'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const wide = () => innerWidth >= 1000 && innerHeight >= 600;
+  // arvolaatikko kauppariville: muutos-% ja 30 päivän arvokäyrä (vain todelliset arviot)
+  function trendBox(def, rarity) {
+    if (rarity === 'common') return `<div class="trb none"><span class="pb fl">–</span><span class="cap">${esc(ISO.t('v_common_short'))}</span></div>`;
+    const v = values[def];
+    if (!v || v.value == null) return `<div class="trb none"><span class="pb fl">${esc(ISO.t('m_noval'))}</span><svg viewBox="0 0 80 26" aria-hidden="true"><line x1="2" y1="14" x2="78" y2="14" stroke="#55708f" stroke-width="1.5" stroke-dasharray="4 4"/></svg><span class="cap">${esc(ISO.t('m_30d'))}</span></div>`;
+    const d = v.status === 'stale' ? 'fl' : dirOf(v.pct30), col = { up: '#5FD36A', dn: '#FF7A6E', fl: '#9DB3CB' }[d], arr = v.spark && v.spark.length > 1 ? v.spark : [v.value, v.value];
+    const lo = Math.min(...arr), hi = Math.max(...arr), sp = hi - lo || 1, pts = arr.map((x, i) => [2 + i * 76 / (arr.length - 1), 22 - (x - lo) * 16 / sp]);
+    const line = pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+    return `<div class="trb ${d}"><span class="pb ${d}">${v.status === 'stale' ? esc(ISO.t('v_stale')) : v.pct30 == null ? esc(fmt(v.value)) : esc(pctTxt(v.pct30))}</span>` +
+      `<svg viewBox="0 0 80 26" aria-hidden="true"><polygon points="2,25 ${line} 78,25" fill="${col}" opacity=".18"/><polyline points="${line}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/></svg>` +
+      `<span class="cap">${esc(ISO.t('v_row', { v: '' }))}${esc(fmt(v.value))} · ${esc(ISO.t('m_30d'))}</span></div>`;
+  }
+  function marketRow(l, grid) {
+    const pic = picUrl(l.def), on = favSet().has(l.def);
+    const cnt = l.rarity === 'ltd' && l.max ? ISO.t('m_edition', { n: fmt(l.max) }) : l.circ != null ? ISO.t('m_circ', { n: fmt(l.circ) }) : '';
+    const btn = l.mine ? `<button type="button" class="mbtn s" disabled>${esc(ISO.t('mk_own'))}</button>` : `<button type="button" class="mbtn c buy">${esc(ISO.t('mk_buy'))}</button>`;
+    return `<div class="it r2${grid ? ' g2' : ''}${pick === l.item && wide() ? ' sel' : ''}" data-id="${l.id}" data-item="${l.item}">` +
+      `<button type="button" class="fav${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${esc(ISO.t(on ? 'm_fav_del' : 'm_fav_add'))}">${heart(on)}</button>` +
+      `<div class="pic fr ${esc(l.rarity)}">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div>` +
+      `<div class="inf"><div class="nm">${esc(l.name)}</div><div class="sub">${badge(l.rarity, l.serial, l.max)}</div><span class="who">${esc(ISO.t('mk_seller', { n: l.seller }))}</span>${cnt ? `<span class="cnt">${esc(cnt)}</span>` : ''}</div>` +
+      trendBox(l.def, l.rarity) + `<div class="acts">${askTag(l.price)}${btn}</div><div class="more" hidden></div></div>`;
+  }
   function renderMarket() {
     if (!market) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_loading'))}</div>`; return; }
-    const fee = me && me.eco ? `<div class="feeline">${esc(ISO.t('mk_fee', { n: me.eco.feePct }))}</div>` : '';
     if (me && me.eco && !me.eco.marketOn) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_closed_market'))}</div>`; return; }
-    const filt = `<div class="flt"><select class="fr"><option value="all">${esc(ISO.t('mk_f_all'))}</option><option value="common">COMMON</option><option value="rare">RARE</option><option value="ltd">LTD</option></select>` +
-      `<select class="fs"><option value="new">${esc(ISO.t('mk_s_new'))}</option><option value="cheap">${esc(ISO.t('mk_s_cheap'))}</option><option value="dear">${esc(ISO.t('mk_s_dear'))}</option></select>` +
-      `<label class="fqw">${ic('suurennuslasi')}<input class="fq" type="search" maxlength="40" placeholder="${esc(ISO.t('mk_f_search'))}" aria-label="${esc(ISO.t('mk_f_search'))}"></label></div>`;
-    const q = flt.q.trim().toLowerCase();
-    const shown = market.filter(l => (flt.rar === 'all' || l.rarity === flt.rar) && (!q || String(l.name).toLowerCase().includes(q)))
-      .sort((a, b) => flt.sort === 'cheap' ? a.price - b.price : flt.sort === 'dear' ? b.price - a.price : b.id - a.id);
-    body.innerHTML = filt + fee + (shown.length ? shown.map(l => itemRow({ ...l, id: l.id }, askTag(l.price) + (l.mine ? `<button type="button" class="mbtn s" disabled>${esc(ISO.t('mk_own'))}</button>`
-      : `<button type="button" class="mbtn c buy">${ic('osta')}${esc(ISO.t('mk_buy'))}</button>`), `<span class="who">${esc(ISO.t('mk_seller', { n: l.seller }))}</span>` + valueLine(l.def, l.rarity)).replace(/<\/div>$/, `<div class="more" hidden></div></div>`)).join('')
-      : empty('mk_none_market'));
-    const fr = body.querySelector('.fr'), fs = body.querySelector('.fs'), fq = body.querySelector('.fq');
-    fr.value = flt.rar; fs.value = flt.sort; fq.value = flt.q;
-    fr.onchange = () => { flt.rar = fr.value; renderMarket(); }; fs.onchange = () => { flt.sort = fs.value; renderMarket(); };
-    fq.oninput = () => { flt.q = fq.value; const pos = fq.selectionStart; renderMarket(); const f2 = body.querySelector('.fq'); f2.focus(); try { f2.setSelectionRange(pos, pos); } catch (e) { /* - */ } };
-    for (const row of body.querySelectorAll('.it[data-item]')) for (const el of row.querySelectorAll('.pic,.nm')) el.onclick = () => openCard(+row.dataset.item);
+    const W = wide(), fee = me && me.eco ? `<div class="feeline">${esc(ISO.t('mk_fee', { n: me.eco.feePct }))}</div>` : '';
+    const q = flt.q.trim().toLowerCase(), f = favSet(), mn = flt.min === '' ? null : +flt.min, mx = flt.max === '' ? null : +flt.max, pv = l => (values[l.def] || {}).pct30;
+    const shown = market.filter(l => flt.rars[l.rarity] !== false && (!q || String(l.name).toLowerCase().includes(q)) && (mn == null || l.price >= mn) && (mx == null || l.price <= mx) &&
+      (flt.cat === 'all' || (flt.cat === 'fav' && f.has(l.def)) || (flt.cat === 'up' && pv(l) > 0) || (flt.cat === 'down' && pv(l) < 0)))
+      .sort((a, b) => flt.sort === 'cheap' ? a.price - b.price : flt.sort === 'dear' ? b.price - a.price
+        : flt.sort === 'value' ? ((values[b.def] || {}).value || 0) - ((values[a.def] || {}).value || 0) : flt.sort === 'trend' ? (pv(b) ?? -1e9) - (pv(a) ?? -1e9) : b.id - a.id);
+    const per = W ? 6 : 8, pages = Math.max(1, Math.ceil(shown.length / per)); flt.page = Math.min(Math.max(1, flt.page), pages);
+    const list = shown.slice((flt.page - 1) * per, flt.page * per);
+    const sorts = `<select class="fs" aria-label="${esc(ISO.t('m_order'))}">${[['new', 'mk_s_new'], ['cheap', 'mk_s_cheap'], ['dear', 'mk_s_dear'], ['value', 'm_s_value'], ['trend', 'm_s_trend']].map(([v, k]) => `<option value="${v}">${esc(ISO.t(k))}</option>`).join('')}</select>`;
+    const search = `<label class="fqw">${ic('suurennuslasi')}<input class="fq" type="search" maxlength="40" placeholder="${esc(ISO.t('mk_f_search'))}" aria-label="${esc(ISO.t('mk_f_search'))}"></label>`;
+    const chk = (k, label) => `<label class="ck"><input type="checkbox" data-r="${k}"${flt.rars[k] ? ' checked' : ''}><span class="bx ${k}"></span>${esc(label)}</label>`;
+    const rarChecks = chk('ltd', 'LTD') + chk('rare', 'RARE') + chk('common', ISO.t('m_common'));
+    const cats = [['all', W ? 'm_c_all2' : 'm_c_all'], ['fav', 'm_c_fav'], ['up', 'm_c_up'], ['down', 'm_c_down']];
+    let pager = '';
+    if (pages > 1) {
+      const nums = []; for (let i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - flt.page) <= (W ? 2 : 1)) nums.push(i); else if (nums[nums.length - 1] !== '…') nums.push('…');
+      pager = `<nav class="pager">${W ? `<button type="button" data-p="1" aria-label="${esc(ISO.t('m_first'))}">«</button>` : ''}<button type="button" data-p="${flt.page - 1}" aria-label="${esc(ISO.t('m_prev'))}"${flt.page === 1 ? ' disabled' : ''}>‹</button>` +
+        nums.map(n => n === '…' ? '<span>…</span>' : `<button type="button" data-p="${n}" class="${n === flt.page ? 'on' : ''}" aria-label="${esc(ISO.t('m_page', { n }))}"${n === flt.page ? ' aria-current="page"' : ''}>${n}</button>`).join('') +
+        `<button type="button" data-p="${flt.page + 1}" aria-label="${esc(ISO.t('m_next'))}"${flt.page === pages ? ' disabled' : ''}>›</button>${W ? `<button type="button" data-p="${pages}" aria-label="${esc(ISO.t('m_last'))}">»</button>` : ''}</nav>`;
+    }
+    const rows = list.length ? `<div class="rows${flt.view === 'grid' && !W ? ' grid2' : ''}">${list.map(l => marketRow(l, flt.view === 'grid' && !W)).join('')}</div>`
+      : market.length && flt.cat === 'fav' ? `<div class="empty">${esc(ISO.t('m_none_fav'))}</div>` : market.length ? `<div class="empty">${esc(ISO.t('m_none_found'))}</div>` : empty('mk_none_market');
+    if (W) {
+      body.innerHTML = `<div class="mk3"><aside class="side"><section class="box"><h4>${esc(ISO.t('m_cats'))}</h4>${cats.map(([v, k]) => `<button type="button" class="cat${flt.cat === v ? ' on' : ''}" data-c="${v}">${esc(ISO.t(k))}</button>`).join('')}</section>` +
+        `<section class="box"><h4>${esc(ISO.t('m_filters'))}</h4><div class="grp"><span>${esc(ISO.t('m_rarity'))}</span>${rarChecks}</div>` +
+        `<div class="grp"><span>${esc(ISO.t('m_price'))}</span><div class="mm"><input class="pmin" inputmode="numeric" placeholder="${esc(ISO.t('m_min'))}" aria-label="${esc(ISO.t('m_min'))}" value="${esc(flt.min)}"><b>–</b><input class="pmax" inputmode="numeric" placeholder="${esc(ISO.t('m_max'))}" aria-label="${esc(ISO.t('m_max'))}" value="${esc(flt.max)}"></div></div>` +
+        `<div class="grp"><span>${esc(ISO.t('m_order'))}</span>${sorts}</div><button type="button" class="mbtn c rf">${esc(ISO.t('m_refresh'))}</button></section></aside>` +
+        `<div class="mid"><div class="flt2">${search}</div>${fee}${rows}${pager}</div></div>`;
+    } else {
+      body.innerHTML = `<div class="bnr"><b>${ISO.t('m_banner')}</b><span>${esc(ISO.t('m_banner_sub'))}</span></div>` +
+        `<div class="flt3"><select class="fc" aria-label="${esc(ISO.t('m_cats'))}">${cats.map(([v, k]) => `<option value="${v}">${esc(ISO.t(k))}</option>`).join('')}</select>${sorts}` +
+        `<div class="vw"><button type="button" data-v="grid" class="${flt.view === 'grid' ? 'on' : ''}" aria-label="${esc(ISO.t('m_view_grid'))}" aria-pressed="${flt.view === 'grid'}"><i class="gi"></i></button>` +
+        `<button type="button" data-v="list" class="${flt.view === 'list' ? 'on' : ''}" aria-label="${esc(ISO.t('m_view_list'))}" aria-pressed="${flt.view === 'list'}"><i class="li"></i></button></div></div>` +
+        `<div class="flt4">${search}<div class="cks">${rarChecks}</div></div>${fee}${rows}${pager}`;
+    }
+    const $b = x => body.querySelector(x), fs = $b('.fs'), fq = $b('.fq'), fc = $b('.fc');
+    fs.value = flt.sort; fq.value = flt.q; if (fc) fc.value = flt.cat;
+    fs.onchange = () => { flt.sort = fs.value; flt.page = 1; renderMarket(); };
+    if (fc) fc.onchange = () => { flt.cat = fc.value; flt.page = 1; renderMarket(); };
+    fq.oninput = () => { flt.q = fq.value; flt.page = 1; const pos = fq.selectionStart; renderMarket(); const f2 = body.querySelector('.fq'); f2.focus(); try { f2.setSelectionRange(pos, pos); } catch (e) { /* - */ } };
+    for (const c of body.querySelectorAll('.ck input')) c.onchange = () => { flt.rars[c.dataset.r] = c.checked; flt.page = 1; renderMarket(); };
+    for (const c of body.querySelectorAll('.cat')) c.onclick = () => { flt.cat = c.dataset.c; flt.page = 1; renderMarket(); };
+    for (const v of body.querySelectorAll('.vw button')) v.onclick = () => { flt.view = v.dataset.v; renderMarket(); };
+    for (const p of body.querySelectorAll('.pager button')) p.onclick = () => { flt.page = +p.dataset.p; renderMarket(); body.scrollTop = 0; };
+    const pm = (el, k) => { if (el) el.onchange = () => { const v = el.value.replace(/\D/g, ''); flt[k] = v; flt.page = 1; renderMarket(); }; };
+    pm($b('.pmin'), 'min'); pm($b('.pmax'), 'max'); if ($b('.rf')) $b('.rf').onclick = () => { send({ h: 'mk_list' }); send({ h: 'mk_me' }); };
+    for (const row of body.querySelectorAll('.it[data-item]')) {
+      for (const el of row.querySelectorAll('.pic,.nm,.trb')) el.onclick = () => { pick = +row.dataset.item; if (wide()) for (const r of body.querySelectorAll('.it.sel')) r.classList.remove('sel'); row.classList.toggle('sel', wide()); openCard(pick); };
+      const fv = row.querySelector('.fav'); fv.onclick = e => { e.stopPropagation(); const l = market.find(x => x.id === +row.dataset.id); favToggle(l.def); renderMarket(); if (cardPk && cardPk.item.def === l.def) renderCard(cardPk); };
+    }
     for (const row of body.querySelectorAll('.it')) {
       const l = market.find(x => x.id === +row.dataset.id), b = row.querySelector('.buy'), more = row.querySelector('.more'); if (!b) continue;
       b.onclick = () => {
         const r = '' + ref(), after = me ? me.coins - l.price : null;
         more.hidden = false;
         more.innerHTML = `<span class="net">${esc(ISO.t('mk_buy_what', { n: l.name, s: l.serial ? '#' + l.serial + (l.max ? '/' + l.max : '') : '', p: fmt(l.price), b: after == null ? '–' : fmt(after) }))}</span>` +
-          `<button type="button" class="mbtn c buy ok"${after != null && after < 0 ? ' disabled' : ''}>${esc(ISO.t('mk_confirm_buy'))}</button><button type="button" class="mbtn s no">${ic('rasti')}${esc(ISO.t('mk_cancel'))}</button>`;
+          `<button type="button" class="mbtn c buy ok"${after != null && after < 0 ? ' disabled' : ''}>${esc(ISO.t('mk_confirm_buy'))}</button><button type="button" class="mbtn s no">${esc(ISO.t('mk_cancel'))}</button>`;
         more.querySelector('.ok').onclick = () => { last.buy = l; act({ h: 'mk_buy', listing: l.id, price: l.price, ref: r }); };
         more.querySelector('.no').onclick = () => { more.hidden = true; };
       };
     }
+    // leveällä näytöllä valitun esineen tiedot näkyvät oikeassa sarakkeessa
+    if (W && list.length) { const c = card(); if (c.hidden || !list.some(l => l.item === pick) && !cardPk) { pick = list.some(l => l.item === pick) ? pick : list[0].item; const r = body.querySelector(`.it[data-item="${pick}"]`); if (r) r.classList.add('sel'); if (c.hidden) openCard(pick); } }
   }
   function renderAdmin() {
     if (!adm) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_loading'))}</div>`; return; }
@@ -519,7 +650,7 @@
         : `<div class="na"><b>${esc(ISO.t('v_none'))}</b>${esc(ISO.t('v_none_more', { t: V.trades, mt: V.minTrades, p: V.pairs, mp: V.minPairs, d: V.windowDays }))}</div>`;
       val += `<div class="rng" role="group" aria-label="${esc(ISO.t('v_chart'))}">${['7', '30', '90', 'all'].map(r => `<button type="button" data-r="${r}" class="${r === vr ? 'on' : ''}" aria-pressed="${r === vr}">${esc(ISO.t('v_r' + r))}</button>`).join('')}</div>` +
         `<div class="chart" aria-label="${esc(ISO.t('v_chart'))}"></div>` +
-        `<div class="kv"><span>${esc(ISO.t('v_value'))}</span><b class="g">${num(V.value)}</b><span>${esc(ISO.t('v_last'))}</span><b>${num(V.lastPrice)}</b>` +
+        `<div class="kv"><span>${esc(ISO.t('v_value'))}</span><b class="g">${num(V.value)}</b>${it.price != null ? `<span>${esc(ISO.t('v_ask'))}</span><b>${esc(fmt(it.price))}</b>` : ''}<span>${esc(ISO.t('v_last'))}</span><b>${num(V.lastPrice)}</b>` +
         `<span>${esc(ISO.t('v_low'))}</span><b>${num(V.lowAsk)}</b><span>${esc(ISO.t('v_high'))}</span><b>${num(V.high)}</b>` +
         `<span>${esc(ISO.t('v_count'))}</span><b>${esc(V.excluded ? ISO.t('v_count_x', { n: fmt(V.count), x: fmt(V.excluded) }) : fmt(V.count || 0))}</b>` +
         `<span>${esc(ISO.t('v_updated'))}</span><b>${V.updated ? esc(new Date(V.updated).toLocaleString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })) : none}</b>` +
@@ -527,12 +658,25 @@
           `<span>${esc(ISO.t('v_serial'))}</span><b>${it.serial ? '#' + it.serial + (V.maxEdition ? '/' + V.maxEdition : '') : none}</b>` : '') +
         `</div><div class="note">${esc(ISO.t('v_basis', { d: V.windowDays, mt: V.minTrades, mp: V.minPairs }))}</div>`;
     }
-    c.innerHTML = `<div class="top"><b>${esc(it.name)}</b><button type="button" class="x" aria-label="${esc(ISO.t('mk_close'))}">${ic('rasti')}</button></div><div class="sc">` +
-      `<div class="big">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div><div class="sub">${badge(it.rarity, it.serial, it.max)}</div>` + val +
-      `<div class="kv"><span>${esc(ISO.t('mk_card_owner'))}</span><b>${esc(it.owner)}</b><span>${esc(ISO.t('mk_card_where'))}</span><b>${esc(where)}</b>` +
-      (it.price != null ? `<span>${esc(ISO.t('v_ask'))}</span><b>${esc(fmt(it.price))}</b>` : '') + `</div>` +
-      `<h5>${esc(ISO.t('mk_card_hist'))}</h5>${hl}</div>`;
+    const myName = ISO.auth && ISO.auth.user ? ISO.auth.user.name : null, fv = favSet().has(it.def);
+    const canBuy = it.listing && it.price != null && it.owner !== myName;
+    const info = `<div class="kv"><span>${esc(ISO.t('mk_card_owner'))}</span><b>${esc(it.owner)}</b><span>${esc(ISO.t('mk_card_where'))}</span><b>${esc(where)}</b>` +
+      (it.price != null ? `<span>${esc(ISO.t('v_ask'))}</span><b>${esc(fmt(it.price))}</b>` : '') + `</div><h5>${esc(ISO.t('mk_card_hist'))}</h5>${hl}`;
+    const ctabs = val ? `<div class="ctabs"><button type="button" data-ct="value" class="${ctab === 'value' ? 'on' : ''}" aria-pressed="${ctab === 'value'}">${esc(ISO.t('m_tab_value'))}</button>` +
+      `<button type="button" data-ct="info" class="${ctab === 'info' ? 'on' : ''}" aria-pressed="${ctab === 'info'}">${esc(ISO.t('m_tab_info'))}</button></div>` : '';
+    c.innerHTML = `<div class="top"><b>${esc(it.name)}</b><button type="button" class="hf${fv ? ' on' : ''}" aria-pressed="${fv}" aria-label="${esc(ISO.t(fv ? 'm_fav_del' : 'm_fav_add'))}">${heart(fv)}</button><button type="button" class="x" aria-label="${esc(ISO.t('mk_close'))}">${ic('rasti')}</button></div><div class="sc">` +
+      `<div class="big fr ${esc(it.rarity)}">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div><div class="sub">${badge(it.rarity, it.serial, it.max)}</div>` + ctabs +
+      (val && ctab === 'value' ? val : '') + (!val || ctab === 'info' ? info : '') + `</div>` +
+      `<div class="cfoot">${canBuy ? `<button type="button" class="mbtn g cbuy">${esc(ISO.t('m_buy_btn', { p: fmt(it.price) }))}</button>` : ''}` +
+      `<button type="button" class="mbtn s cfav">${esc(ISO.t(fv ? 'm_fav_del' : 'm_fav_add'))}</button></div>`;
     c.querySelector('.x').onclick = () => { c.hidden = true; cardPk = null; };
+    for (const b of c.querySelectorAll('.ctabs button')) b.onclick = () => { ctab = b.dataset.ct; renderCard(cardPk); };
+    for (const b of c.querySelectorAll('.hf,.cfav')) b.onclick = () => { favToggle(it.def); renderCard(cardPk); if (tab === 'market') renderMarket(); };
+    const cb = c.querySelector('.cbuy');
+    if (cb) cb.onclick = () => {
+      if (!cb.dataset.sure) { cb.dataset.sure = 1; cb.textContent = ISO.t('m_buy_sure', { p: fmt(it.price) }); return; }   // kaksi painallusta: ei vahinko-ostoja
+      last.buy = { name: it.name }; act({ h: 'mk_buy', listing: it.listing, price: it.price, ref: '' + ref() });
+    };
     c.querySelector('.sc').scrollTop = sc0;
     for (const b of c.querySelectorAll('.rng button')) b.onclick = () => { vr = b.dataset.r; renderCard(cardPk); };
     const ch = c.querySelector('.chart'); if (ch) drawChart(ch, V, vr);
@@ -582,6 +726,7 @@
   function render() {
     for (const b of win.querySelectorAll('.tabs button')) { b.setAttribute('aria-pressed', b.dataset.t === tab); b.classList.toggle('on', b.dataset.t === tab); }
     $('.tabs [data-t=admin]').hidden = !(me && me.perms && me.perms.length); $('.tabs').classList.toggle('n5', !$('.tabs [data-t=admin]').hidden);
+    win.classList.toggle('wide', wide()); win.classList.toggle('tmk', tab === 'market');
     if (tab === 'mine') renderMine(false); else if (tab === 'listings') renderMine(true); else if (tab === 'market') renderMarket(); else if (tab === 'hist') renderHist(); else renderAdmin();
     $('.panel').classList.toggle('sky', !!body.querySelector('.empty.big'));
     if (tab !== 'admin') for (const row of body.querySelectorAll('.it[data-item]')) for (const el of row.querySelectorAll('.pic,.nm')) el.onclick = () => openCard(+row.dataset.item);
@@ -594,6 +739,7 @@
   btn.addEventListener('click', () => win.hidden ? open() : close());
   $('.x').addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !win.hidden) close(); });
+  let rsT = 0; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (!win.hidden && win.classList.contains('wide') !== wide()) render(); }, 200); });
   for (const b of win.querySelectorAll('.tabs button')) b.addEventListener('click', () => { tab = b.dataset.t; say(''); card().hidden = true; refresh(); render(); });
 
   ISO.net.on(pk => {
