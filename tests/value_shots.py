@@ -51,7 +51,7 @@ async def main():
                 ok(k in c, f'arvokortissa: {k}')
             ok(await D.locator('#mkCard .val .chg.up').count() == 1 and '▲' in await text(D, '#mkCard .val .chg'), 'nouseva: vihreä nuoli ylös')
             ok(await D.locator('#mkCard .chart svg path').count() == 2, 'arvokäyrä piirretty')
-            box = await D.locator('#mkCard .chart').bounding_box(); await D.mouse.move(box['x'] + box['width'] * 0.6, box['y'] + box['height'] / 2); await D.wait_for_timeout(200)
+            await D.locator('#mkCard .chart').scroll_into_view_if_needed(); box = await D.locator('#mkCard .chart').bounding_box(); await D.mouse.move(box['x'] + box['width'] * 0.6, box['y'] + box['height'] / 2); await D.wait_for_timeout(200)
             ok(not await D.locator('#mkCard .chart .tip').is_hidden(), 'käyrä on interaktiivinen: arvo ja päivä osoittimen kohdalla')
             await D.screenshot(path=str(OUT / 'fi_arvokortti_nouseva_30pv.png'))
             for r in ('7', '90', 'all'):

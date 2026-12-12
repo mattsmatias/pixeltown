@@ -288,7 +288,7 @@
     #mkWin .mbtn img{display:none}#mkWin .mbtn{padding:0 12px}
     #mkWin{height:min(86vh,780px)}#mkWin.wide{width:min(1120px,calc(100% - 24px));height:min(92vh,780px)}
     #mkWin.wide:not(.tmk) .body{max-width:760px;margin:0 auto;width:100%;box-sizing:border-box}
-    #mkWin.wide.tmk .body{padding-right:384px}#mkWin.wide.tmk #mkCard{left:auto;width:372px;border-left:2px solid var(--bd);border-radius:0 9px 9px 0}#mkWin.wide.tmk #mkCard .x{display:none}
+    #mkWin.wide.tmk .body{padding-right:384px}#mkWin.wide.tmk #mkCard{left:auto;width:372px;border-left:2px solid var(--bd);border-radius:0 9px 9px 0}#mkWin.wide.tmk #mkCard .x{display:none}#mkWin.wide.tmk #mkCard .big{height:112px}#mkWin.wide.tmk #mkCard .big img{height:100px}
     #mkWin .bnr{position:relative;aspect-ratio:1015/145;background:url(assets/ui/market/banneri.png) center/100% 100% no-repeat;margin-bottom:8px;display:flex;flex-direction:column;justify-content:center;padding:0 23% 0 32%;box-sizing:border-box;min-width:0}
     #mkWin .bnr b{font-size:clamp(11px,3.5vw,19px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 0 #1a0b3d}#mkWin .bnr b i{font-style:normal;color:var(--gold)}
     #mkWin .bnr span{font-size:clamp(8px,2.5vw,12px);color:#E6E0FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -337,17 +337,49 @@
     #mkCard .cfoot{display:flex;flex-direction:column;gap:6px;padding:8px 12px 10px;border-top:2px solid var(--bd)}#mkCard .cfoot .mbtn{width:100%;height:38px;font-size:15px}
     #mkWin .flt3 select{font-size:13px}
     @media (max-width:380px){#mkWin .it.r2{grid-template-columns:50px minmax(0,1fr) auto;gap:3px 6px}#mkWin .it.r2 .pic{width:50px;height:50px}#mkWin .ck{padding:0 5px;font-size:11px}}`;
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css + css2 + css3 + css4 }));
+  const B9 = (v, sl, w) => `border-style:solid;border-color:transparent;border-image:var(--ui-${v}) ${sl} fill / ${w} stretch;background:none!important;box-shadow:none!important`;
+  const css5 = `
+    #mkWin .yla{display:none}#mkWin.ui .yla{display:block;flex:none;height:clamp(40px,12vw,72px);margin:-12px -12px 6px;border-radius:10px 10px 0 0;background:var(--ui-yla) center bottom/cover no-repeat}
+    #mkWin.ui .tabs button{${B9('tab', 22, '9px')}}#mkWin.ui .tabs button.on{${B9('tab-on', 22, '9px')};color:#06213a}
+    #mkWin.ui .mbtn{${B9('sin', 20, '8px')};color:#fff}#mkWin.ui .mbtn:active{border-image-source:var(--ui-sin-p)}
+    #mkWin.ui .mbtn.c{border-image-source:var(--ui-syaani)}#mkWin.ui .mbtn.c:active{border-image-source:var(--ui-syaani-p)}
+    #mkWin.ui .mbtn.p{border-image-source:var(--ui-viol)}#mkWin.ui .mbtn.p:active{border-image-source:var(--ui-viol-p)}
+    #mkWin.ui .mbtn.y{border-image-source:var(--ui-kelt)}#mkWin.ui .mbtn.y:active{border-image-source:var(--ui-kelt-p)}
+    #mkWin.ui .mbtn.r{border-image-source:var(--ui-pun)}#mkWin.ui .mbtn:disabled{border-image-source:var(--ui-harm)}
+    #mkWin.ui .mbtn.g{border-image:none;background:#2FA84F!important}#mkCard .cfoot .mbtn.g{background:#2FA84F}
+    #mkWin.ui select{${B9('valinta', '20 52 20 20', '8px 26px 8px 8px')};appearance:none;-webkit-appearance:none;color:#0e1b33;padding:0 28px 0 10px;height:36px}
+    #mkWin.ui .fqw,#mkWin.ui .more input{${B9('kentta', 18, '8px')}}#mkWin.ui .side .mm input{${B9('kentta-t', 16, '7px')};color:#fff}
+    #mkWin.ui .vw button{${B9('nak', 18, '7px')}}#mkWin.ui .vw button.on{${B9('nak-on', 20, '8px')};color:#06213a}
+    #mkWin.ui .ck .bx{border:0;width:18px;height:18px;background:var(--ui-ruutu) center/100% 100%!important;box-shadow:none!important}
+    #mkWin.ui .ck input:checked+.bx{background:var(--ui-ruutu-ok) center/100% 100%!important}
+    #mkWin.ui .fr{border:0;background:var(--ui-k-perus) center/100% 100%;box-shadow:none}#mkWin.ui .fr.ltd{background-image:var(--ui-k-ltd)}#mkWin.ui .fr.rare{background-image:var(--ui-k-rare)}
+    #mkWin.ui .rb{${B9('p-perus', 16, '5px')};padding:1px 5px;color:#E6EEF7}#mkWin.ui .rb.ltd{border-image-source:var(--ui-p-ltd);color:var(--gold)}#mkWin.ui .rb.rare{border-image-source:var(--ui-p-rare);color:#E7D4FF}
+    #mkWin.ui .pager button{${B9('sivu', 20, '8px')}}#mkWin.ui .pager button.on{${B9('sivu-on', 22, '8px')};color:#06213a}
+    #mkWin.ui .it.r2.sel{${B9('valittu', 30, '10px')}}`;
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css + css2 + css3 + css4 + css5 }));
 
   const btn = Object.assign(document.createElement('button'), { type: 'button', id: 'mkBtn', className: 'pbtn' });
   btn.innerHTML = '<img class="coin" src="assets/ui/market/kolikko.png" alt="" aria-hidden="true"><span class="n">–</span>';
   const win = Object.assign(document.createElement('div'), { id: 'mkWin', hidden: true }); win.setAttribute('role', 'dialog');
   const MI = 'assets/ui/market/';   // kaupan omat kuvat (leikattu käyttäjän mallikuvasta, tools/kaupan_kuvat.py)
   const tabBtn = (t, ic) => `<button type="button" class="mtab" data-t="${t}">${ic ? `<img src="${MI}${ic}.png" alt="" aria-hidden="true">` : ''}<span></span></button>`;
-  win.innerHTML = `<header><h3></h3><span class="bal"><img src="${MI}kolikko.png" alt="" aria-hidden="true"><span class="v">–</span></span><button type="button" class="x"><img src="${MI}sulje.png" alt=""></button></header>
+  win.innerHTML = `<div class="yla" aria-hidden="true"></div><header><h3></h3><span class="bal"><img src="${MI}kolikko.png" alt="" aria-hidden="true"><span class="v">–</span></span><button type="button" class="x"><img src="${MI}sulje.png" alt=""></button></header>
     <div class="tabs">${tabBtn('market', 'kolikot')}${tabBtn('listings', 'lappu')}${tabBtn('mine', 'laatikko')}${tabBtn('hist', 'loki')}${tabBtn('admin', 'ratas')}</div>
     <div class="panel" style="position:relative"><div class="msg" role="status"></div><div class="body"></div><div id="mkCard" hidden></div></div>`;
   document.body.appendChild(win);
+  // Käyttöliittymän spritearkki (kauppa_ui.png) käytetään sellaisenaan: tiedostoa ei rajata eikä muokata. Selain lukee
+  // palat suoraan arkista alkuperäisinä pikseleinä (ei skaalausta tallennettaessa) ja käyttää ne 9-viipaleina.
+  const UI_ATLAS = { yla: [598, 28, 927, 116], tab_on: [605, 155, 177, 65], tab: [787, 156, 175, 64], pun: [1304, 232, 185, 60],
+    syaani: [612, 309, 190, 57], syaani_p: [612, 366, 190, 58], sin: [808, 309, 175, 57], sin_p: [808, 366, 175, 58], harm: [989, 309, 173, 57], harm_p: [989, 366, 173, 58],
+    kelt: [1168, 309, 167, 57], kelt_p: [1168, 366, 167, 58], viol: [1342, 309, 175, 57], viol_p: [1342, 366, 175, 58],
+    valinta: [612, 440, 254, 54], kentta: [613, 501, 497, 50], kentta_t: [1137, 442, 379, 47], nak_on: [614, 560, 87, 67], nak: [1302, 566, 66, 61],
+    ruutu: [828, 568, 58, 58], ruutu_ok: [906, 568, 61, 58], k_ltd: [612, 652, 110, 104], k_rare: [612, 776, 110, 98], k_perus: [612, 892, 110, 100],
+    p_ltd: [1168, 643, 119, 50], p_rare: [1168, 702, 119, 49], p_perus: [1168, 760, 119, 50], valittu: [1305, 641, 216, 170], sivu: [1172, 932, 64, 66], sivu_on: [1373, 931, 70, 67] };
+  { const sheet = new Image(); sheet.onload = () => {
+      try { for (const [k, [x, y, w, h]] of Object.entries(UI_ATLAS)) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(sheet, x, y, w, h, 0, 0, w, h); win.style.setProperty('--ui-' + k.replace('_', '-'), `url(${cv.toDataURL('image/png')})`); }
+        win.classList.add('ui'); } catch (e) { /* ilman spritejä käytetään tavallisia tyylejä */ } };
+    sheet.src = 'assets/ui/market/kauppa_ui.png'; }
   const $ = q => win.querySelector(q), body = $('.body');
   let me = null, market = null, adm = null, hist = null, values = {}, vr = '30', cardPk = null, tab = 'market', busy = false, sel = 0; const flt = { rar: 'all', q: '', sort: 'new', cat: 'all', rars: { ltd: true, rare: true, common: true }, min: '', max: '', view: 'list', page: 1 }; let pick = 0, ctab = 'value';
 
