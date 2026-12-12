@@ -368,7 +368,8 @@
     #mkWin.wide.ui .yla{width:min(760px,100%);margin:-12px auto 8px;border-radius:0 0 8px 8px}
     #mkWin header{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 0 8px}
     #mkWin header h3{font:700 18px/1.2 'Ubuntu',system-ui,sans-serif;align-self:center}
-    #mkWin header .bal{height:36px;padding:0 12px 0 8px;font:700 15px/1 'Ubuntu',system-ui,sans-serif;align-items:center;gap:8px}#mkWin header .bal img{width:22px;height:22px}
+    /* saldo samankokoiseksi kuin sulje-nappi (sulje.png 78×69 → 36×32 näkyvä) */
+    #mkWin header .bal{box-sizing:border-box;height:32px;padding:0 10px 0 6px;font:700 14px/1 'Ubuntu',system-ui,sans-serif;align-items:center;gap:6px;border-radius:7px}#mkWin header .bal img{width:18px;height:18px}
     #mkWin header .x,#mkCard .top .x{flex:none;width:36px;height:36px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
     #mkWin header .x img,#mkCard .top .x img{width:36px;height:36px;object-fit:contain;display:block}
     /* navigointi */
