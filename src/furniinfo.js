@@ -12,6 +12,8 @@
     #furniCard{--h1:#46546a;--h2:#36435a;--hl:#27303f;--bb:#66738c;--bt:#e6eaf0}
     #furniCard.rare{--h1:#a06d27;--h2:#8a5b1d;--hl:#5f3e13;--bb:#d19a3a;--bt:#f6cd74}
     #furniCard.ltd{--h1:#6c4799;--h2:#583682;--hl:#c9a24a;--bb:#c9a24a;--bt:#f3cf6f;border-color:#7d6a3e}
+    /* näyttelyesine: huoneen oma esine (ei omistajaa, ei kauppaa, ei arvoa) — neutraali, ei harvinaisuusvärejä eikä kultaa */
+    #furniCard.exhibit{--h1:#3f5a73;--h2:#33495f;--hl:#24364a;--bb:#7d97b3;--bt:#dbe7f3;border-color:#3a4560}
     #furniCard header{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:6px;
       background:linear-gradient(var(--h1) 0 var(--split,52%),var(--h2) var(--split,52%));border-bottom:2px solid var(--hl);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.18)}
@@ -47,10 +49,15 @@
     $('.turn').hidden = !canRotate(); $('.rows').hidden = $('.turn').hidden;   // ilman Käännä-nappia ei tyhjää aluetta                                    // online: vain Maestro (ISO.DEV_USERS) kääntää
     // kortissa tarkka kuva (huoneessa pieni)
     const nm = ISO.furniName(f.id); $('.name').textContent = nm; $('.pic img').src = d.base + (d.card ? 'kortti_' : 'rot_') + r + '.png'; $('.pic img').alt = nm;
+    box.classList.remove(...ISO.FURNI_RARITY, 'exhibit');
+    // Huoneen oma esine (kuten aulan kissapatsas) on näyttelyesine: ei LTD-merkintää, hintaa eikä sarjanumeroa, vaikka grafiikka
+    // olisi sama kuin keräilyesineellä. Harvinaisuus näytetään vain pelaajan omistamalle rekisterin kappaleelle (copyId).
+    if (isExhibit(f)) { box.classList.add('exhibit'); $('.rb').textContent = ISO.t('fi_exhibit'); $('.rs').textContent = ''; $('.rs').hidden = true; return; }
     const rar = ISO.FURNI_RARITY.includes(d.rarity) ? d.rarity : 'common';
-    box.classList.remove(...ISO.FURNI_RARITY); box.classList.add(rar);
+    box.classList.add(rar);
     $('.rb').textContent = ISO.t('rar_' + rar); const sub = ISO.t('rar_' + rar + '_sub'); $('.rs').textContent = sub; $('.rs').hidden = !sub;
   }
+  const isExhibit = f => f.kind === 'exhibit' || f.copyId == null;   // ei rekisterin kappaletta = huoneen näyttelyesine
   function open(f) { if (ISO.profile) ISO.profile.close(); current = f; box.hidden = false; layout(); render(); }
   function close() { box.hidden = true; current = null; }
   const canRotate = () => !(ISO.online && ISO.online.active) || ISO.online.isDev();
