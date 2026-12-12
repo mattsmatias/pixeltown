@@ -52,12 +52,22 @@ async def run(p, label, vp, dpr, mobile):
     st = await pg.evaluate("(()=>{const e=ISO.furniInfo.el;return {hidden:e.hidden,name:e.querySelector('.name').textContent,rot:e.querySelector('.rot')&&e.querySelector('.rot').textContent,img:e.querySelector('.pic img').src.split('/').pop()}})()")
     ok(not st['hidden'] and st['name'] == 'Kissapatsas' and st['img'] == 'kortti_0.png' and st['rot'] is None, f'{label}: patsaan kosketus avaa kortin {st}')
     ok(await pg.evaluate("ISO.profile.el.hidden"), f'{label}: profiili ei aukea patsaasta')
-    rr = await pg.evaluate("(()=>{const e=ISO.furniInfo.el,h=e.querySelector('header');return {cls:e.classList.contains('ltd'),rb:e.querySelector('.rb').textContent,rs:e.querySelector('.rs').textContent,line:getComputedStyle(h).borderBottomColor,shadow:getComputedStyle(h).boxShadow}})()")
-    ok(rr['cls'] and rr['rb'] == 'LTD' and rr['rs'] == 'Limited Edition' and rr['line'] == 'rgb(201, 162, 74)' and 'rgba' in rr['shadow'], f'{label}: LTD-otsikko: merkki, teksti, kultainen alaraita {rr}')
+    # 1.2: the lobby statue is a room exhibit: "Näyttelyesine" / "Display Item", no LTD badge, no gold, no price, no serial
+    EX = "(()=>{const e=ISO.furniInfo.el,h=e.querySelector('header');return {ex:e.classList.contains('exhibit'),ltd:e.classList.contains('ltd'),rb:e.querySelector('.rb').textContent,rs:e.querySelector('.rs').hidden,line:getComputedStyle(h).borderBottomColor,border:getComputedStyle(e).borderTopColor,text:e.innerText}})()"
+    rr = await pg.evaluate(EX)
+    ok(rr['ex'] and not rr['ltd'] and rr['rb'] == 'Näyttelyesine' and rr['rs'] and rr['line'] != 'rgb(201, 162, 74)' and rr['border'] != 'rgb(125, 106, 62)'
+       and 'LTD' not in rr['text'] and 'Limited' not in rr['text'] and '#' not in rr['text'], f'{label}: näyttelyesine: ei LTD:tä, ei kultaa, ei sarjanumeroa {rr}')
+    await pg.evaluate("ISO.setLang('en')"); await pg.wait_for_timeout(50)
+    ok((await pg.evaluate(EX))['rb'] == 'Display Item', f'{label}: englanniksi Display Item')
+    await pg.evaluate("ISO.setLang('fi')"); await pg.wait_for_timeout(50)
+    # an owned registry copy (copyId) with the same graphics still shows its rarity (the LTD style itself is unchanged)
+    rr = await pg.evaluate("(()=>{const f=ISO.app.renderer.furni[0];f.copyId=1;delete f.kind;ISO.furniInfo.refresh();const e=ISO.furniInfo.el,h=e.querySelector('header');return {cls:e.classList.contains('ltd'),rb:e.querySelector('.rb').textContent,rs:e.querySelector('.rs').textContent,line:getComputedStyle(h).borderBottomColor,shadow:getComputedStyle(h).boxShadow}})()")
+    ok(rr['cls'] and rr['rb'] == 'LTD' and rr['rs'] == 'Limited Edition' and rr['line'] == 'rgb(201, 162, 74)' and 'rgba' in rr['shadow'], f'{label}: omistettu LTD-kappale: merkki, teksti, kultainen alaraita {rr}')
     for rar, badge in (('rare', 'RARE'), ('common', 'COMMON')):
         got = await pg.evaluate(f"(()=>{{ISO.FURNI.kissapatsas.rarity='{rar}';ISO.furniInfo.refresh();const e=ISO.furniInfo.el;return [e.classList.contains('{rar}'),e.querySelector('.rb').textContent,getComputedStyle(e.querySelector('header')).borderBottomColor]}})()")
         ok(got[0] and got[1] == badge and got[2] != 'rgb(201, 162, 74)', f'{label}: {badge}-otsikko ilman kultaa {got}')
-    await pg.evaluate("ISO.FURNI.kissapatsas.rarity='ltd';ISO.furniInfo.refresh()")
+    await pg.evaluate("ISO.FURNI.kissapatsas.rarity='ltd';delete ISO.app.renderer.furni[0].copyId;ISO.furniInfo.refresh()")
+    ok(await pg.evaluate("ISO.furniInfo.el.classList.contains('exhibit')"), f'{label}: takaisin näyttelyesineeksi')
     rots = []
     for _ in range(4):
         await pg.click('#furniCard .turn'); rots.append(await pg.evaluate("[ISO.app.renderer.furni[0].rot, document.querySelector('#furniCard .pic img').src.split('/').pop()]"))
