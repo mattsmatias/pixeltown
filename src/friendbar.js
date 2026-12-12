@@ -15,7 +15,7 @@
   'use strict';
   ISO.FBAR = { cardW: 120, gap: 6, arrowW: 26, toastMs: 3500 };
   const css = `.pbtn{box-sizing:border-box;height:40px;border-radius:8px;border:1px solid #535d78;background:linear-gradient(#384057,#2b3245);color:#fff;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 0 #0c101a;cursor:pointer;font:700 14px 'Ubuntu',system-ui,sans-serif;transition:background-color .08s,filter .08s;-webkit-tap-highlight-color:transparent}
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 0 #0c101a;cursor:pointer;font:700 14px 'Pixelify Sans',system-ui,sans-serif;transition:background-color .08s,filter .08s;-webkit-tap-highlight-color:transparent}
     .pbtn:hover{background:linear-gradient(#444d66,#353d54);border-color:#6f7b98}
     .pbtn:active,.pbtn.down{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(0,0,0,.35),0 0 0 #0c101a}
     .pbtn:focus-visible{outline:2px solid #8fc8ff;outline-offset:1px}
@@ -25,7 +25,7 @@
     #chatBar .pbtn{height:40px;border-radius:8px;border-width:1px}#chatBar .pbtn.hist{width:40px;padding:0;display:flex;align-items:center;justify-content:center}#chatBar .pbtn.hist img{width:34px;height:34px}
     #chatBar .pbtn[type=submit]{padding:0 14px;background:linear-gradient(#3a76b4,#2c5f97);border-color:#7fb4e2}#chatBar .pbtn[type=submit]:hover{background:linear-gradient(#4785c4,#346aa4)}
     #fbar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:6;max-width:760px;margin:0 auto;display:flex;gap:6px;align-items:center;
-      padding:6px;box-sizing:border-box;border-radius:12px;background:linear-gradient(#252c3f,#1a2030);border:1px solid #444d66;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.4);font-family:'Ubuntu',system-ui,sans-serif}
+      padding:6px;box-sizing:border-box;border-radius:12px;background:linear-gradient(#252c3f,#1a2030);border:1px solid #444d66;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.4);font-family:'Pixelify Sans',system-ui,sans-serif}
     #fbar[hidden]{display:none!important}
     #fbar .icon{flex:none;position:relative;width:40px;padding:0;display:flex;align-items:center;justify-content:center}
     #fbar .arrow{flex:none;width:var(--aw);padding:0;display:flex;align-items:center;justify-content:center}
@@ -44,24 +44,24 @@
     #fbar .chip.off .head{filter:grayscale(.8) brightness(.6);opacity:.85}
     #fbar .empty{color:#9aa4ba;font-size:13px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #fbar .badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#e0423b;border:2px solid #1a2030;
-      color:#fff;font:700 11px/14px 'Ubuntu',system-ui,sans-serif;text-align:center;pointer-events:none}
+      color:#fff;font:700 11px/14px 'Pixelify Sans',system-ui,sans-serif;text-align:center;pointer-events:none}
     #fbar .ndot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#ffd23f;border:2px solid #1a2030;pointer-events:none}
     #fbar .badge[hidden],#fbar .ndot[hidden]{display:none}
     #fbToast{position:fixed;left:50%;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:8px;background:rgba(20,26,40,.96);
-      border:1px solid #4a5f86;box-shadow:0 2px 0 #0c101a,0 6px 16px rgba(0,0,0,.4);color:#eef2f8;font:13px/1.3 'Ubuntu',system-ui,sans-serif;pointer-events:none;max-width:calc(100% - 24px);
+      border:1px solid #4a5f86;box-shadow:0 2px 0 #0c101a,0 6px 16px rgba(0,0,0,.4);color:#eef2f8;font:13px/1.3 'Pixelify Sans',system-ui,sans-serif;pointer-events:none;max-width:calc(100% - 24px);
       transition:opacity .25s,translate .25s}
     #fbToast.hide{opacity:0;translate:0 6px}
     #fbToast .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#47d651}
     .fpop{position:fixed;z-index:22;width:min(270px,calc(100% - 16px));box-sizing:border-box;padding:12px;border-radius:12px;background:rgba(20,26,40,.98);border:1px solid #4a5f86;
-      box-shadow:0 8px 24px rgba(0,0,0,.5);color:#eef2f8;font:14px/1.35 'Ubuntu',system-ui,sans-serif}
+      box-shadow:0 8px 24px rgba(0,0,0,.5);color:#eef2f8;font:14px/1.35 'Pixelify Sans',system-ui,sans-serif}
     .fpop[hidden]{display:none!important}
     .fpop h3{margin:0 0 8px;font-size:16px}
     .fpop .st{color:#9fb0c8;font-size:13px;margin-bottom:8px}.fpop .st.on{color:#7fe08f}
     .fpop button.act{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:6px}
     .fpop button.act.main{background:linear-gradient(#3a76b4,#2c5f97);border-color:#7fb4e2}.fpop button.act.danger{background:linear-gradient(#8a3440,#6e2731);border-color:#c25a66}
-    .fpop input{width:100%;box-sizing:border-box;height:40px;padding:0 10px;border-radius:8px;border:1px solid #3a4560;background:#eef3fb;color:#0e1b33;font:16px 'Ubuntu',system-ui,sans-serif;outline:none}
+    .fpop input{width:100%;box-sizing:border-box;height:40px;padding:0 10px;border-radius:8px;border:1px solid #3a4560;background:#eef3fb;color:#0e1b33;font:16px 'Pixelify Sans',system-ui,sans-serif;outline:none}
     .fpop .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px}
-    .fpop .frow{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 6px;margin:2px 0;border-radius:8px;border:0;background:transparent;color:#eef2f8;font:14px 'Ubuntu',system-ui,sans-serif;text-align:left;cursor:pointer;box-sizing:border-box}
+    .fpop .frow{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 6px;margin:2px 0;border-radius:8px;border:0;background:transparent;color:#eef2f8;font:14px 'Pixelify Sans',system-ui,sans-serif;text-align:left;cursor:pointer;box-sizing:border-box}
     .fpop .frow:hover{background:#26314a}.fpop .frow .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#808898}.fpop .frow.on .dot{background:#47d651}
     .fpop .frow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.fpop .frow .st{margin:0;font-size:12px}
     .fpop .sec{margin:10px 0 2px;color:#9fb0c8;font-size:12px;text-transform:uppercase;letter-spacing:.04em}

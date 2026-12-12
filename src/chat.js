@@ -13,15 +13,15 @@
   ISO.CHAT = { typingAbove: 1, typingWidth: 32, fontSize: 12, mouthAbove: 41, headScale: 0.67, maxLength: 100, riseSeconds: 3, maxRows: 5, riseSpeed: 10, rowHeight: 22, headAbove: 66, stackGap: 3, tailSpace: 0, typingGap: 8 };
   const app = ISO.app, R = app.renderer;
   const css = `#chatBar{position:fixed;left:8px;right:8px;display:flex;gap:6px;max-width:760px;margin:0 auto;z-index:6}
-    #chatBar input{flex:1;min-width:0;height:44px;padding:0 12px;border-radius:10px;border:1px solid #3a4256;background:#f4f6fa;color:#141820;font:16px 'Ubuntu',system-ui,sans-serif;outline:none}
+    #chatBar input{flex:1;min-width:0;height:44px;padding:0 12px;border-radius:10px;border:1px solid #3a4256;background:#f4f6fa;color:#141820;font:16px 'Pixelify Sans',system-ui,sans-serif;outline:none}
     #chatBar input:focus{border-color:#77b3d5;box-shadow:0 0 0 2px rgba(119,179,213,.35)}
-    #chatBar button{height:44px;padding:0 14px;border-radius:10px;border:1px solid #77b3d5;background:#2c6fa8;color:#fff;font:700 15px 'Ubuntu',system-ui,sans-serif}
+    #chatBar button{height:44px;padding:0 14px;border-radius:10px;border:1px solid #77b3d5;background:#2c6fa8;color:#fff;font:700 15px 'Pixelify Sans',system-ui,sans-serif}
     #chatLayer{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
     /* Puhekupla käyttäjän UI-spritesheetistä (assets/ui/sprite2/kupla_<väri>_runko.png + _hanta.png):
        runko venyy tekstin mukaan (border-image, kulmat 16 kuvapikseliä), häntä keskellä alareunassa. Värit: valkoinen, sininen, pinkki. */
     .bubble{position:absolute;transform:translate(-50%,-100%);max-width:min(84vw,290px);width:max-content;box-sizing:border-box;
       display:flex;align-items:center;gap:4px;padding:0 3px 1px 1px;border-style:solid;border-width:6px 7px;border-color:transparent;
-      border-image:var(--runko) 16 fill / 6px 7px stretch;color:#14171f;font:var(--chatfs,12px)/1.25 'Ubuntu',system-ui,sans-serif;overflow-wrap:anywhere;transition:opacity .4s;
+      border-image:var(--runko) 16 fill / 6px 7px stretch;color:#14171f;font:var(--chatfs,12px)/1.25 'Pixelify Sans',system-ui,sans-serif;overflow-wrap:anywhere;transition:opacity .4s;
       --runko:url("assets/ui/sprite2/kupla_valkoinen_runko.png");--hanta:url("assets/ui/sprite2/kupla_valkoinen_hanta.png")}
     .bubble.sininen{--runko:url("assets/ui/sprite2/kupla_sininen_runko.png");--hanta:url("assets/ui/sprite2/kupla_sininen_hanta.png")}
     .bubble.pinkki{--runko:url("assets/ui/sprite2/kupla_pinkki_runko.png");--hanta:url("assets/ui/sprite2/kupla_pinkki_hanta.png")}

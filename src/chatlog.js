@@ -10,7 +10,7 @@
     #chatBar .hist[aria-expanded=true]{background:#2c6fa8;border-color:#77b3d5}
     #chatBar .hist img{width:30px;height:30px;display:block}
     #chatLog{position:fixed;left:8px;right:8px;max-width:520px;margin:0 auto;z-index:8;display:flex;flex-direction:column;max-height:min(46vh,420px);
-      border-radius:12px;background:rgba(14,18,28,.96);border:1px solid #3a4560;box-shadow:0 8px 24px rgba(0,0,0,.45);color:#e8ecf3;font-family:'Ubuntu',system-ui,sans-serif}
+      border-radius:12px;background:rgba(14,18,28,.96);border:1px solid #3a4560;box-shadow:0 8px 24px rgba(0,0,0,.45);color:#e8ecf3;font-family:'Pixelify Sans',system-ui,sans-serif}
     #chatLog[hidden]{display:none!important}
     #chatLog header{flex:none;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-bottom:1px solid #2a3348;font-weight:700;font-size:14px}
     #chatLog header span{flex:1}

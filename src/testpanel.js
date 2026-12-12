@@ -15,10 +15,10 @@
   }
   const actors = [{ x: 2, y: 2, skin: 'neulepaita', state: 'idle', dir: 3 }];
   const css = `#tp{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;
-    width:fit-content;max-width:calc(100% - 20px);padding:8px;border-radius:12px;background:rgba(10,12,18,.86);border:1px solid #2a3040;z-index:5;font:14px/1.2 'Ubuntu',system-ui,sans-serif;color:#dfe3ea}
+    width:fit-content;max-width:calc(100% - 20px);padding:8px;border-radius:12px;background:rgba(10,12,18,.86);border:1px solid #2a3040;z-index:5;font:14px/1.2 'Pixelify Sans',system-ui,sans-serif;color:#dfe3ea}
     #tp button{min-width:44px;height:44px;padding:0 12px;border-radius:9px;border:1px solid #3a4256;background:#1b2130;color:#eef1f6;font:inherit;cursor:pointer}
     #tp button.on{background:#2c6fa8;border-color:#77b3d5}#tp button:active{transform:translateY(1px)}
-    #tpInfo{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top));padding:6px 10px;border-radius:8px;background:rgba(10,12,18,.8);color:#dfe3ea;font:13px/1.35 'Ubuntu',system-ui,sans-serif;z-index:5;max-width:calc(100% - var(--tpw, 0px) - 34px)}
+    #tpInfo{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top));padding:6px 10px;border-radius:8px;background:rgba(10,12,18,.8);color:#dfe3ea;font:13px/1.35 'Pixelify Sans',system-ui,sans-serif;z-index:5;max-width:calc(100% - var(--tpw, 0px) - 34px)}
     @media (max-width:640px){#tpInfo{top:calc(var(--tph, 60px) + 16px + env(safe-area-inset-top));max-width:calc(100% - 20px)}}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const box = document.createElement('div'); box.id = 'tp'; document.body.appendChild(box);

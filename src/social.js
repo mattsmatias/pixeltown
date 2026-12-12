@@ -8,13 +8,13 @@
   'use strict';
   const app = ISO.app, R = app.renderer;
   const css = `#nameTag{position:fixed;z-index:7;transform:translate(-50%,-100%);padding:2px 7px 3px;border-radius:6px;background:rgba(10,12,18,.82);
-      border:1px solid rgba(255,255,255,.18);color:#fff;font:700 12px/1.25 'Ubuntu',system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+      border:1px solid rgba(255,255,255,.18);color:#fff;font:700 12px/1.25 'Pixelify Sans',system-ui,sans-serif;white-space:nowrap;pointer-events:none}
     #nameTag[hidden],#friendReq[hidden]{display:none!important}
     #friendReq{position:fixed;left:50%;bottom:calc(64px + var(--fbar,0px) + env(safe-area-inset-bottom));transform:translateX(-50%);animation:frIn .18s ease-out;z-index:30;width:min(320px,calc(100% - 24px));box-sizing:border-box;padding:12px 14px;
-      border-radius:12px;background:rgba(20,26,40,.97);border:1px solid #4a5f86;box-shadow:0 8px 24px rgba(0,0,0,.5);color:#eef2f8;font:14px/1.35 'Ubuntu',system-ui,sans-serif}
+      border-radius:12px;background:rgba(20,26,40,.97);border:1px solid #4a5f86;box-shadow:0 8px 24px rgba(0,0,0,.5);color:#eef2f8;font:14px/1.35 'Pixelify Sans',system-ui,sans-serif}
     @keyframes frIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
     #friendReq .row{display:flex;gap:8px;margin-top:10px}
-    #friendReq button{flex:1;height:38px;border-radius:9px;font:700 14px 'Ubuntu',system-ui,sans-serif;cursor:pointer;border:1px solid #3a4560;background:#26314a;color:#fff}
+    #friendReq button{flex:1;height:38px;border-radius:9px;font:700 14px 'Pixelify Sans',system-ui,sans-serif;cursor:pointer;border:1px solid #3a4560;background:#26314a;color:#fff}
     #friendReq button.yes{background:#2f8a52;border-color:#6fbf8a}
     #friendReq button,#profile .friend{display:flex;align-items:center;justify-content:center;gap:6px}
     .ok-ic{width:20px;height:20px;flex:none;display:block}`;
@@ -131,10 +131,10 @@
   function openReport(a) {
     rp.innerHTML = `<h3>${esc(ISO.t('rp_title', { name: a.name }))}</h3><form novalidate>
       <label style="display:block;font-size:13px;color:#a9bfdc;margin:8px 0 4px">${esc(ISO.t('rp_reason'))}</label>
-      <select name="r" style="width:100%;height:40px;border-radius:8px;border:1px solid #3a4560;background:#eef3fb;color:#0e1b33;font:15px 'Ubuntu',system-ui,sans-serif">
+      <select name="r" style="width:100%;height:40px;border-radius:8px;border:1px solid #3a4560;background:#eef3fb;color:#0e1b33;font:15px 'Pixelify Sans',system-ui,sans-serif">
       <option value="">${esc(ISO.t('rp_pick'))}</option>${REASONS.map(k => `<option value="${k}">${esc(ISO.t('rp_r_' + k))}</option>`).join('')}</select>
       <label style="display:block;font-size:13px;color:#a9bfdc;margin:10px 0 4px">${esc(ISO.t('rp_text'))}</label>
-      <textarea name="t" maxlength="500" rows="3" style="width:100%;box-sizing:border-box;border-radius:8px;border:1px solid #3a4560;background:#eef3fb;color:#0e1b33;font:15px 'Ubuntu',system-ui,sans-serif;padding:8px;resize:vertical"></textarea>
+      <textarea name="t" maxlength="500" rows="3" style="width:100%;box-sizing:border-box;border-radius:8px;border:1px solid #3a4560;background:#eef3fb;color:#0e1b33;font:15px 'Pixelify Sans',system-ui,sans-serif;padding:8px;resize:vertical"></textarea>
       <button type="submit" class="act danger" disabled>${esc(ISO.t('rp_send'))}</button><button type="button" class="act cancel">${esc(ISO.t('rp_cancel'))}</button></form>`;
     rp.hidden = false; rp.style.left = '50%'; rp.style.top = '50%'; rp.style.transform = 'translate(-50%,-50%)'; rp.style.bottom = 'auto';
     const f = rp.querySelector('form'), sel = f.querySelector('select'), send = f.querySelector('[type=submit]');

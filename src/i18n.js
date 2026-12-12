@@ -106,7 +106,7 @@
   };
   // pieni FI | EN -valitsin (kirjautumissivu, profiilikortti)
   const css = `.langpick{display:inline-flex;border:1px solid #3d5a84;border-radius:8px;overflow:hidden}
-    .langpick button{min-width:38px;height:30px;border:0;background:transparent;color:#b9cbe4;font:700 13px 'Ubuntu',system-ui,sans-serif;cursor:pointer;padding:0 8px}
+    .langpick button{min-width:38px;height:30px;border:0;background:transparent;color:#b9cbe4;font:700 13px 'Pixelify Sans',system-ui,sans-serif;cursor:pointer;padding:0 8px}
     .langpick button[aria-pressed=true]{background:#2c6fa8;color:#fff}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   ISO.langPicker = () => {
