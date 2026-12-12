@@ -36,7 +36,7 @@ async def main():
             await A.tap('#mkWin .tabs [data-t=mine]'); await A.wait_for_timeout(400)
             ok('esineitä' in (await A.inner_text('#mkWin .body')), 'tyhjä esinelista')
             # ylläpito: uusi LTD, julkaisu, anna Aalle
-            await M.click('#mkBtn'); await M.wait_for_selector('#mkWin .tabs [data-t=admin]:not([hidden])', timeout=8000); await M.click('#mkWin .tabs [data-t=admin]')
+            await M.click('#mkBtn'); await M.wait_for_function('ISO.market.canAdmin', timeout=8000); await M.evaluate('ISO.market.admin()')
             await M.wait_for_selector('#mkWin form.nd'); await M.fill('#mkWin [name=f_id]', f'kissapatsas_kulta{T}'); await M.fill('#mkWin [name=f_name]', 'Kultainen kissapatsas')
             await M.fill('#mkWin [name=f_max]', '5'); await M.fill('#mkWin [name=f_reason]', 'ensimmäinen esine'); await M.click('#mkWin form.nd button[type=submit]')
             await M.wait_for_selector(f'#mkWin .it[data-id=kissapatsas_kulta{T}] .rel', timeout=5000); ok(True, '')

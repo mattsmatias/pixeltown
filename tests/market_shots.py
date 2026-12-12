@@ -21,7 +21,9 @@ async def ask(pg, p):
 ref = lambda: uuid.uuid4().hex
 async def shot(pg, name, tab):
     await pg.evaluate("ISO.market.close()"); await pg.click('#mkBtn')
-    await pg.click(f'#mkWin .tabs [data-t={tab}]'); await pg.wait_for_timeout(700)
+    if tab == 'admin': await pg.evaluate('ISO.market.admin()')   # Ylläpito avataan tulevasta hallintapaneelista
+    else: await pg.click(f'#mkWin .tabs [data-t={tab}]')
+    await pg.wait_for_timeout(700)
     await pg.screenshot(path=str(OUT / f'{name}.png'))
     # rakenne: ikkuna näytöllä, ei vaakasuuntaista ylivuotoa
     r = await pg.evaluate("(()=>{const w=document.querySelector('#mkWin').getBoundingClientRect(),b=document.querySelector('#mkWin .body');return [w.left>=0&&w.right<=innerWidth&&w.top>=0&&w.bottom<=innerHeight, b.scrollWidth<=b.clientWidth+1]})()")

@@ -14,11 +14,11 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
   Object.assign(ISO.T.fi, {
     m_banner: '<i>RARE</i> & <i>LTD</i> -markkina', m_banner_sub: 'Seuraa esineiden arvoa ja hintakehitystä!', m_cats: 'Kategoriat', m_filters: 'Suodattimet',
-    m_c_all: 'Kaikki kategoriat', m_c_all2: 'Kaikki', m_c_fav: 'Suosikit', m_c_up: 'Arvo nousussa', m_c_down: 'Arvo laskussa', m_rarity: 'Harvinaisuus', m_common: 'Perus',
+    m_c_all: 'Kaikki kategoriat', m_c_all2: 'Kaikki', m_c_up: 'Arvo nousussa', m_c_down: 'Arvo laskussa', m_rarity: 'Harvinaisuus', m_common: 'Perus',
     m_price: 'Hinta (kolikot)', m_min: 'Min', m_max: 'Max', m_order: 'Järjestys', m_refresh: 'Päivitä', m_s_value: 'Suurin arvo ensin', m_s_trend: 'Suurin nousu ensin',
     m_view_list: 'Lista', m_view_grid: 'Ruudukko', m_edition: 'Painos: {n} kpl', m_circ: 'Kierrossa: {n} kpl', m_30d: '30 päivää', m_noval: 'Ei arvoa', m_page: 'Sivu {n}',
-    m_prev: 'Edellinen sivu', m_next: 'Seuraava sivu', m_first: 'Ensimmäinen sivu', m_last: 'Viimeinen sivu', m_fav_add: 'Lisää suosikkeihin', m_fav_del: 'Poista suosikeista',
-    m_buy_btn: 'Osta: {p}', m_buy_sure: 'Vahvista osto: {p}', m_tab_value: 'Arvo & historia', m_tab_info: 'Tiedot', m_none_fav: 'Ei suosikkeja vielä – lisää sydämellä.', m_none_found: 'Haulla ei löytynyt esineitä.',
+    m_prev: 'Edellinen sivu', m_next: 'Seuraava sivu', m_first: 'Ensimmäinen sivu', m_last: 'Viimeinen sivu',
+    m_buy_btn: 'Osta: {p}', m_buy_sure: 'Vahvista osto: {p}', m_tab_value: 'Arvo & historia', m_tab_info: 'Tiedot', m_none_found: 'Haulla ei löytynyt esineitä.',
     m_noval2: 'Ei vielä markkina-arvoa', m_val_short: 'Arvo', m_30d_short: '30 pv', v_none2: 'Markkina-arvo muodostuu toteutuneiden kauppojen perusteella.', v_req: 'Hyväksytyt kaupat: {t}/{mt} · Erilliset kauppaparit: {p}/{mp}', v_curve_cap: 'Arvo {v} · {r}', v_name: 'Nimi', v_rarity: 'Harvinaisuus', v_serialno: 'Sarjanumero', v_edition_n: '{n} kpl', h_sold: 'Myynti', h_bought: 'Osto', h_with: 'Ostaja {o}', h_from: 'Myyjä {o}',
     v_value: 'Markkina-arvo', v_ask: 'Myyjän pyyntö', v_last: 'Viimeisin kauppahinta', v_low: 'Halvin myynti-ilmoitus', v_high: 'Korkein hyväksytty kauppa',
     v_count: 'Toteutuneet kaupat', v_count_n: '{n}', v_count_x: '{n} (+{x} ei mukana)', v_updated: 'Arvio päivitetty', v_edition: 'Painos', v_existing: 'Olemassa nyt', v_serial: 'Tämä kappale',
@@ -66,11 +66,11 @@
   });
   Object.assign(ISO.T.en, {
     m_banner: '<i>RARE</i> & <i>LTD</i> market', m_banner_sub: 'Follow item values and price trends!', m_cats: 'Categories', m_filters: 'Filters',
-    m_c_all: 'All categories', m_c_all2: 'All', m_c_fav: 'Favourites', m_c_up: 'Value rising', m_c_down: 'Value falling', m_rarity: 'Rarity', m_common: 'Common',
+    m_c_all: 'All categories', m_c_all2: 'All', m_c_up: 'Value rising', m_c_down: 'Value falling', m_rarity: 'Rarity', m_common: 'Common',
     m_price: 'Price (coins)', m_min: 'Min', m_max: 'Max', m_order: 'Order', m_refresh: 'Refresh', m_s_value: 'Highest value first', m_s_trend: 'Biggest rise first',
     m_view_list: 'List', m_view_grid: 'Grid', m_edition: 'Edition: {n}', m_circ: 'In circulation: {n}', m_30d: '30 days', m_noval: 'No value', m_page: 'Page {n}',
-    m_prev: 'Previous page', m_next: 'Next page', m_first: 'First page', m_last: 'Last page', m_fav_add: 'Add to favourites', m_fav_del: 'Remove from favourites',
-    m_buy_btn: 'Buy: {p}', m_buy_sure: 'Confirm purchase: {p}', m_tab_value: 'Value & history', m_tab_info: 'Details', m_none_fav: 'No favourites yet – add one with the heart.', m_none_found: 'No items match.',
+    m_prev: 'Previous page', m_next: 'Next page', m_first: 'First page', m_last: 'Last page',
+    m_buy_btn: 'Buy: {p}', m_buy_sure: 'Confirm purchase: {p}', m_tab_value: 'Value & history', m_tab_info: 'Details', m_none_found: 'No items match.',
     m_noval2: 'No market value yet', m_val_short: 'Value', m_30d_short: '30 d', v_none2: 'The market value forms from completed sales.', v_req: 'Accepted sales: {t}/{mt} · Separate trading pairs: {p}/{mp}', v_curve_cap: 'Value {v} · {r}', v_name: 'Name', v_rarity: 'Rarity', v_serialno: 'Serial number', v_edition_n: '{n}', h_sold: 'Sale', h_bought: 'Purchase', h_with: 'Buyer {o}', h_from: 'Seller {o}',
     v_value: 'Market value', v_ask: 'Asking price', v_last: 'Last sale price', v_low: 'Cheapest listing', v_high: 'Highest accepted sale',
     v_count: 'Completed sales', v_count_n: '{n}', v_count_x: '{n} (+{x} not counted)', v_updated: 'Estimate updated', v_edition: 'Edition', v_existing: 'Existing now', v_serial: 'This copy',
@@ -311,7 +311,7 @@
     #mkWin.wide .it.r2{grid-template-columns:64px minmax(0,1fr) 118px auto;grid-template-areas:'p i t a'}#mkWin.wide .it.r2 .pic{align-self:center}
     #mkWin .trb.r{flex-direction:row}
     #mkWin .it.r2.sel{border-color:var(--act);box-shadow:0 0 0 1px var(--act)}
-    #mkWin .it.r2 .fav{position:absolute;left:2px;top:2px;width:24px;height:24px;padding:4px;border:0;border-radius:6px;background:rgba(6,33,58,.6);cursor:pointer;z-index:1}#mkWin .it.r2 .fav svg,#mkCard .hf svg{width:100%;height:100%;display:block}
+    
     #mkWin .fr{border-radius:8px;border:2px solid #4C7BB0;background:radial-gradient(circle at 50% 45%,#2b4f86,#0f2240 75%);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
     #mkWin .fr.ltd{border-color:#EAC76B;background:radial-gradient(circle at 50% 45%,#7a5a17,#2a1d07 78%)}#mkWin .fr.rare{border-color:#B98CFF;background:radial-gradient(circle at 50% 45%,#5a2f99,#1f0f3d 78%)}
     #mkWin .it.r2 .pic{width:58px;height:58px;display:flex;align-items:center;justify-content:center;cursor:pointer}#mkWin .it.r2 .pic img{max-width:46px;max-height:48px}
@@ -333,7 +333,6 @@
     #mkWin .side .ck{height:28px}#mkWin .side .mm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:center}
     #mkWin .side .mm input{min-width:0;height:30px;border:2px solid var(--bd);border-radius:6px;background:#0F2238;color:var(--txt);padding:0 6px;font:400 13px 'Ubuntu',system-ui,sans-serif}
     #mkWin .side select{width:100%}#mkWin .flt2{margin-bottom:6px}
-    #mkCard .top .hf{width:30px;height:30px;padding:5px;border:0;border-radius:6px;background:rgba(6,33,58,.6);cursor:pointer}
     #mkCard .big.fr{border-radius:10px}#mkCard .ctabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 0}
     #mkCard .ctabs button{height:30px;border:2px solid var(--bd);border-radius:6px;background:var(--card);color:var(--txt);font:700 13px 'Ubuntu',system-ui,sans-serif;cursor:pointer}#mkCard .ctabs button.on{background:var(--act);border-color:var(--act);color:#06213a}
     #mkCard .cfoot{display:flex;flex-direction:column;gap:6px;padding:8px 12px 10px;border-top:2px solid var(--bd)}#mkCard .cfoot .mbtn{width:100%;height:38px;font-size:15px}
@@ -423,8 +422,6 @@
     #mkWin .it.r3 .pic img{max-width:44px;max-height:44px;object-fit:contain}
     #mkWin .it.r3 .inf{min-width:0;display:flex;flex-direction:column;gap:2px}
     #mkWin .nl{display:flex;align-items:center;gap:4px;min-width:0}#mkWin .nl .nm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 14px/1.2 'Ubuntu',system-ui,sans-serif;cursor:pointer}
-    #mkWin .fav,#mkCard .hf{flex:none;width:28px;height:28px;padding:5px;border:0;background:none!important;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin:-6px 0}
-    #mkWin .fav svg,#mkCard .hf svg{width:18px;height:16px;display:block}
     #mkWin .it.r3 .who{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #mkWin .mv2{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;min-width:0;cursor:pointer}#mkWin .mv2 b{color:var(--txt);font-weight:700}
     #mkWin .mv2 svg{flex:none;width:44px;height:14px}#mkWin .mv2 .per{color:var(--fl)}#mkWin .mv2.none{color:var(--fl);font-style:normal}
@@ -626,14 +623,6 @@
     }
     body.innerHTML = `<div class="hlist">${h}</div>`;
   }
-  // suosikit: esinetyypit, tallessa tässä selaimessa pelaajakohtaisesti (ei vaikuta kauppaan eikä arvoihin)
-  const favKey = () => 'pixeltown.fav.' + ((ISO.auth && ISO.auth.user && ISO.auth.user.id) || 0);
-  let favs = null;
-  const favSet = () => { if (!favs) { try { favs = new Set(JSON.parse(localStorage.getItem(favKey()) || '[]')); } catch (e) { favs = new Set(); } } return favs; };
-  function favToggle(def) { const f = favSet(); if (f.has(def)) f.delete(def); else f.add(def); try { localStorage.setItem(favKey(), JSON.stringify([...f].slice(-300))); } catch (e) { /* - */ } }
-  // pikselisydän (oma piirros, 9×8 pikseliä): tyhjä ja täytetty ovat täsmälleen samankokoisia
-  const HEART = ['.XX...XX.', 'XooX.XooX', 'XoooXoooX', 'XoooooooX', '.XoooooX.', '..XoooX..', '...XoX...', '....X....'];
-  const heart = on => `<svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true">${HEART.map((r, y) => [...r].map((c, x) => c === 'X' ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${on ? '#8E1F3A' : '#C9D7E8'}"/>` : c === 'o' && on ? `<rect x="${x}" y="${y}" width="1" height="1" fill="#FF5C7C"/>` : '').join('')).join('')}</svg>`;
   const wide = () => innerWidth >= 1000 && innerHeight >= 600;
   // arvolaatikko kauppariville: muutos-% ja 30 päivän arvokäyrä (vain todelliset arviot)
   function trendBox(def, rarity) {
@@ -659,12 +648,12 @@
       (v.status === 'stale' ? `<span class="fl">${esc(ISO.t('v_stale'))}</span>` : v.pct30 != null ? `<span class="${d}">${esc(pctTxt(v.pct30))}</span>` : '') + `<span class="per">${esc(ISO.t('m_30d_short'))}</span></span>`;
   }
   function marketRow(l, grid) {
-    const pic = picUrl(l.def), on = favSet().has(l.def);
+    const pic = picUrl(l.def);
     const cnt = l.rarity === 'ltd' && l.max ? ISO.t('m_edition', { n: fmt(l.max) }) : l.circ != null ? ISO.t('m_circ', { n: fmt(l.circ) }) : '';
     const btn = l.mine ? `<span class="own">${esc(ISO.t('mk_own'))}</span>` : `<button type="button" class="mbtn c buy">${esc(ISO.t('mk_buy'))}</button>`;
     return `<div class="it r3${grid ? ' g3' : ''}${pick === l.item && wide() ? ' sel' : ''}" data-id="${l.id}" data-item="${l.item}">` +
       `<div class="pic fr ${esc(l.rarity)}">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div>` +
-      `<div class="inf"><div class="nl"><span class="nm">${esc(l.name)}</span><button type="button" class="fav${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${esc(ISO.t(on ? 'm_fav_del' : 'm_fav_add'))}" title="${esc(ISO.t(on ? 'm_fav_del' : 'm_fav_add'))}">${heart(on)}</button></div>` +
+      `<div class="inf"><div class="nl"><span class="nm">${esc(l.name)}</span></div>` +
       `<div class="sub">${badge(l.rarity, l.serial, l.max)}</div><span class="who">${esc(ISO.t('mk_seller', { n: l.seller }))}${cnt ? ' · ' + esc(cnt) : ''}</span>${miniValue(l.def, l.rarity)}</div>` +
       `<div class="acts">${askTag(l.price)}${btn}</div><div class="more" hidden></div></div>`;
   }
@@ -672,9 +661,9 @@
     if (!market) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_loading'))}</div>`; return; }
     if (me && me.eco && !me.eco.marketOn) { body.innerHTML = `<div class="empty">${esc(ISO.t('mk_closed_market'))}</div>`; return; }
     const W = wide(), fee = me && me.eco ? `<div class="feeline">${esc(ISO.t('mk_fee', { n: me.eco.feePct }))}</div>` : '';
-    const q = flt.q.trim().toLowerCase(), f = favSet(), mn = flt.min === '' ? null : +flt.min, mx = flt.max === '' ? null : +flt.max, pv = l => (values[l.def] || {}).pct30;
+    const q = flt.q.trim().toLowerCase(), mn = flt.min === '' ? null : +flt.min, mx = flt.max === '' ? null : +flt.max, pv = l => (values[l.def] || {}).pct30;
     const shown = market.filter(l => flt.rars[l.rarity] !== false && (!q || String(l.name).toLowerCase().includes(q)) && (mn == null || l.price >= mn) && (mx == null || l.price <= mx) &&
-      (flt.cat === 'all' || (flt.cat === 'fav' && f.has(l.def)) || (flt.cat === 'up' && pv(l) > 0) || (flt.cat === 'down' && pv(l) < 0)))
+      (flt.cat === 'all' || (flt.cat === 'up' && pv(l) > 0) || (flt.cat === 'down' && pv(l) < 0)))
       .sort((a, b) => flt.sort === 'cheap' ? a.price - b.price : flt.sort === 'dear' ? b.price - a.price
         : flt.sort === 'value' ? ((values[b.def] || {}).value || 0) - ((values[a.def] || {}).value || 0) : flt.sort === 'trend' ? (pv(b) ?? -1e9) - (pv(a) ?? -1e9) : b.id - a.id);
     const per = W ? 6 : 8, pages = Math.max(1, Math.ceil(shown.length / per)); flt.page = Math.min(Math.max(1, flt.page), pages);
@@ -683,7 +672,7 @@
     const search = `<label class="fqw">${ic('suurennuslasi')}<input class="fq" type="search" maxlength="40" placeholder="${esc(ISO.t('mk_f_search'))}" aria-label="${esc(ISO.t('mk_f_search'))}"></label>`;
     const chk = (k, label) => `<label class="ck"><input type="checkbox" data-r="${k}"${flt.rars[k] ? ' checked' : ''}><span class="bx ${k}"></span>${esc(label)}</label>`;
     const rarChecks = chk('ltd', 'LTD') + chk('rare', 'RARE') + chk('common', ISO.t('m_common'));
-    const cats = [['all', W || innerWidth < 420 ? 'm_c_all2' : 'm_c_all'], ['fav', 'm_c_fav'], ['up', 'm_c_up'], ['down', 'm_c_down']];
+    const cats = [['all', W || innerWidth < 420 ? 'm_c_all2' : 'm_c_all'], ['up', 'm_c_up'], ['down', 'm_c_down']];
     let pager = '';
     if (pages > 1) {
       const nums = []; for (let i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - flt.page) <= (W ? 2 : 1)) nums.push(i); else if (nums[nums.length - 1] !== '…') nums.push('…');
@@ -692,7 +681,7 @@
         `<button type="button" data-p="${flt.page + 1}" aria-label="${esc(ISO.t('m_next'))}"${flt.page === pages ? ' disabled' : ''}>›</button>${W ? `<button type="button" data-p="${pages}" aria-label="${esc(ISO.t('m_last'))}">»</button>` : ''}</nav>`;
     }
     const rows = list.length ? `<div class="rows${flt.view === 'grid' && !W ? ' grid3' : ''}">${list.map(l => marketRow(l, flt.view === 'grid' && !W)).join('')}</div>`
-      : market.length && flt.cat === 'fav' ? `<div class="empty">${esc(ISO.t('m_none_fav'))}</div>` : market.length ? `<div class="empty">${esc(ISO.t('m_none_found'))}</div>` : empty('mk_none_market');
+      : market.length ? `<div class="empty">${esc(ISO.t('m_none_found'))}</div>` : empty('mk_none_market');
     if (W) {
       body.innerHTML = `<div class="mk3"><aside class="side"><section class="box"><h4>${esc(ISO.t('m_cats'))}</h4>${cats.map(([v, k]) => `<button type="button" class="cat${flt.cat === v ? ' on' : ''}" data-c="${v}">${esc(ISO.t(k))}</button>`).join('')}</section>` +
         `<section class="box"><h4>${esc(ISO.t('m_filters'))}</h4><div class="grp"><span>${esc(ISO.t('m_rarity'))}</span>${rarChecks}</div>` +
@@ -719,7 +708,6 @@
     pm($b('.pmin'), 'min'); pm($b('.pmax'), 'max'); if ($b('.rf')) $b('.rf').onclick = () => { send({ h: 'mk_list' }); send({ h: 'mk_me' }); };
     for (const row of body.querySelectorAll('.it[data-item]')) {
       for (const el of row.querySelectorAll('.pic,.nm,.mv2')) el.onclick = () => { pick = +row.dataset.item; if (wide()) for (const r of body.querySelectorAll('.it.sel')) r.classList.remove('sel'); row.classList.toggle('sel', wide()); openCard(pick); };
-      const fv = row.querySelector('.fav'); fv.onclick = e => { e.stopPropagation(); const l = market.find(x => x.id === +row.dataset.id); favToggle(l.def); renderMarket(); if (cardPk && cardPk.item.def === l.def) renderCard(cardPk); };
     }
     for (const row of body.querySelectorAll('.it')) {
       const l = market.find(x => x.id === +row.dataset.id), b = row.querySelector('.buy'), more = row.querySelector('.more'); if (!b) continue;
@@ -849,14 +837,13 @@
         `${row(ISO.t('v_updated'), V.updated ? esc(new Date(V.updated).toLocaleString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })) : none)}` +
         (it.rarity === 'ltd' ? row(ISO.t('v_existing'), num(V.existing)) : '') + `</div><p class="note">${esc(ISO.t('v_basis', { d: V.windowDays, mt: V.minTrades, mp: V.minPairs }))}</p>`;
     }
-    const myName = ISO.auth && ISO.auth.user ? ISO.auth.user.name : null, fv = favSet().has(it.def);
+    const myName = ISO.auth && ISO.auth.user ? ISO.auth.user.name : null;
     const canBuy = it.listing && it.price != null && it.owner !== myName;
     const info = `<div class="kv">${row(ISO.t('v_name'), esc(it.name))}${row(ISO.t('v_rarity'), esc(ISO.t('rar_' + it.rarity)))}` +
       (it.serial ? row(ISO.t('v_serialno'), '#' + esc(it.serial)) : '') + (it.rarity === 'ltd' && edition ? row(ISO.t('v_edition'), esc(ISO.t('v_edition_n', { n: fmt(edition) }))) : '') +
       row(ISO.t('mk_card_owner'), esc(it.owner)) + row(ISO.t('mk_card_where'), esc(where)) + (it.price != null ? row(ISO.t('v_ask'), esc(fmt(it.price)), 'g') : '') + `</div><h5>${esc(ISO.t('mk_card_hist'))}</h5>${hl}`;
     const ctabs = val ? `<div class="ctabs" role="tablist">${[['value', 'm_tab_value'], ['info', 'm_tab_info']].map(([kk, t]) => `<button type="button" role="tab" data-ct="${kk}" class="${ctab === kk ? 'on' : ''}" aria-selected="${ctab === kk}">${esc(ISO.t(t))}</button>`).join('')}</div>` : '';
-    const favLbl = ISO.t(fv ? 'm_fav_del' : 'm_fav_add');
-    c.innerHTML = `<div class="top"><b>${esc(it.name)}</b><button type="button" class="hf${fv ? ' on' : ''}" aria-pressed="${fv}" aria-label="${esc(favLbl)}" title="${esc(favLbl)}">${heart(fv)}</button>` +
+    c.innerHTML = `<div class="top"><b>${esc(it.name)}</b>` +
       `<button type="button" class="x" aria-label="${esc(ISO.t('mk_close'))}" title="${esc(ISO.t('mk_close'))}"><img src="${MI}sulje.png" alt=""></button></div><div class="sc">` +
       `<div class="big fr ${esc(it.rarity)}">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div>` +
       `<div class="sub">${badge(it.rarity, it.serial, null)}${it.rarity === 'ltd' && edition ? `<span class="ed">${esc(ISO.t('m_edition', { n: fmt(edition) }))}</span>` : ''}</div>` + ctabs +
@@ -864,7 +851,6 @@
       (canBuy ? `<div class="cfoot"><button type="button" class="mbtn g cbuy">${esc(ISO.t('m_buy_btn', { p: fmt(it.price) }))}</button></div>` : '') + `</div>`;
     c.querySelector('.x').onclick = () => { c.hidden = true; cardPk = null; };   // sulkee vain esinenäkymän
     for (const b of c.querySelectorAll('.ctabs button')) b.onclick = () => { ctab = b.dataset.ct; renderCard(cardPk); };
-    c.querySelector('.hf').onclick = () => { favToggle(it.def); renderCard(cardPk); if (tab === 'market') renderMarket(); };
     const cb = c.querySelector('.cbuy');
     if (cb) cb.onclick = () => {
       if (!cb.dataset.sure) { cb.dataset.sure = 1; cb.textContent = ISO.t('m_buy_sure', { p: fmt(it.price) }); return; }   // kaksi painallusta: ei vahinko-ostoja
@@ -918,7 +904,8 @@
   }
   function render() {
     for (const b of win.querySelectorAll('.tabs button')) { b.setAttribute('aria-pressed', b.dataset.t === tab); b.classList.toggle('on', b.dataset.t === tab); }
-    $('.tabs [data-t=admin]').hidden = !(me && me.perms && me.perms.length); $('.tabs').classList.toggle('n5', !$('.tabs [data-t=admin]').hidden);
+    // Ylläpito ei näy kaupassa: se avataan myöhemmin erillisestä hallintapaneelista (ISO.market.admin()); oikeustarkistukset ennallaan palvelimella
+    $('.tabs [data-t=admin]').hidden = true; $('.tabs').classList.remove('n5');
     win.classList.toggle('wide', wide()); win.classList.toggle('tmk', tab === 'market'); win.classList.toggle('tls', tab === 'listings'); win.classList.toggle('tad', tab === 'admin');
     if (tab === 'mine') renderMine(false); else if (tab === 'listings') renderMine(true); else if (tab === 'market') renderMarket(); else if (tab === 'hist') renderHist(); else renderAdmin();
     $('.panel').classList.toggle('sky', !!body.querySelector('.empty.big'));
@@ -967,5 +954,8 @@
   { const c = document.getElementById('pxCount'); if (c && window.ResizeObserver) new ResizeObserver(place).observe(c); if (document.fonts) document.fonts.ready.then(place); addEventListener('resize', place); }
   texts(); ISO.onLang(() => { texts(); if (!win.hidden) render(); });
   if (ISO.social && ISO.social.onChange) ISO.social.onChange(sync); setInterval(sync, 1500); sync();
-  ISO.market = { open, close, refresh, get me() { return me; }, el: win, btn };
+  ISO.market = { open, close, refresh, get me() { return me; }, el: win, btn,
+    /** tuleva hallintapaneeli: avaa ylläpitonäkymän (vain oikeuksilla; palvelin tarkistaa jokaisen toiminnon) */
+    admin() { if (me && me.perms && me.perms.length) open('admin'); },
+    get canAdmin() { return !!(me && me.perms && me.perms.length); } };
 })(window.ISO = window.ISO || {});
