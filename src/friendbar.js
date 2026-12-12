@@ -28,6 +28,8 @@
       padding:6px;box-sizing:border-box;border-radius:12px;background:linear-gradient(#252c3f,#1a2030);border:1px solid #444d66;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.4);font-family:'Ubuntu',system-ui,sans-serif}
     #fbar[hidden]{display:none!important}
     #fbar .icon{flex:none;position:relative;width:40px;padding:0;display:flex;align-items:center;justify-content:center}
+    @media (max-width:420px){#fbar{gap:4px;padding:5px}#fbar .icon{width:38px}#fbar .area{gap:4px}}
+    #fbar .track .empty{flex:1;min-width:0}
     #fbar .arrow{flex:none;width:var(--aw);padding:0;display:flex;align-items:center;justify-content:center}
     #fbar .arrow img{width:12px;height:18px;display:block;pointer-events:none;object-fit:contain;image-rendering:auto}
     #fbar .arrow:disabled{opacity:.35;cursor:default}#fbar .arrow:disabled:active{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 0 #0c101a}
@@ -71,19 +73,20 @@
     .fpop .news{margin:8px 0 12px}.fpop .news time{color:#8392ab;font-size:12px}.fpop .news h4{margin:2px 0 4px;font-size:15px}.fpop .news p{margin:0;color:#dfe5ee;white-space:pre-line}
     .fpop form{margin:0}.fpop .sep{height:1px;background:#2e3850;margin:12px 0 10px}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
-  const ic = n => `<img class="ic" src="assets/ui/icons/s/${n}.png" data-ui-ic="${n}" alt="" aria-hidden="true">`;   // uusi ikoni arkista (src/uiicons.js)
+  const ic = n => `<img class="ic" src="${n === 'kauppa' ? 'assets/ui/market/kolikot.png' : `assets/ui/icons/s/${n}.png`}" data-ui-ic="${n}" alt="" aria-hidden="true">`;   // uusi ikoni arkista (src/uiicons.js)
   const bar = Object.assign(document.createElement('nav'), { id: 'fbar', hidden: true });
   bar.style.setProperty('--cw', ISO.FBAR.cardW + 'px'); bar.style.setProperty('--gap', ISO.FBAR.gap + 'px'); bar.style.setProperty('--aw', ISO.FBAR.arrowW + 'px');
   bar.innerHTML = `<button type="button" class="pbtn icon flist" aria-expanded="false">${ic('kaverilista')}</button>` +
     `<div class="area"><button type="button" class="pbtn arrow prev" hidden><img src="assets/ui/icons/s/nuoli_vasen.png" data-ui-ic="nuoli_vasen" alt=""></button>` +
     `<div class="vp"><div class="track" role="list"></div></div><button type="button" class="pbtn arrow next" hidden><img src="assets/ui/icons/s/nuoli_oikea.png" data-ui-ic="nuoli_oikea" alt=""></button></div>` +
+    `<button type="button" class="pbtn icon shop">${ic('kauppa')}</button>` +
     `<button type="button" class="pbtn icon add" aria-expanded="false">${ic('kaveripyynnot')}<span class="badge" hidden></span></button>` +
     `<button type="button" class="pbtn icon news" aria-expanded="false">${ic('uutiset')}<span class="ndot" hidden></span></button>` +
     `<button type="button" class="pbtn icon gear" aria-expanded="false">${ic('asetukset')}</button>`;
   document.body.appendChild(bar); if (ISO.uiIcons) ISO.uiIcons.apply(bar);
   const $ = q => bar.querySelector(q);
   const area = $('.area'), vp = $('.vp'), track = $('.track'), prevBtn = $('.prev'), nextBtn = $('.next');
-  const listBtn = $('.flist'), addBtn = $('.add'), newsBtn = $('.news'), gearBtn = $('.gear'), badge = $('.badge'), ndot = $('.ndot');
+  const shopBtn = $('.shop'), listBtn = $('.flist'), addBtn = $('.add'), newsBtn = $('.news'), gearBtn = $('.gear'), badge = $('.badge'), ndot = $('.ndot');
   const pop = Object.assign(document.createElement('div'), { className: 'fpop', id: 'friendPop', hidden: true }); pop.setAttribute('role', 'dialog'); document.body.appendChild(pop);
   const toast = Object.assign(document.createElement('div'), { id: 'fbToast', className: 'hide' }); toast.setAttribute('role', 'status'); document.body.appendChild(toast);
   let popFor = null, first = 0, perPage = 1;
@@ -119,10 +122,13 @@
   }
   // selaus: vain kokonaisia kortteja näkyvissä
   function paging() {
-    const fr = track.querySelectorAll('.chip').length, cw = ISO.FBAR.cardW, g = ISO.FBAR.gap;
+    const fr = track.querySelectorAll('.chip').length, g = ISO.FBAR.gap;
     const avail = area.clientWidth; if (!avail) return;
+    // kapealla näytöllä kortti kapenee niin, että yksi kortti ja nuolet mahtuvat aina palkkiin (vähintään 64 px)
+    const cw = Math.min(ISO.FBAR.cardW, Math.max(64, fr * (ISO.FBAR.cardW + g) - g <= avail ? ISO.FBAR.cardW : avail - 2 * (ISO.FBAR.arrowW + 6)));
+    bar.style.setProperty('--cw', cw + 'px');
     const all = fr * (cw + g) - g;
-    if (!fr || all <= avail) { prevBtn.hidden = nextBtn.hidden = true; vp.style.width = fr ? all + 'px' : 'auto'; first = 0; track.style.transform = ''; return; }
+    if (!fr || all <= avail) { prevBtn.hidden = nextBtn.hidden = true; vp.style.width = (fr ? all : avail) + 'px'; first = 0; track.style.transform = ''; return; }
     prevBtn.hidden = nextBtn.hidden = false;
     const inner = avail - 2 * (ISO.FBAR.arrowW + 6);
     perPage = Math.max(1, Math.floor((inner + g) / (cw + g)));
@@ -218,6 +224,7 @@
   }
   listBtn.addEventListener('click', () => popFor === 'list' ? closePop() : openList());
   newsBtn.addEventListener('click', () => popFor === 'news' ? closePop() : openNews());
+  shopBtn.addEventListener('click', () => { closePop(); if (ISO.market) ISO.market.open('market'); });
   addBtn.addEventListener('click', () => popFor === 'add' ? closePop() : openAdd());
   gearBtn.addEventListener('click', () => popFor === 'gear' ? closePop() : openGear());
   addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) closePop(); });
@@ -245,7 +252,7 @@
   }
   function texts() {
     const lab = (b, k) => { b.setAttribute('aria-label', ISO.t(k)); b.title = ISO.t(k); };
-    lab(listBtn, 'fb_open_list'); lab(newsBtn, 'fb_news'); lab(addBtn, 'fb_req_title'); lab(gearBtn, 'fb_settings'); lab(prevBtn, 'fb_prev'); lab(nextBtn, 'fb_next');
+    lab(listBtn, 'fb_open_list'); lab(shopBtn, 'mk_tab_market'); lab(newsBtn, 'fb_news'); lab(addBtn, 'fb_req_title'); lab(gearBtn, 'fb_settings'); lab(prevBtn, 'fb_prev'); lab(nextBtn, 'fb_next');
     track.setAttribute('aria-label', ISO.t('fb_list'));
   }
   function sync() {
