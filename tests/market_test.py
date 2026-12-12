@@ -50,9 +50,9 @@ async def main():
             ok('issue' in await M.inner_text('#mkWin .body'), 'loki näkyy')
             # Aa saa ilmoituksen ja näkee esineet kuvineen
             await A.wait_for_function("ISO.market.me && ISO.market.me.items.length===2", timeout=8000)
-            await A.tap('#mkWin .tabs [data-t=mine]'); await A.wait_for_selector('#mkWin .it .pic img')
+            await A.tap('#mkWin .tabs [data-t=mine]'); await A.wait_for_selector('#mkWin .tile .tp img')
             ok('#1/5' in await A.inner_text('#mkWin .body') and 'LTD' in await A.inner_text('#mkWin .body'), 'sarjanumero ja LTD näkyvät')
-            ok(await A.evaluate("document.querySelector('#mkWin .it .pic img').src.includes('kissapatsas/card/kortti_0')"), 'kuva pelin kissapatsaasta')
+            ok(await A.evaluate("document.querySelector('#mkWin .tile .tp img').src.includes('kissapatsas/card/kortti_0')"), 'kuva pelin kissapatsaasta')
             ok(await A.evaluate("(()=>{const r=document.querySelector('#mkWin').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()"), 'ikkuna mahtuu puhelimen näytölle')
             # B avaa kaupan jo nyt: A:n uusi ilmoitus ilmestyy sinne itsestään (reaaliaikainen kauppa)
             await B.click('#mkBtn'); await B.click('#mkWin .tabs [data-t=market]'); await B.wait_for_timeout(500)
@@ -65,7 +65,7 @@ async def main():
             await B.wait_for_selector('#mkWin .it .buy', timeout=5000); ok(True, 'ilmoitus ilmestyi ostajalle ilman päivitystä')
             # esinekortti
             await B.click('#mkWin .it .pic'); await B.wait_for_selector('#mkCard:not([hidden]) .kv', timeout=5000)
-            ct = await B.inner_text('#mkCard'); await B.click('#mkCard .ctabs [data-ct=info]'); ct += await B.inner_text('#mkCard'); await B.click('#mkCard .ctabs [data-ct=value]'); ok(f'Aa{T}' in ct and 'Myynnissä 80' in ct and 'Pixeltown → ' in ct and 'Myyjän pyyntö' in ct and 'Ei riittävästi kauppatietoja' in ct, f'esinekortti: omistaja, sijainti, historia {ct[:200]!r}')
+            ct = await B.inner_text('#mkCard'); await B.click('#mkCard .ctabs [data-ct=info]'); ct += await B.inner_text('#mkCard'); await B.click('#mkCard .ctabs [data-ct=value]'); ok(f'Aa{T}' in ct and 'Myynnissä 80' in ct and 'Pixeltown → ' in ct and 'Myyjän pyyntö' in ct and 'Ei vielä markkina-arvoa' in ct, f'esinekortti: omistaja, sijainti, historia {ct[:200]!r}')
             await B.screenshot(path=str(ROOT / 'shots' / 'market_card.png')); ok(await B.is_hidden('#mkCard .x') and await B.is_visible('#mkCard .cbuy'), 'leveällä näytöllä kortti on oikeassa sarakkeessa, osto kortista mahdollinen')
             # B ostaa (kaksoisvarmistus)
             ok(f'Aa{T}' in await B.inner_text('#mkWin .body') and '80' in await B.inner_text('#mkWin .body'), 'kaupassa myyjä ja hinta')
