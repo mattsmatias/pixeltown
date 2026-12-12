@@ -43,6 +43,8 @@
       this.camX = this.camY = 0; this.dirty = true;
     }
     // suurin kokonaislukuskaala (laitepikseleinä), jolla huone mahtuu; vähintään 1
+    /** oletuszoom ×3 kaikilla laitteilla (rajoissa MIN–MAX); vetämällä näkee reunat, '0' palauttaa sovituksen */
+    defaultScale() { return Math.max(Renderer.MIN_SCALE, Math.min(ISO.DEFAULT_ZOOM || 3, Renderer.MAX_SCALE)); }
     fitScale() {
       const m = 0.92; let s = Math.floor(Math.min(this.canvas.width * m / this.buffer.width, this.canvas.height * m / this.buffer.height));
       return Math.max(Renderer.MIN_SCALE, Math.min(s, Renderer.MAX_SCALE));

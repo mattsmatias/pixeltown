@@ -18,7 +18,7 @@
     dpr = window.devicePixelRatio || 1;
     const w = devSize ? devSize[0] : Math.round(cv.clientWidth * dpr), h = devSize ? devSize[1] : Math.round(cv.clientHeight * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    R.scale = R.fitScale(); R.camX = R.camY = 0; draw();
+    R.scale = R.defaultScale(); R.camX = R.camY = 0; draw();
   }
   try {
     new ResizeObserver(es => {
@@ -28,7 +28,7 @@
       devSize = ok ? [d.inlineSize, d.blockSize] : null; resize();
     }).observe(cv, { box: 'device-pixel-content-box' });
   } catch (err) { /* vanha selain: käytetään pyöristettyä kokoa */ }
-  function loadRoom(id) { roomId = id; R.setRoom(new ISO.Room(ISO.ROOMS.find(r => r.id === id) || ISO.ROOMS[1])); R.scale = R.fitScale(); draw(); }
+  function loadRoom(id) { roomId = id; R.setRoom(new ISO.Room(ISO.ROOMS.find(r => r.id === id) || ISO.ROOMS[1])); R.scale = R.defaultScale(); draw(); }
   function draw() {
     R.render();
     info.textContent = dev ? `${R.room.name} · ${R.room.count} ruutua · zoom ×${R.scale}` + (R.entrances && R.entrances.length ? ` · ovet ${R.entrances.map(e => e.id + '@' + e.wallId).join(', ')}` : '') + (R.entranceErrors && R.entranceErrors.length ? ` · OVIVIRHEET: ${R.entranceErrors.map(e => e.message).join('; ')}` : '') + (R.camX || R.camY ? ` · kamera ${R.camX}, ${R.camY}` : '') + (R.hover ? ` · hiiri x ${R.hover.x}, y ${R.hover.y}, z ${R.hover.z}` : '') + (R.selected ? ` · valittu x ${R.selected.x}, y ${R.selected.y}, z ${R.selected.z}` : '') : '';

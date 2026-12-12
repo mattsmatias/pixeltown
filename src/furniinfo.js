@@ -33,7 +33,10 @@
     #furniCard .rows{padding:6px 10px 10px;font-size:13px}
     #furniCard .rows[hidden]{display:none}
     #furniCard .turn[hidden]{display:none}
-    #furniCard .turn{display:block;width:100%;height:36px;margin-top:0;border-radius:8px;border:1px solid #77b3d5;background:#2c6fa8;color:#fff;font:700 14px 'Ubuntu',system-ui,sans-serif;cursor:pointer}`;
+    #furniCard .turn{display:block;width:100%;height:36px;margin-top:0;border-radius:8px;border:1px solid #77b3d5;background:#2c6fa8;color:#fff;font:700 14px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
+    @media (max-width:520px){#furniCard{width:min(140px,40vw)}#furniCard header .name{font-size:13px;padding:5px 0 3px 8px}#furniCard header .tier{padding:3px 0 5px 8px}
+      #furniCard header button{width:24px;height:24px;font-size:14px;margin-right:4px}#furniCard .pic{height:70px;padding:4px 0 2px}#furniCard .pic img{height:62px}
+      #furniCard .rows{padding:4px 8px 8px;font-size:12px}#furniCard .turn{height:30px;font-size:12px}}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const box = document.createElement('aside'); box.id = 'furniCard'; box.hidden = true; box.innerHTML = `<header><span class="name"></span><span class="tier"><span class="rb"></span><span class="rs"></span></span><button type="button" class="close">×</button></header>
     <div class="pic"><img alt=""></div><div class="rows"><button type="button" class="turn"></button></div>`;

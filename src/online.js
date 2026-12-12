@@ -52,8 +52,7 @@
     setActors();
     app.setFurni(pk.furni.map(f => ({ i: f.i, id: f.id, x: f.x, y: f.y, rot: f.rot, kind: 'exhibit' })));   // huoneen omat esineet ovat näyttelyesineitä
     // Habbo-koko: puhelimella huone saa olla vähän näyttöä leveämpi (vetämällä näkee reunat), ettei se jää pieneksi
-    const s = R.fitScale(), W = R.buffer.width, H = R.buffer.height, cw = R.canvas.width, ch = R.canvas.height;
-    if (W * (s + 1) <= cw * 1.25 && H * (s + 1) <= ch * 0.95) app.setScale(s + 1);
+    app.setScale(R.defaultScale());   // oletuszoom ×3 myös tietokoneella
     if (ISO.testpanel) ISO.testpanel.renderPanel();
     if (ISO.chatlog) ISO.chatlog.set((pk.history || []).filter(m => !(ISO.social && ISO.social.isMuted(m.id))));
     applyDev();

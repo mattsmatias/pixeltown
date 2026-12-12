@@ -40,7 +40,7 @@ async def reach_all(pg):
     """Siirrä kamera ääriasentoihin: kussakin huoneen reuna (koko puskuri) on näkymässä ja marginaali säilyy."""
     return await pg.evaluate("""(()=>{const R=ISO.app.renderer,c=R.canvas,s=R.scale,bw=R.buffer.width*s,bh=R.buffer.height*s;let ok=true;
       for(const [dx,dy] of [[1e6,0],[-1e6,0],[0,1e6],[0,-1e6]]){R.camX=0;R.camY=0;ISO.app.pan(dx,dy);R.render();
-        if(dx>0&&!(R.ox>=0&&R.ox<=8))ok=false; if(dx<0&&!(R.ox+bw<=c.width&&R.ox+bw>=c.width-8))ok=false;
+        if(bw>c.width){ if(dx>0&&!(R.ox>=0&&R.ox<=8))ok=false; if(dx<0&&!(R.ox+bw<=c.width&&R.ox+bw>=c.width-8))ok=false; }
         if(bh>c.height){ if(dy>0&&!(R.oy>=0))ok=false; if(dy<0&&!(R.oy+bh<=c.height))ok=false; }}
       R.camX=R.camY=0;ISO.app.draw();return ok})()""")
 async def gaps(pg):
@@ -212,8 +212,8 @@ async def main():
         ok(k_hi == 4 and k_lo == 1, f'näppäimistö + / −: enintään ×{k_hi}, vähintään ×{k_lo}')
         await pg.keyboard.press('0'); k0 = await pg.evaluate('ISO.app.renderer.scale'); ok(1 <= k0 <= 4, f'näppäin 0 (sovita): ×{k0}')
         await pg.evaluate("ISO.app.setWalls(false)"); await pg.evaluate("ISO.app.loadRoom('3x3')"); f3 = await pg.evaluate('ISO.app.renderer.scale')
-        ok(f3 == 4, f'automaattinen sovitus rajattu: 3×3 ilman seiniä mahtuisi ×7, sovitus ×{f3}'); await pg.evaluate("ISO.app.setWalls(true)"); await pg.evaluate("ISO.app.loadRoom('3x3')")
-        cols = set(await pg.evaluate(JS_COLORS)); ok(cols <= PALETTE, '3×3 ×4: terävät pikselit')
+        ok(f3 == 3, f'oletuszoom ×3 kaikilla laitteilla (3×3 ilman seiniä): ×{f3}'); await pg.evaluate("ISO.app.setWalls(true)"); await pg.evaluate("ISO.app.loadRoom('3x3')")
+        cols = set(await pg.evaluate(JS_COLORS)); ok(cols <= PALETTE, '3×3 ×3: terävät pikselit')
         # ---- vaihe 3.1: saapumisruutu kehittäjätilassa ----
         for rid in ('ovi_vasen', 'ovi_oikea', 'ovi_paaty', 'ovi_kulma', 'ovi_kulma2', 'ovi_L'):
             await pg.evaluate(f"ISO.app.loadRoom('{rid}')"); await pg.mouse.move(2, 798)

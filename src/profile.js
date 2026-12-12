@@ -37,6 +37,10 @@
     #profile .lbl:first-child{margin-top:0}
     #profile input,#profile .motto-view{width:100%;box-sizing:border-box;min-height:40px;margin-top:8px;padding:0 12px;border-radius:8px;border:1px solid #2f3a52;background:#1b2232;
       color:#eef2f8;font:15px 'Ubuntu',system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(0,0,0,.25)}
+    /* puhelin: kortti peittää vähemmän pelinäkymää */
+    @media (max-width:520px){#profile{width:min(196px,56vw)}#profile header{font-size:13px;padding:3px 3px 3px 8px}#profile header button{width:26px;height:26px;font-size:15px}
+      #profile .rows{padding:8px 10px 10px;font-size:12px}#profile .lbl{font-size:11px;margin-top:4px}#profile input,#profile .motto-view{min-height:32px;margin-top:4px;font-size:13px;padding:0 8px}#profile input{height:32px}
+      #profile .sep{margin:8px 0}#profile .badges{gap:4px;margin-top:4px}#profile .badges img,#profile .badges .slot{width:28px;height:28px}#profile .friend,#profile .mod2 button{height:30px;font-size:12px}#profile .bcount{font-size:11px}}
     #profile input{height:40px;outline:none}#profile input::placeholder{color:#76829a}#profile input:focus{border-color:#5f86b8}
     #profile .motto-view{display:flex;align-items:center;padding:9px 12px;overflow-wrap:anywhere}
     #profile .motto-view[hidden],#profile input[hidden]{display:none}`;
@@ -70,7 +74,7 @@
       for (let y = 0; y < t.height; y++) for (let x = 0; x < t.width; x++) if (d[(y * t.width + x) * 4 + 3]) { if (x < l) l = x; if (x > r) r = x; if (y < top) top = y; if (y > b) b = y; }
       if (r < 0) return; const w = r - l + 1, h = b - top + 1; cv.width = w; cv.height = h;
       const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, w, h); g.drawImage(t, l, top, w, h, 0, 0, w, h);
-      const dpr = window.devicePixelRatio || 1, k = Math.max(1, Math.round(dpr * ISO.PROFILE.imgScale));
+      const dpr = window.devicePixelRatio || 1, k = Math.max(1, Math.round(dpr * (innerWidth <= 520 ? 1 : ISO.PROFILE.imgScale)));   // puhelimella pienempi kortti: hahmo 1:1 näytön pikseleihin
       cv.style.width = (w * k / dpr) + 'px'; cv.style.height = (h * k / dpr) + 'px';
     };
     img.complete && img.naturalWidth ? go() : img.addEventListener('load', go, { once: true });
