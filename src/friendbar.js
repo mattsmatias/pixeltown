@@ -192,6 +192,20 @@
     show('gear', gearBtn, `<h3>${esc(ISO.t('fb_settings'))}</h3><div class="row"><span>${esc(ISO.t('lang'))}</span></div><button type="button" class="act danger out">${esc(ISO.t('p_logout'))}</button>`);
     pop.querySelector('.row').appendChild(ISO.langPicker());
     pop.querySelector('.out').onclick = () => { closePop(); ISO.auth.logout(); };
+    // ylläpito (vain henkilökunta): bugiloki ja kaupan ylläpito
+    const B = ISO.bugs, M = ISO.market;
+    if ((B && B.staff) || (M && M.canAdmin)) {
+      const box = document.createElement('div'); box.className = 'adm';
+      box.innerHTML = `<div class="sep"></div><div class="sec">${esc(ISO.t('bg_admin'))}</div>` +
+        (B && B.staff ? `<button type="button" class="act bugs">${esc(B.newCount ? ISO.t('bg_log_n', { n: B.newCount }) : ISO.t('bg_log'))}</button>` : '') +
+        (M && M.canAdmin ? `<button type="button" class="act mka">${esc(ISO.t('bg_market'))}</button>` : '');
+      pop.insertBefore(box, pop.querySelector('.out'));
+      for (const b of box.querySelectorAll('button')) { b.classList.add('pbtn'); pressable(b); }
+      const bb = box.querySelector('.bugs'), mb = box.querySelector('.mka');
+      if (bb) bb.onclick = () => { closePop(); B.openLog(); };
+      if (mb) mb.onclick = () => { closePop(); M.admin(); };
+      place(gearBtn);
+    }
   }
   // koko kaverilista: kaverit tiloineen (painallus: valikko, jossa profiili ja poisto) ja odottavat lähetetyt pyynnöt
   function openList() {
