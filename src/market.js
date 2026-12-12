@@ -492,8 +492,8 @@
   // Käyttöliittymän spritearkki (kauppa_ui.png) käytetään sellaisenaan: tiedostoa ei rajata eikä muokata. Selain lukee
   // palat suoraan arkista alkuperäisinä pikseleinä (ei skaalausta tallennettaessa) ja käyttää ne 9-viipaleina.
   const UI_ATLAS = { yla: [598, 28, 927, 116], tab_on: [605, 155, 177, 65], tab: [787, 156, 175, 64], pun: [1304, 232, 185, 60],
-    syaani: [612, 309, 190, 57], syaani_p: [612, 366, 190, 58], sin: [808, 309, 175, 57], sin_p: [808, 366, 175, 58], harm: [989, 309, 173, 57], harm_p: [989, 366, 173, 58],
-    kelt: [1168, 309, 167, 57], kelt_p: [1168, 366, 167, 58], viol: [1342, 309, 175, 57], viol_p: [1342, 366, 175, 58],
+    syaani: [612, 309, 190, 64], syaani_p: [613, 373, 188, 50], sin: [808, 309, 175, 63], sin_p: [808, 372, 175, 52], harm: [989, 309, 173, 64], harm_p: [989, 373, 173, 51],
+    kelt: [1168, 309, 167, 64], kelt_p: [1169, 373, 166, 51], viol: [1342, 309, 175, 64], viol_p: [1342, 373, 174, 51],
     valinta: [612, 440, 254, 54], kentta: [613, 501, 497, 50], kentta_t: [1137, 442, 379, 47], nak_on: [614, 560, 87, 67], nak: [1302, 566, 66, 61],
     ruutu: [828, 568, 58, 58], ruutu_ok: [906, 568, 61, 58], k_ltd: [612, 652, 110, 104], k_rare: [612, 776, 110, 98], k_perus: [612, 892, 110, 100],
     p_ltd: [1168, 643, 119, 50], p_rare: [1168, 702, 119, 49], p_perus: [1168, 760, 119, 50], valittu: [1305, 641, 216, 170], sivu: [1172, 932, 64, 66], sivu_on: [1373, 931, 70, 67] };
