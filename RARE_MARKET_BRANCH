@@ -1,0 +1,3 @@
+Tämä tiedosto on vain rare-market-haarassa. Se merkitsee keskeneräisen Rare Market -koodin.
+Jos tämä tiedosto päätyy main-haaraan, Vercel peruu tuotantojulkaisun (tools/vercel-guard.sh, vercel.json).
+Älä poista tätä tiedostoa ennen kuin Rare Market on hyväksytty julkaistavaksi.
