@@ -38,6 +38,11 @@
     mk_f_all: 'Kaikki', mk_f_search: 'Hae nimellä', mk_s_new: 'Uusimmat ensin', mk_s_cheap: 'Halvin ensin', mk_s_dear: 'Kallein ensin',
     mk_net: 'Hinta {p} · palkkio {f} · saat {n}', mk_confirm_buy: 'Vahvista osto', mk_buy_what: '{n} {s} hintaan {p}. Saldosi jälkeen: {b}.', mk_cancel: 'Peruuta',
     mk_gift_warn: 'Lahjoitus on pysyvä: esine siirtyy pelaajalle {to} etkä saa sitä takaisin.', mk_gift_confirm: 'Vahvista lahjoitus',
+    me_price_changed: 'Hinta muuttui juuri – tarkista uusi hinta.', mk_reprice: 'Muuta hintaa', mk_reprice_go: 'Tallenna hinta', mk_repriced: 'Hinta muutettu: {p}.',
+    mk_sug_last: 'Viimeisin kauppa {p}', mk_sug_low: 'Halvin myynnissä {p}', mk_card_owner: 'Omistaja', mk_card_where: 'Sijainti', mk_card_last: 'Viimeisin kauppahinta',
+    mk_card_low: 'Halvin myynnissä', mk_card_sales: 'Toteutuneet kaupat', mk_card_none: '–', mk_card_hist: 'Omistushistoria', mk_card_note: 'Luvut ovat toteutuneita kauppoja ja avoimia ilmoituksia, eivät arvioita.',
+    loc_inventory: 'Tavaraluettelossa', loc_listing: 'Myynnissä {p}', loc_room: 'Huoneessa', loc_removed: 'Poistettu',
+    hk_issue: 'Pixeltown → {t}', hk_gift: 'Lahja {f} → {t}', hk_trade: 'Kauppa {f} → {t} ({p})', hk_admin: 'Ylläpito {f} → {t}', hk_remove: 'Poistettu ({f})',
     mk_h_sold: 'Myit {o}:lle', mk_h_bought: 'Ostit {o}:lta', mk_h_got: 'sait {n}', adm_reason10: 'Syy (vähintään 10 merkkiä)',
   });
   Object.assign(ISO.T.en, {
@@ -66,6 +71,11 @@
     mk_f_all: 'All', mk_f_search: 'Search by name', mk_s_new: 'Newest first', mk_s_cheap: 'Cheapest first', mk_s_dear: 'Most expensive first',
     mk_net: 'Price {p} · fee {f} · you get {n}', mk_confirm_buy: 'Confirm purchase', mk_buy_what: '{n} {s} for {p}. Your balance after: {b}.', mk_cancel: 'Cancel',
     mk_gift_warn: 'A gift is permanent: the item goes to {to} and you will not get it back.', mk_gift_confirm: 'Confirm gift',
+    me_price_changed: 'The price just changed – check the new price.', mk_reprice: 'Change price', mk_reprice_go: 'Save price', mk_repriced: 'Price changed: {p}.',
+    mk_sug_last: 'Last sale {p}', mk_sug_low: 'Cheapest for sale {p}', mk_card_owner: 'Owner', mk_card_where: 'Where', mk_card_last: 'Last sale price',
+    mk_card_low: 'Cheapest for sale', mk_card_sales: 'Completed sales', mk_card_none: '–', mk_card_hist: 'Ownership history', mk_card_note: 'Numbers are completed sales and open listings, not estimates.',
+    loc_inventory: 'In inventory', loc_listing: 'For sale {p}', loc_room: 'In a room', loc_removed: 'Removed',
+    hk_issue: 'Pixeltown → {t}', hk_gift: 'Gift {f} → {t}', hk_trade: 'Trade {f} → {t} ({p})', hk_admin: 'Admin {f} → {t}', hk_remove: 'Removed ({f})',
     mk_h_sold: 'Sold to {o}', mk_h_bought: 'Bought from {o}', mk_h_got: 'you got {n}', adm_reason10: 'Reason (at least 10 characters)',
   });
   const PERMS = ['item_define', 'item_release', 'item_issue', 'item_transfer', 'item_remove', 'audit_read', 'staff_admin'];
@@ -107,7 +117,21 @@
     #mkWin .panel{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:12px;border:3px solid #2a6fd0;box-shadow:inset 0 0 0 1px #0a3a78;
       background:url(assets/ui/market/siluetti.png) 50% 100%/100% auto no-repeat,linear-gradient(#06386f,#0c4b8f);overflow:hidden}
     #mkWin .body{flex:1;overflow-y:auto;padding:8px 10px 12px}
-    #mkWin .msg{min-height:0;padding:6px 12px 0;font-size:13px;color:#bfe6ff;text-shadow:0 1px 0 #01060c}#mkWin .msg:empty{display:none}#mkWin .msg.err{color:#ffb3b3}
+    /* ilmoitus spritearkin info-ruudun tyyliin: kuvake + teksti, vihreä = onnistui, punainen = virhe */
+    #mkWin .msg{display:flex;align-items:center;gap:8px;margin:8px 8px 0;padding:7px 10px;border-radius:10px;border:2px solid #2a6fd0;background:rgba(6,30,64,.95);font-size:13px;color:#e8f4ff;text-shadow:0 1px 0 #01060c}
+    #mkWin .msg::before{content:'';flex:none;width:22px;height:22px;background:url(assets/ui/market/info.png) center/contain no-repeat}
+    #mkWin .msg:empty{display:none}#mkWin .msg.ok{border-color:#3fb54a}#mkWin .msg.err{border-color:#e0483f;color:#ffd4d0}
+    #mkWin .chips{display:flex;gap:6px;flex-wrap:wrap;width:100%}#mkWin .chip{height:26px;padding:0 8px;border-radius:13px;border:1px solid #2a6fd0;background:#0b2c58;color:#ffd970;font:700 12px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
+    #mkWin .it .pic,#mkWin .it .nm{cursor:pointer}
+    #mkCard{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;border-radius:9px;background:linear-gradient(#06386f,#0c4b8f);overflow:hidden}
+    #mkCard[hidden]{display:none}
+    #mkCard .top{display:flex;align-items:center;gap:8px;padding:8px 8px 6px 12px;border-bottom:2px solid #1f5fb8}#mkCard .top b{flex:1;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #mkCard .top button{width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer}#mkCard .top button img{width:30px}
+    #mkCard .sc{flex:1;overflow-y:auto;padding:8px 12px 14px}
+    #mkCard .big{display:flex;justify-content:center;align-items:flex-end;height:150px;margin-bottom:6px;border-radius:10px;background:radial-gradient(#15508f,#082146 70%)}#mkCard .big img{height:140px;width:auto}
+    #mkCard .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin:6px 0}#mkCard .kv span{color:#9fc4ec}#mkCard .kv b{text-align:right}
+    #mkCard .note{font-size:11px;color:#9fc4ec;margin:4px 0 8px}#mkCard h5{margin:10px 0 4px;font-size:12px;color:#bfe6ff;text-transform:uppercase;letter-spacing:.04em}
+    #mkCard .hl{font-size:12px;padding:4px 0;border-bottom:1px solid rgba(31,95,184,.5);display:flex;justify-content:space-between;gap:8px}#mkCard .hl time{color:#9fc4ec;white-space:nowrap}
     #mkWin .it{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:6px;margin:5px 0;border-radius:10px;background:rgba(4,22,48,.82);border:2px solid #1f5fb8}
     #mkWin .it .pic{width:52px;height:52px;display:flex;align-items:flex-end;justify-content:center;border-radius:8px;background:linear-gradient(#0e3266,#082146)}
     #mkWin .it .pic img{max-width:48px;max-height:48px;object-fit:contain}
@@ -150,7 +174,7 @@
   const tabBtn = (t, ic) => `<button type="button" class="mtab" data-t="${t}">${ic ? `<img src="${MI}${ic}.png" alt="" aria-hidden="true">` : ''}<span></span></button>`;
   win.innerHTML = `<header><img class="logo" src="${MI}kori.png" alt="" aria-hidden="true"><h3></h3><span class="bal"><img src="${MI}kolikko.png" alt="" aria-hidden="true"><span class="v">–</span></span><button type="button" class="x"><img src="${MI}sulje.png" alt=""></button></header>
     <div class="tabs">${tabBtn('market', 'kolikot')}${tabBtn('listings', 'lappu')}${tabBtn('mine', 'laatikko')}${tabBtn('hist', 'loki')}${tabBtn('admin', 'ratas')}</div>
-    <div class="panel"><div class="msg" role="status"></div><div class="body"></div></div>`;
+    <div class="panel" style="position:relative"><div class="msg" role="status"></div><div class="body"></div><div id="mkCard" hidden></div></div>`;
   document.body.appendChild(win);
   const $ = q => win.querySelector(q), body = $('.body');
   let me = null, market = null, adm = null, hist = null, tab = 'market', busy = false; const flt = { rar: 'all', q: '', sort: 'new' };
@@ -160,7 +184,8 @@
     btn.title = ISO.t('mk_open'); btn.setAttribute('aria-label', ISO.t('mk_open')); $('h3').textContent = ISO.t('mk_open'); $('.x').setAttribute('aria-label', ISO.t('mk_close'));
     for (const b of win.querySelectorAll('.tabs button')) b.querySelector('span').textContent = ISO.t('mk_tab_' + b.dataset.t);
   }
-  function say(text, err) { const m = $('.msg'); m.textContent = text || ''; m.classList.toggle('err', !!err); }
+  let sayT = 0;
+  function say(text, err, good) { const m = $('.msg'); m.textContent = text || ''; m.classList.toggle('err', !!err); m.classList.toggle('ok', !!good); clearTimeout(sayT); if (text && (err || good)) sayT = setTimeout(() => { m.textContent = ''; }, 5000); }
   function coins(n) { btn.querySelector('.n').textContent = n == null ? '–' : fmt(n); $('.bal .v').textContent = n == null ? '–' : fmt(n); }
   const send = p => { ISO.net.send(p); };
 
@@ -169,7 +194,7 @@
   const empty = key => `<div class="empty big"><img src="${MI}laatikko_iso.png" alt="" aria-hidden="true"><span>${esc(ISO.t(key))}</span></div>`;
   function itemRow(it, actions, more) {
     const pic = picUrl(it.def);
-    return `<div class="it" data-id="${it.id}"><div class="pic">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div>` +
+    return `<div class="it" data-id="${it.id}" data-item="${it.item ?? it.id}"><div class="pic">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div>` +
       `<div><div class="nm">${esc(it.name)}</div><div class="sub">${badge(it.rarity, it.serial, it.max)}${more || ''}</div></div><div class="acts">${actions}</div></div>`;
   }
   function renderMine(listed) {
@@ -179,7 +204,7 @@
     body.innerHTML = list.map(it => {
       const st = it.location === 'listing' ? `<span class="price">${esc(ISO.t('mk_on_sale', { n: fmt(it.price) }))}</span><span class="net">${esc(ISO.t('mk_net', { p: fmt(it.price), f: fmt(feeOf(it.price)), n: fmt(it.price - feeOf(it.price)) }))}</span>`
         : it.location === 'room' ? `<span>${esc(ISO.t('mk_in_room'))}</span>` : '';
-      const acts = it.location === 'listing' ? `<button type="button" class="mbtn r unsell">${ic('rasti')}${esc(ISO.t('mk_unsell'))}</button>`
+      const acts = it.location === 'listing' ? `<button type="button" class="mbtn s repr">${ic('lappu')}${esc(ISO.t('mk_reprice'))}</button><button type="button" class="mbtn r unsell">${ic('rasti')}${esc(ISO.t('mk_unsell'))}</button>`
         : it.location === 'inventory' ? `<button type="button" class="mbtn g sell">${ic('kolikot')}${esc(ISO.t('mk_sell'))}</button><button type="button" class="mbtn p gift">${ic('lahja')}${esc(ISO.t('mk_gift'))}</button>` : '';
       return itemRow(it, acts, st).replace(/<\/div>$/, `<div class="more" hidden></div></div>`);
     }).join('');
@@ -189,6 +214,9 @@
       if (b('.sell')) b('.sell').onclick = () => {
         more.hidden = !more.hidden; more.innerHTML = `<input type="number" min="1" max="1000000" inputmode="numeric" placeholder="${esc(ISO.t('mk_price'))}" aria-label="${esc(ISO.t('mk_price'))}"><button type="button" class="mbtn g go">${ic('kolikot')}${esc(ISO.t('mk_sell_go'))}</button><span class="net"></span>`;
         const inp = more.querySelector('input'), net = more.querySelector('.net'); inp.focus();
+        const sug = [it.last ? ['mk_sug_last', it.last] : null, it.low ? ['mk_sug_low', it.low] : null].filter(Boolean);
+        if (sug.length) { more.insertAdjacentHTML('beforeend', `<div class="chips">${sug.map(([k, p]) => `<button type="button" class="chip" data-p="${p}">${esc(ISO.t(k, { p: fmt(p) }))}</button>`).join('')}</div>`);
+          for (const c of more.querySelectorAll('.chip')) c.onclick = () => { inp.value = c.dataset.p; inp.oninput(); }; }
         inp.oninput = () => { const p = Math.floor(+inp.value); net.textContent = p >= 1 && p <= 1000000 ? ISO.t('mk_net', { p: fmt(p), f: fmt(feeOf(p)), n: fmt(p - feeOf(p)) }) : ''; };
         more.querySelector('.go').onclick = () => { const p = Math.floor(+inp.value); if (!(p >= 1 && p <= 1000000)) { say(errText('bad_price'), true); return; } act({ h: 'mk_sell', item: it.id, price: p, ref: ref() }); };
       };
@@ -205,6 +233,12 @@
         };
       };
       if (b('.unsell')) b('.unsell').onclick = () => act({ h: 'mk_unsell', listing: it.listing });
+      if (b('.repr')) b('.repr').onclick = () => {
+        more.hidden = !more.hidden; more.innerHTML = `<input type="number" min="1" max="1000000" inputmode="numeric" value="${it.price}" aria-label="${esc(ISO.t('mk_price'))}"><button type="button" class="mbtn g go">${ic('lappu')}${esc(ISO.t('mk_reprice_go'))}</button><span class="net"></span>`;
+        const inp = more.querySelector('input'), net = more.querySelector('.net'); inp.focus();
+        inp.oninput = () => { const p = Math.floor(+inp.value); net.textContent = p >= 1 && p <= 1000000 ? ISO.t('mk_net', { p: fmt(p), f: fmt(feeOf(p)), n: fmt(p - feeOf(p)) }) : ''; }; inp.oninput();
+        more.querySelector('.go').onclick = () => { const p = Math.floor(+inp.value); if (!(p >= 1 && p <= 1000000)) { say(errText('bad_price'), true); return; } act({ h: 'mk_reprice', listing: it.listing, price: p }); };
+      };
     }
   }
   function renderHist() {
@@ -230,6 +264,7 @@
     fr.value = flt.rar; fs.value = flt.sort; fq.value = flt.q;
     fr.onchange = () => { flt.rar = fr.value; renderMarket(); }; fs.onchange = () => { flt.sort = fs.value; renderMarket(); };
     fq.oninput = () => { flt.q = fq.value; const pos = fq.selectionStart; renderMarket(); const f2 = body.querySelector('.fq'); f2.focus(); try { f2.setSelectionRange(pos, pos); } catch (e) { /* - */ } };
+    for (const row of body.querySelectorAll('.it[data-item]')) for (const el of row.querySelectorAll('.pic,.nm')) el.onclick = () => openCard(+row.dataset.item);
     for (const row of body.querySelectorAll('.it')) {
       const l = market.find(x => x.id === +row.dataset.id), b = row.querySelector('.buy'), more = row.querySelector('.more'); if (!b) continue;
       b.onclick = () => {
@@ -237,7 +272,7 @@
         more.hidden = false;
         more.innerHTML = `<span class="net">${esc(ISO.t('mk_buy_what', { n: l.name, s: l.serial ? '#' + l.serial + (l.max ? '/' + l.max : '') : '', p: fmt(l.price), b: after == null ? '–' : fmt(after) }))}</span>` +
           `<button type="button" class="mbtn c buy ok"${after != null && after < 0 ? ' disabled' : ''}>${esc(ISO.t('mk_confirm_buy'))}</button><button type="button" class="mbtn s no">${ic('rasti')}${esc(ISO.t('mk_cancel'))}</button>`;
-        more.querySelector('.ok').onclick = () => { last.buy = l; act({ h: 'mk_buy', listing: l.id, ref: r }); };
+        more.querySelector('.ok').onclick = () => { last.buy = l; act({ h: 'mk_buy', listing: l.id, price: l.price, ref: r }); };
         more.querySelector('.no').onclick = () => { more.hidden = true; };
       };
     }
@@ -304,20 +339,37 @@
       act({ h: 'adm_remove', item: +b.dataset.id, reason: more.querySelector('.why').value.trim(), ref: ref() });
     };
   }
+  // esinekortti: kuva, omistaja, sijainti, toteutuneet kauppahinnat ja omistushistoria (ei arvioita)
+  const card = () => win.querySelector('#mkCard');
+  function openCard(id) { const c = card(); c.hidden = false; c.innerHTML = `<div class="top"><b>${esc(ISO.t('mk_loading'))}</b></div>`; send({ h: 'mk_item', item: id }); }
+  function renderCard(pk) {
+    const c = card(); if (c.hidden) return; const it = pk.item, mk = pk.market || {}, none = ISO.t('mk_card_none');
+    const k = spriteOf(it.def), d = k && ISO.FURNI[k], pic = d ? d.base + (d.card ? 'card/kortti_0' : 'rot_0') + '.png' : '';
+    const where = ISO.t('loc_' + it.location, { p: it.price != null ? fmt(it.price) : '' });
+    const hl = pk.hist.map(h => `<div class="hl"><span>${esc(ISO.t('hk_' + h.kind, { f: h.from || 'Pixeltown', t: h.to || '', p: h.price != null ? fmt(h.price) : '' }))}</span><time>${esc(new Date(h.at).toLocaleDateString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</time></div>`).join('');
+    c.innerHTML = `<div class="top"><b>${esc(it.name)}</b><button type="button" class="x" aria-label="${esc(ISO.t('mk_close'))}">${ic('rasti')}</button></div><div class="sc">` +
+      `<div class="big">${pic ? `<img src="${esc(pic)}" alt="">` : ''}</div><div class="sub">${badge(it.rarity, it.serial, it.max)}</div>` +
+      `<div class="kv"><span>${esc(ISO.t('mk_card_owner'))}</span><b>${esc(it.owner)}</b><span>${esc(ISO.t('mk_card_where'))}</span><b>${esc(where)}</b>` +
+      `<span>${esc(ISO.t('mk_card_last'))}</span><b>${mk.last != null ? esc(fmt(mk.last)) : none}</b><span>${esc(ISO.t('mk_card_low'))}</span><b>${mk.low != null ? esc(fmt(mk.low)) : none}</b>` +
+      `<span>${esc(ISO.t('mk_card_sales'))}</span><b>${esc(fmt(mk.sales || 0))}</b></div><div class="note">${esc(ISO.t('mk_card_note'))}</div>` +
+      `<h5>${esc(ISO.t('mk_card_hist'))}</h5>${hl}</div>`;
+    c.querySelector('.x').onclick = () => { c.hidden = true; };
+  }
   function render() {
     for (const b of win.querySelectorAll('.tabs button')) { b.setAttribute('aria-pressed', b.dataset.t === tab); b.classList.toggle('on', b.dataset.t === tab); }
     $('.tabs [data-t=admin]').hidden = !(me && me.perms && me.perms.length); $('.tabs').classList.toggle('n5', !$('.tabs [data-t=admin]').hidden);
     if (tab === 'mine') renderMine(false); else if (tab === 'listings') renderMine(true); else if (tab === 'market') renderMarket(); else if (tab === 'hist') renderHist(); else renderAdmin();
+    if (tab !== 'admin') for (const row of body.querySelectorAll('.it[data-item]')) for (const el of row.querySelectorAll('.pic,.nm')) el.onclick = () => openCard(+row.dataset.item);
   }
-  const last = {};
+  const last = {}; let dirtyT = 0;
   function act(p) { if (busy) return; busy = true; say(ISO.t('mk_loading')); last.op = p.h; send(p); setTimeout(() => { busy = false; }, 600); }
   function open(t) { tab = t || tab; win.hidden = false; say(''); if (ISO.friendbar) ISO.friendbar.closePop(); refresh(); render(); }
-  function close() { win.hidden = true; }
+  function close() { win.hidden = true; card().hidden = true; }
   function refresh() { send({ h: 'mk_me' }); if (tab === 'market') send({ h: 'mk_list' }); if (tab === 'hist') send({ h: 'mk_hist' }); if (tab === 'admin') send({ h: 'adm_get' }); }
   btn.addEventListener('click', () => win.hidden ? open() : close());
   $('.x').addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !win.hidden) close(); });
-  for (const b of win.querySelectorAll('.tabs button')) b.addEventListener('click', () => { tab = b.dataset.t; say(''); refresh(); render(); });
+  for (const b of win.querySelectorAll('.tabs button')) b.addEventListener('click', () => { tab = b.dataset.t; say(''); card().hidden = true; refresh(); render(); });
 
   ISO.net.on(pk => {
     switch (pk.h) {
@@ -327,14 +379,16 @@
       case 'mk_hist': hist = pk.list; if (!win.hidden && tab === 'hist') render(); return;
       case 'adm_data': adm = pk; if (!win.hidden && tab === 'admin') render(); return;
       case 'adm_items': renderCopies(pk); return;
+      case 'mk_item': renderCard(pk); return;
+      case 'mk_dirty': clearTimeout(dirtyT); dirtyT = setTimeout(() => { if (win.hidden) return; if (tab === 'market') send({ h: 'mk_list' }); else if (tab === 'mine' || tab === 'listings') send({ h: 'mk_me' }); }, 250); return;
       case 'mk_ok': {
         busy = false;
-        const m = { mk_sell: ISO.t('mk_listed'), mk_unsell: ISO.t('mk_cancelled'), mk_gift: ISO.t('mk_gifted', { n: pk.to }),
+        const m = { mk_reprice: ISO.t('mk_repriced', { p: fmt(pk.price) }), mk_sell: ISO.t('mk_listed'), mk_unsell: ISO.t('mk_cancelled'), mk_gift: ISO.t('mk_gifted', { n: pk.to }),
           mk_buy: last.buy ? ISO.t('mk_bought', { n: last.buy.name, p: fmt(pk.price) }) : ISO.t('adm_done') }[pk.op] || ISO.t('adm_done');
-        say(m); if (pk.op === 'mk_buy' || pk.op === 'mk_sell' || pk.op === 'mk_unsell') send({ h: 'mk_list' }); if (pk.op === 'mk_buy') send({ h: 'mk_hist' });
+        say(m, false, true); if (pk.op === 'mk_buy' || pk.op === 'mk_sell' || pk.op === 'mk_unsell') send({ h: 'mk_list' }); if (pk.op === 'mk_buy') send({ h: 'mk_hist' });
         return;
       }
-      case 'mk_err': busy = false; if (!win.hidden) say(errText(pk.code), true); if (pk.op === 'mk_buy') send({ h: 'mk_list' }); return;
+      case 'mk_err': busy = false; if (pk.op === 'mk_item') { card().hidden = true; } if (!win.hidden) say(errText(pk.code), true); if (pk.op === 'mk_buy') send({ h: 'mk_list' }); return;
       case 'mk_sold': if (ISO.online) ISO.online.toast(ISO.t('mk_sold', { b: pk.buyer, n: pk.name, g: fmt(pk.got) }), 5000); if (!win.hidden && tab === 'market') send({ h: 'mk_list' }); return;
       case 'mk_gift_in': if (ISO.online) ISO.online.toast(ISO.t('mk_got_item', { n: pk.name, f: pk.from }), 5000); return;
     }
