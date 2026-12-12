@@ -156,7 +156,7 @@
     #mkWin .it .more{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap}#mkWin .it .more[hidden]{display:none}
     /* kentät ja valinnat käyttäjän spriteistä (9-slice): normaali harmaa reunus, valittuna / kirjoitettaessa sininen */
     #mkWin input,#mkWin select{height:40px;box-sizing:border-box;padding:0 10px;border-style:solid;border-radius:0;background:none;color:#0e1b33;
-      font:700 15px 'Pixelify Sans',system-ui,sans-serif;min-width:0;outline:none;-webkit-appearance:none;appearance:none;
+      font:500 15px 'Pixelify Sans',system-ui,sans-serif;min-width:0;outline:none;-webkit-appearance:none;appearance:none;
       border-image:url(assets/ui/market/kentta.png) 32 fill / 8px stretch}
     #mkWin input:focus{border-image-source:url(assets/ui/market/kentta_on.png)}
     #mkWin input::placeholder{color:#8a919c}
@@ -198,7 +198,7 @@
   }
   let sayT = 0;
   function say(text, err, good) { const m = $('.msg'); m.textContent = text || ''; m.classList.toggle('err', !!err); m.classList.toggle('ok', !!good); clearTimeout(sayT); if (text && (err || good)) sayT = setTimeout(() => { m.textContent = ''; }, 5000); }
-  function coins(n) { btn.querySelector('.n').textContent = n == null ? '–' : fmt(n); $('.bal .v').textContent = n == null ? '–' : fmt(n); }
+  function coins(n) { sync(); btn.querySelector('.n').textContent = n == null ? '–' : fmt(n); $('.bal .v').textContent = n == null ? '–' : fmt(n); }
   const send = p => { ISO.net.send(p); };
 
   // nappi spritearkin tyyliin: väri (g vihreä, r punainen, p violetti, c syaani, s sininen) + kuvake + teksti
@@ -408,7 +408,7 @@
   function sync() { const on = !!(ISO.online && ISO.online.active); btn.hidden = !on; if (!on) close();
     place(); }
   // pelaajamäärän alle: seuraa sen kokoa (fontti ja teksti muuttavat korkeutta)
-  function place() { const c = document.getElementById('pxCount'); if (!btn.hidden && c && !c.hidden) btn.style.top = Math.round(c.getBoundingClientRect().bottom + 6) + 'px'; }
+  function place() { const c = document.getElementById('pxCount'); if (c && !c.hidden && c.offsetHeight) btn.style.top = Math.round(c.getBoundingClientRect().bottom + 6) + 'px'; }
   { const c = document.getElementById('pxCount'); if (c && window.ResizeObserver) new ResizeObserver(place).observe(c); if (document.fonts) document.fonts.ready.then(place); addEventListener('resize', place); }
   texts(); ISO.onLang(() => { texts(); if (!win.hidden) render(); });
   if (ISO.social && ISO.social.onChange) ISO.social.onChange(sync); setInterval(sync, 1500); sync();
