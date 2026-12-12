@@ -11,9 +11,9 @@
   const byId = new Map();                 // pelaajan id -> hahmo
   let me = null, active = false, typingSent = false, lastChat = '';
   const css = `#pxToast{position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:20;padding:8px 14px;border-radius:10px;background:rgba(20,24,34,.94);
-      border:1px solid #3a4560;color:#f1f4f8;font:600 14px/1.3 'Pixelify Sans',system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;max-width:calc(100% - 24px);text-align:center}
+      border:1px solid #3a4560;color:#f1f4f8;font:600 14px/1.3 'Ubuntu',system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;max-width:calc(100% - 24px);text-align:center}
     #pxToast[hidden]{display:none!important}
-    #pxCount{position:fixed;left:10px;top:10px;z-index:5;padding:6px 10px;border-radius:8px;background:rgba(10,12,18,.8);color:#dfe3ea;font:13px/1.35 'Pixelify Sans',system-ui,sans-serif}
+    #pxCount{position:fixed;left:10px;top:10px;z-index:5;padding:6px 10px;border-radius:8px;background:rgba(10,12,18,.8);color:#dfe3ea;font:13px/1.35 'Ubuntu',system-ui,sans-serif}
     #pxCount[hidden]{display:none!important}
     #pxCount b{color:#7fe08f}
     body.pxNoDev #tp, body.pxNoDev #tpInfo{display:none!important}`;

@@ -37,7 +37,7 @@ async def run(p, label, vp, dpr, mobile):
         ok(await pg.evaluate("!document.getElementById('badgeTip').hidden && document.getElementById('badgeTip').textContent.includes('Beta-testaaja')"), f'{label}: merkin napautus näyttää nimen ja kuvauksen')
     hr = await pg.evaluate("(()=>{const p=document.querySelector('#profile .pic').getBoundingClientRect(),c=document.querySelector('#profile .pic canvas').getBoundingClientRect();return c.top-p.top})()")
     ok(hr >= 20, f'{label}: profiilikuvassa hahmon pää mahtuu (tilaa {hr:.0f} px)')
-    ok('Pixelify Sans' in st['font'], f'{label}: profiilissa Pixelify Sans')
+    ok('Ubuntu' in st['font'], f'{label}: profiilissa Ubuntu-fontti')
     ok(await pg.evaluate("ISO.app.renderer.actors[0].state") == 'idle' and await pg.evaluate("!ISO.app.renderer.actors[0].step"), f'{label}: hahmon kosketus ei liikuta hahmoa')
     # kuva: hahmon omat pikselit, kokonainen määrä näytön pikseleitä per kuvapikseli
     pic = await pg.evaluate("""(()=>{const c=ISO.profile.el.querySelector('.pic canvas'),r=c.getBoundingClientRect(),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;

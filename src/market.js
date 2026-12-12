@@ -95,17 +95,17 @@
     /* kauppaikkuna: tummansininen kehys, kirkkaansininen reunus, oma paneeli alhaalla kaupunkisiluetti (käyttäjän mallikuvan mukaan) */
     #mkWin{position:fixed;z-index:23;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 12px));height:min(86vh,640px);display:flex;flex-direction:column;
       box-sizing:border-box;border-radius:16px;background:linear-gradient(#071d3c,#05162e);border:3px solid #2a6fd0;box-shadow:0 0 0 2px #01060c,inset 0 0 0 2px #0b2a55,0 12px 30px rgba(0,0,0,.6);
-      color:#fff;font:14px/1.35 'Pixelify Sans',system-ui,sans-serif;padding:8px}
+      color:#fff;font:14px/1.35 'Ubuntu',system-ui,sans-serif;padding:8px}
     #mkWin[hidden]{display:none!important}
     #mkWin header{display:flex;align-items:center;gap:10px;padding:2px 2px 8px}
-    #mkWin header h3{flex:1;margin:0;font:700 21px/1.1 'Pixelify Sans',system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 #01060c,0 0 2px #01060c;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    #mkWin header .bal{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 8px;border-radius:10px;border:2px solid #2a6fd0;background:#08254a;font:700 19px 'Pixelify Sans',system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+    #mkWin header h3{flex:1;margin:0;font:700 21px/1.1 'Ubuntu',system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 #01060c,0 0 2px #01060c;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #mkWin header .bal{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 8px;border-radius:10px;border:2px solid #2a6fd0;background:#08254a;font:700 19px 'Ubuntu',system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
     #mkWin header .bal img{width:26px;height:26px}
     #mkWin header .x{flex:none;width:44px;height:42px;padding:0;border:0;background:none;cursor:pointer}#mkWin header .x img{width:44px;height:auto;display:block}
     #mkWin header .x:active{transform:translateY(2px)}
     #mkWin .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 0 8px;border-bottom:2px solid #0d3366;margin-bottom:8px}
     #mkWin .mtab{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 6px;border-radius:10px;border:2px solid #2a6fd0;background:linear-gradient(#0e3266,#0a2650);
-      color:#fff;font:700 14px 'Pixelify Sans',system-ui,sans-serif;text-shadow:0 1px 0 #01060c;cursor:pointer;min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+      color:#fff;font:700 14px 'Ubuntu',system-ui,sans-serif;text-shadow:0 1px 0 #01060c;cursor:pointer;min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
     #mkWin .mtab img{width:28px;height:28px;object-fit:contain;flex:none}#mkWin .mtab span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     #mkWin .mtab.on{background:linear-gradient(#3cc8f2,#1ea2da);border-color:#9be9ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 8px rgba(60,200,242,.35)}
     #mkWin .mtab[hidden]{display:none}
@@ -120,7 +120,7 @@
     #mkWin .msg{display:flex;align-items:center;gap:8px;margin:8px 8px 0;padding:7px 10px;border-radius:10px;border:2px solid #2a6fd0;background:rgba(6,30,64,.95);font-size:13px;color:#e8f4ff;text-shadow:0 1px 0 #01060c}
     #mkWin .msg::before{content:'';flex:none;width:22px;height:22px;background:url(assets/ui/market/info.png) center/contain no-repeat}
     #mkWin .msg:empty{display:none}#mkWin .msg.ok{border-color:#3fb54a}#mkWin .msg.err{border-color:#e0483f;color:#ffd4d0}
-    #mkWin .chips{display:flex;gap:6px;flex-wrap:wrap;width:100%}#mkWin .chip{height:26px;padding:0 8px;border-radius:13px;border:1px solid #2a6fd0;background:#0b2c58;color:#ffd970;font:700 12px 'Pixelify Sans',system-ui,sans-serif;cursor:pointer}
+    #mkWin .chips{display:flex;gap:6px;flex-wrap:wrap;width:100%}#mkWin .chip{height:26px;padding:0 8px;border-radius:13px;border:1px solid #2a6fd0;background:#0b2c58;color:#ffd970;font:700 12px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
     #mkWin .it .pic,#mkWin .it .nm{cursor:pointer}
     #mkCard{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;border-radius:9px;background:linear-gradient(#06386f,#0c4b8f);overflow:hidden}
     #mkCard[hidden]{display:none}
@@ -135,13 +135,13 @@
     #mkWin .it .pic{width:52px;height:52px;display:flex;align-items:flex-end;justify-content:center;border-radius:8px;background:linear-gradient(#0e3266,#082146)}
     #mkWin .it .pic img{max-width:48px;max-height:48px;object-fit:contain}
     #mkWin .it .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mkWin .it .sub{font-size:12px;color:#9fb0c8;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
-    #mkWin .rb{padding:0 5px;border-radius:4px;border:1px solid #6f94c4;background:#22344f;color:#d6e6f8;font:700 10px/14px 'Pixelify Sans',system-ui,sans-serif;letter-spacing:.05em}
+    #mkWin .rb{padding:0 5px;border-radius:4px;border:1px solid #6f94c4;background:#22344f;color:#d6e6f8;font:700 10px/14px 'Ubuntu',system-ui,sans-serif;letter-spacing:.05em}
     #mkWin .rb.rare{border-color:#d19a3a;color:#f6cd74}#mkWin .rb.ltd{border-color:#a8873d;color:#e3c46e;background:#2a2d33}#mkWin .rb.rare{background:#3a2a12}
     #mkWin .ser{font-weight:700;color:#f3cf6f}#mkWin .price{font-weight:700;color:#ffd970;white-space:nowrap}
     #mkWin .it .acts{display:flex;flex-direction:column;gap:5px}
     /* napit spritearkin mukaan: värillinen pohja, tumma reunus, vaalea yläreuna, kuvake + teksti */
     #mkWin .mbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px 0 8px;border-radius:9px;border:2px solid #142a52;cursor:pointer;
-      color:#fff;font:700 13px 'Pixelify Sans',system-ui,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.55);white-space:nowrap;box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.25),0 2px 0 #01060c;
+      color:#fff;font:700 13px 'Ubuntu',system-ui,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.55);white-space:nowrap;box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.25),0 2px 0 #01060c;
       background:linear-gradient(#3a5b9a,#284478)}
     #mkWin .mbtn img{width:22px;height:22px;object-fit:contain;flex:none}
     @media (hover:hover){#mkWin .mbtn:hover{filter:brightness(1.1)}#mkWin .mtab:hover{background:linear-gradient(#134080,#0d2f60)}}
@@ -156,7 +156,7 @@
     #mkWin .it .more{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap}#mkWin .it .more[hidden]{display:none}
     /* kentät ja valinnat käyttäjän spriteistä (9-slice): normaali harmaa reunus, valittuna / kirjoitettaessa sininen */
     #mkWin input,#mkWin select{height:40px;box-sizing:border-box;padding:0 10px;border-style:solid;border-radius:0;background:none;color:#0e1b33;
-      font:500 15px 'Pixelify Sans',system-ui,sans-serif;min-width:0;outline:none;-webkit-appearance:none;appearance:none;
+      font:400 15px 'Ubuntu',system-ui,sans-serif;min-width:0;outline:none;-webkit-appearance:none;appearance:none;
       border-image:url(assets/ui/market/kentta.png) 32 fill / 8px stretch}
     #mkWin input:focus{border-image-source:url(assets/ui/market/kentta_on.png)}
     #mkWin input::placeholder{color:#8a919c}
@@ -353,9 +353,15 @@
   }
   // esinekortti: kuva, omistaja, sijainti, toteutuneet kauppahinnat ja omistushistoria (ei arvioita)
   const card = () => win.querySelector('#mkCard');
-  function openCard(id) { const c = card(); c.hidden = false; c.innerHTML = `<div class="top"><b>${esc(ISO.t('mk_loading'))}</b></div>`; send({ h: 'mk_item', item: id }); }
+  let cardT = 0;
+  function openCard(id) {
+    const c = card(); c.hidden = false; c.dataset.wait = id; c.innerHTML = `<div class="top"><b>${esc(ISO.t('mk_loading'))}</b><button type="button" class="x" aria-label="${esc(ISO.t('mk_close'))}">${ic('rasti')}</button></div>`;
+    c.querySelector('.x').onclick = () => { c.hidden = true; };
+    send({ h: 'mk_item', item: id });
+    clearTimeout(cardT); cardT = setTimeout(() => { if (!c.hidden && c.dataset.wait == id) { c.hidden = true; say(ISO.t('me_error'), true); } }, 8000);   // ei vastausta: suljetaan ja kerrotaan
+  }
   function renderCard(pk) {
-    const c = card(); if (c.hidden) return; const it = pk.item, mk = pk.market || {}, none = ISO.t('mk_card_none');
+    const c = card(); if (c.hidden) return; clearTimeout(cardT); c.dataset.wait = ''; const it = pk.item, mk = pk.market || {}, none = ISO.t('mk_card_none');
     const k = spriteOf(it.def), d = k && ISO.FURNI[k], pic = d ? d.base + (d.card ? 'card/kortti_0' : 'rot_0') + '.png' : '';
     const where = ISO.t('loc_' + it.location, { p: it.price != null ? fmt(it.price) : '' });
     const hl = pk.hist.map(h => `<div class="hl"><span>${esc(ISO.t('hk_' + h.kind, { f: h.from || 'Pixeltown', t: h.to || '', p: h.price != null ? fmt(h.price) : '' }))}</span><time>${esc(new Date(h.at).toLocaleDateString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</time></div>`).join('');

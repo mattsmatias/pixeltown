@@ -5,7 +5,7 @@
   'use strict';
   const app = ISO.app, R = app.renderer;
   const css = `#furniCard{position:fixed;right:8px;bottom:var(--furni-bottom,130px);width:min(176px,48vw);z-index:7;border-radius:12px;background:rgba(14,18,28,.94);
-      border:1px solid #3a4560;box-shadow:0 6px 20px rgba(0,0,0,.45);color:#e8ecf3;overflow:hidden;font-family:'Pixelify Sans',system-ui,sans-serif}
+      border:1px solid #3a4560;box-shadow:0 6px 20px rgba(0,0,0,.45);color:#e8ecf3;overflow:hidden;font-family:'Ubuntu',system-ui,sans-serif}
     #furniCard[hidden]{display:none!important}
     /* otsikko harvinaisuuden mukaan (Habbo-henkinen, oma tyyli): kaksi sävyä, ohut ääriviiva, hillitty pikselivarjo, ei hehkuja.
        --h1 yläosa (nimi), --h2 alaosa (merkki), --hl alaraita (LTD: kulta), --bb merkin reuna / sulje-napin reuna, --bt merkin teksti */
@@ -17,11 +17,11 @@
     #furniCard header{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:6px;
       background:linear-gradient(var(--h1) 0 var(--split,52%),var(--h2) var(--split,52%));border-bottom:2px solid var(--hl);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.18)}
-    #furniCard header .name{grid-column:1;grid-row:1;padding:7px 0 5px 10px;min-width:0;font:700 15px/1.2 'Pixelify Sans',system-ui,sans-serif;color:#fff;
+    #furniCard header .name{grid-column:1;grid-row:1;padding:7px 0 5px 10px;min-width:0;font:700 15px/1.2 'Ubuntu',system-ui,sans-serif;color:#fff;
       text-shadow:0 1px 0 rgba(0,0,0,.35);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     #furniCard header .tier{grid-column:1;grid-row:2;display:flex;align-items:center;gap:6px;padding:5px 0 7px 10px;min-width:0}
     #furniCard header .rb{flex:none;padding:1px 6px;border-radius:4px;border:1px solid var(--bb);background:#1f1b2b;color:var(--bt);
-      font:700 10px/14px 'Pixelify Sans',system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+      font:700 10px/14px 'Ubuntu',system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 1px 0 rgba(0,0,0,.35)}
     #furniCard header .rs{min-width:0;color:rgba(255,255,255,.72);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #furniCard header button{grid-column:2;grid-row:1 / span 2;align-self:center;margin-right:6px;width:28px;height:28px;padding:0;border-radius:6px;
       border:1px solid color-mix(in srgb,var(--bb) 70%,#fff 30%);background:rgba(0,0,0,.2);color:#fff;font-size:17px;line-height:1;cursor:pointer;
@@ -33,7 +33,7 @@
     #furniCard .rows{padding:6px 10px 10px;font-size:13px}
     #furniCard .rows[hidden]{display:none}
     #furniCard .turn[hidden]{display:none}
-    #furniCard .turn{display:block;width:100%;height:36px;margin-top:0;border-radius:8px;border:1px solid #77b3d5;background:#2c6fa8;color:#fff;font:700 14px 'Pixelify Sans',system-ui,sans-serif;cursor:pointer}`;
+    #furniCard .turn{display:block;width:100%;height:36px;margin-top:0;border-radius:8px;border:1px solid #77b3d5;background:#2c6fa8;color:#fff;font:700 14px 'Ubuntu',system-ui,sans-serif;cursor:pointer}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const box = document.createElement('aside'); box.id = 'furniCard'; box.hidden = true; box.innerHTML = `<header><span class="name"></span><span class="tier"><span class="rb"></span><span class="rs"></span></span><button type="button" class="close">×</button></header>
     <div class="pic"><img alt=""></div><div class="rows"><button type="button" class="turn"></button></div>`;

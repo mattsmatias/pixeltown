@@ -22,12 +22,12 @@
     #profile .badges .slot{flex:none;width:40px;height:40px;box-sizing:border-box;border-radius:8px;background:#1a2130;border:1px solid #2c354a;box-shadow:inset 0 1px 0 rgba(0,0,0,.25)}
     #profile .sep{height:1px;background:#2a3348;margin:14px 0 12px}
     #badgeTip{position:fixed;z-index:30;width:max-content;max-width:min(220px,calc(100% - 16px));padding:7px 10px;border-radius:8px;background:rgba(14,18,28,.97);border:1px solid #4a5f86;
-      box-shadow:0 2px 0 #0c101a,0 6px 16px rgba(0,0,0,.45);color:#dfe5ee;font:12px/1.35 'Pixelify Sans',system-ui,sans-serif;pointer-events:none}
+      box-shadow:0 2px 0 #0c101a,0 6px 16px rgba(0,0,0,.45);color:#dfe5ee;font:12px/1.35 'Ubuntu',system-ui,sans-serif;pointer-events:none}
     #badgeTip b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
     #badgeTip[hidden]{display:none}
-    #profile .friend{display:block;width:100%;height:34px;margin-top:8px;border-radius:8px;border:1px solid #6fbf8a;background:#2f8a52;color:#fff;font:700 13px 'Pixelify Sans',system-ui,sans-serif;cursor:pointer}
+    #profile .friend{display:block;width:100%;height:34px;margin-top:8px;border-radius:8px;border:1px solid #6fbf8a;background:#2f8a52;color:#fff;font:700 13px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
     #profile .mod2{display:flex;flex-direction:column;gap:6px;margin-top:6px}#profile .mod2[hidden]{display:none}
-    #profile .mod2 button{width:100%;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;border:1px solid #3a4560;background:#26314a;color:#fff;font:700 12px 'Pixelify Sans',system-ui,sans-serif;cursor:pointer;padding:0 4px}
+    #profile .mod2 button{width:100%;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;border:1px solid #3a4560;background:#26314a;color:#fff;font:700 12px 'Ubuntu',system-ui,sans-serif;cursor:pointer;padding:0 4px}
     #profile .mod2 button img{width:20px;height:20px;flex:none}#profile .mod2 button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     #profile .mod2 .mute.on{background:#6a4a1c;border-color:#c99a4a}#profile .mod2 .report{background:#5a2a32;border-color:#a8505e}
     #profile .friend:disabled{background:#26314a;border-color:#3a4560;color:#b9c6da;cursor:default}#profile .friend.accept{background:#c07a1c;border-color:#f0b35a}#profile .friend[hidden]{display:none}
@@ -36,7 +36,7 @@
     #profile .lbl{color:#a9b6ca;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
     #profile .lbl:first-child{margin-top:0}
     #profile input,#profile .motto-view{width:100%;box-sizing:border-box;min-height:40px;margin-top:8px;padding:0 12px;border-radius:8px;border:1px solid #2f3a52;background:#1b2232;
-      color:#eef2f8;font:15px 'Pixelify Sans',system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(0,0,0,.25)}
+      color:#eef2f8;font:15px 'Ubuntu',system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(0,0,0,.25)}
     #profile input{height:40px;outline:none}#profile input::placeholder{color:#76829a}#profile input:focus{border-color:#5f86b8}
     #profile .motto-view{display:flex;align-items:center;padding:9px 12px;overflow-wrap:anywhere}
     #profile .motto-view[hidden],#profile input[hidden]{display:none}`;

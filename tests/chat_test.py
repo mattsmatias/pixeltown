@@ -32,11 +32,11 @@ async def run(p, label, vp, dpr, mobile):
     ok(tm['h'] <= 22 and tm['w'] <= 34, f'{label}: "…" on pieni ({tm["w"]:.0f}×{tm["h"]:.0f})')
     ok(abs(tm['bottom'] - tm['top']) <= 3 and abs(tm['cx'] - tm['hx']) <= 1.5 and 'kupla_kirjoittaa' in tm['bi'], f'{label}: "…" keskellä pään yllä, häntä kohti päätä, spritekupla {tm}')
     fnt = await pg.evaluate("""(async()=>{await document.fonts.ready;const e=document.querySelector('.bubble:not(.typing)')||document.querySelector('.bubble.typing'),cs=getComputedStyle(e);
-      await document.fonts.load("700 12px 'Pixelify Sans'");await document.fonts.load("12px 'Pixelify Sans'");
-      return {loaded:[...document.fonts].filter(f=>f.family.replace(/"/g,'')==='Pixelify Sans'&&f.status==='loaded').map(f=>f.weight),family:cs.fontFamily}})()""")
-    ok(len(fnt['loaded']) > 0 and 'Pixelify Sans' in fnt['family'], f'{label}: Pixelify Sans käytössä (normaali ja lihava) {fnt}')
+      await document.fonts.load('700 12px Ubuntu');await document.fonts.load('12px Ubuntu');
+      return {loaded:[...document.fonts].filter(f=>f.family.replace(/"/g,'')==='Ubuntu'&&f.status==='loaded').map(f=>f.weight),family:cs.fontFamily}})()""")
+    ok('400' in fnt['loaded'] and '700' in fnt['loaded'] and fnt['family'].startswith('Ubuntu'), f'{label}: Ubuntu-fontti käytössä (normaali ja lihava) {fnt}')
     allf = await pg.evaluate("""[...document.querySelectorAll('#tp button,#tpInfo,#chatInput,#chatBar button,.bubble,body')].map(e=>getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g,'').trim())""")
-    ok(set(allf) == {'Pixelify Sans'}, f'{label}: kaikki sivun tekstit Pixelify Sansilla {sorted(set(allf))}')
+    ok(set(allf) == {'Ubuntu'}, f'{label}: kaikki sivun tekstit Ubuntu-fontilla {sorted(set(allf))}')
     # zoom/kamera eivät reagoi kirjoitettaessa
     s0 = await pg.evaluate("ISO.app.renderer.scale"); cam0 = await pg.evaluate("[ISO.app.renderer.camX,ISO.app.renderer.camY]")
     await inp.type('+-0'); await pg.keyboard.press('ArrowLeft')

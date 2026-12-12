@@ -12,20 +12,20 @@
   const MSG_KEYS = ['bad_name', 'bad_email', 'short_pass', 'email_taken', 'name_taken', 'wrong_login', 'slow_down', 'session_expired', 'banned', 'maintenance', 'origin', 'no_connection', 'timeout', 'error', 'mismatch'];
   const MSG = new Proxy({}, { get: (o, k) => MSG_KEYS.includes(k) ? ISO.t(k) : undefined });   // palvelimen vastaukset valitulla kielellä
   const css = `#auth{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;
-      background:radial-gradient(ellipse at 50% 30%,#1d3b66,#0a1424 70%);font-family:'Pixelify Sans',system-ui,sans-serif;color:#e8eef8;overflow:auto}
+      background:radial-gradient(ellipse at 50% 30%,#1d3b66,#0a1424 70%);font-family:'Ubuntu',system-ui,sans-serif;color:#e8eef8;overflow:auto}
     #auth[hidden]{display:none!important}
     #auth .card{width:min(360px,100%);background:#10213b;border:1px solid #2d4f80;border-radius:16px;padding:22px 20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
     #auth h1{margin:0 0 4px;font-size:26px;letter-spacing:.04em;text-align:center;color:#bfe6ff}
     #auth h2{margin:0 0 16px;font-size:16px;font-weight:400;text-align:center;color:#9fb6d6}
     #auth label{display:block;font-size:13px;color:#a9bfdc;margin:10px 0 4px}
-    #auth input[type=text],#auth input[type=email],#auth input[type=password]{width:100%;box-sizing:border-box;height:44px;padding:0 12px;border-radius:10px;border:1px solid #33557f;background:#eef3fb;color:#0e1b33;font:16px 'Pixelify Sans',system-ui,sans-serif;outline:none}
+    #auth input[type=text],#auth input[type=email],#auth input[type=password]{width:100%;box-sizing:border-box;height:44px;padding:0 12px;border-radius:10px;border:1px solid #33557f;background:#eef3fb;color:#0e1b33;font:16px 'Ubuntu',system-ui,sans-serif;outline:none}
     #auth input:focus{border-color:#7cc8ff;box-shadow:0 0 0 3px rgba(124,200,255,.3)}
     #auth .row{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:14px}
     #auth .row input{width:18px;height:18px;margin:0}
-    #auth button.main{width:100%;height:46px;margin-top:14px;border:0;border-radius:10px;background:#1aa3e0;color:#fff;font:700 17px 'Pixelify Sans',system-ui,sans-serif;cursor:pointer}
+    #auth button.main{width:100%;height:46px;margin-top:14px;border:0;border-radius:10px;background:#1aa3e0;color:#fff;font:700 17px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
     #auth button.main:disabled{opacity:.6;cursor:wait}
     #auth .switch{margin:14px 0 0;text-align:center;font-size:14px;color:#9fb6d6}
-    #auth .switch button{border:0;background:none;color:#7cd0ff;font:700 14px 'Pixelify Sans',system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
+    #auth .switch button{border:0;background:none;color:#7cd0ff;font:700 14px 'Ubuntu',system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
     #auth .msg{min-height:18px;margin-top:10px;font-size:14px;color:#ffd36b;text-align:center}
     #auth .msg.ok{color:#8ef0a8}
     #auth .card{position:relative}
