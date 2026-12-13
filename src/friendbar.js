@@ -432,13 +432,33 @@
     news: { src: 'assets/ui/news/uutiset_ikkuna.png', k: 0.2, btn: () => newsBtn,
       x0: 82, xL: 400, xM0: 420, xM1: 640, x1: 1366, xRh: 1326, xRb: 1300,
       y0: 103, yH: 322, yP: 420, yM1: 820, yB: 880, yBody: 951, y1: 993, px0: 664, px1: 786 },
-    friends: { src: 'assets/ui/friends/kaverilista2.png', k: 0.22, btn: () => (fw.from === 'add' ? addBtn : listBtn),
-      x0: 81, xL: 400, xM0: 420, xM1: 640, x1: 1368, xRh: 1328, xRb: 1320,
-      y0: 104, yH: 312, yP: 318, yM1: 328, yB: 892, yBody: 944, y1: 987, px0: 640, px1: 810 } };
+    // kaverilista: kehys samasta kuvasta kuin uutiset (värit täsmäävät), otsikon lapset kaverilista2.png:stä
+    friends: { src: 'assets/ui/news/uutiset_ikkuna.png', k: 0.22, btn: () => (fw.from === 'add' ? addBtn : listBtn),
+      x0: 82, xL: 400, xM0: 420, xM1: 640, x1: 1366, xRh: 1326, xRb: 1300,
+      y0: 103, yH: 312, yP: 318, yM1: 328, yB: 892, yBody: 951, y1: 993, px0: 664, px1: 786,
+      icon: { src: 'assets/ui/friends/kaverilista2.png', box: [150, 120, 222, 176], x0: 81, y0: 104, bg: [450, 1100] } } };
   const frImg = {};
   const imgLoad = src => frImg[src] || (frImg[src] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }));
   // Ikkunan kehys piirretään kuvasta sellaisenaan: kulmat ja kuvake ennallaan, keskiosat venyvät, kärki napin kohdalle,
   // otsikon oikean reunan ruutukuvio jää pois (otsikon oikea pää otetaan kuvion jälkeen). Kuvatiedostoa ei muuteta.
+  // otsikon kuvake toisesta kuvasta: vain kuvakkeen pikselit (otsikon tausta jää pois), muistissa, tiedostoa ei muuteta
+  const iconCache = {};
+  async function iconOf(I) {
+    if (iconCache[I.src]) return iconCache[I.src];
+    const im = await imgLoad(I.src); if (!im) return null;
+    const [bx, by, bw, bh] = I.box, c = document.createElement('canvas'); c.width = bw; c.height = bh;
+    const g = c.getContext('2d'); g.drawImage(im, bx, by, bw, bh, 0, 0, bw, bh);
+    const row = document.createElement('canvas'); row.width = I.bg[1] - I.bg[0]; row.height = bh;
+    const rg = row.getContext('2d'); rg.drawImage(im, I.bg[0], by, row.width, bh, 0, 0, row.width, bh);
+    const rd = rg.getImageData(0, 0, row.width, bh).data, d = g.getImageData(0, 0, bw, bh);
+    for (let y = 0; y < bh; y++) {
+      let r = 0, gg = 0, b = 0; for (let x = 0; x < row.width; x++) { const i = (y * row.width + x) * 4; r += rd[i]; gg += rd[i + 1]; b += rd[i + 2]; }
+      r /= row.width; gg /= row.width; b /= row.width;
+      for (let x = 0; x < bw; x++) { const i = (y * bw + x) * 4, p = d.data;
+        if (Math.abs(p[i] - r) + Math.abs(p[i + 1] - gg) + Math.abs(p[i + 2] - b) < 70) p[i + 3] = 0; }
+    }
+    g.putImageData(d, 0, 0); return (iconCache[I.src] = c);
+  }
   async function frame(kind) {
     const F = FR[kind], im = await imgLoad(F.src); if (!im || popFor !== kind) return;
     const dpr = Math.min(3, window.devicePixelRatio || 1), W = pop.offsetWidth, H = pop.offsetHeight, k = F.k;
@@ -455,6 +475,8 @@
     const r = F.btn().getBoundingClientRect(), pr = pop.getBoundingClientRect(), pw = S(F.px1 - F.px0), rwb = S(F.x1 - F.xRb);
     const tip = Math.min(Math.max((r.left + r.width / 2 - pr.left) * dpr, lw + pw / 2), cw - rwb - pw / 2);
     g.drawImage(im, F.px0, F.yB, F.px1 - F.px0, F.y1 - F.yB, tip - pw / 2, hh + ph + mh, pw, S(F.y1 - F.yB));
+    if (F.icon) { const ic = await iconOf(F.icon); if (ic && popFor === kind) { const I = F.icon; g.drawImage(ic, S(I.box[0] - I.x0), S(I.box[1] - I.y0), S(I.box[2]), S(I.box[3])); } }
+    if (popFor !== kind) return;
     pop.style.backgroundImage = `url(${c.toDataURL()})`;
   }
   async function openNews() {
