@@ -2,10 +2,19 @@
  * Kerätään: selaimen JavaScript-virheet ja käsittelemättömät lupaukset, pelin omien tiedostojen latausvirheet,
  * palvelimen virhevastaukset ja käyttöliittymän aikakatkaisut (ISO.bugs.report). Ei koskaan salasanoja, viestejä
  * tai lomakkeiden sisältöä: vain virheteksti, lyhennetty pino, sivu, pelin versio / selain lyhyesti ja huone.
- * Sama virhe lähetetään korkeintaan kerran 10 minuutissa, ja yhdestä istunnosta enintään 30 ilmoitusta. */
+ * Yhteys (net): pitkät katkot (≥ 15 s, sivu näkyvissä ja verkko päällä), toistuva katkeilu (3 katkoa 10 minuutissa),
+ *   uudelleenyhdistyksestä luopuminen, kirjautumisen tai huoneeseen menon epäonnistuminen yhteyden takia ja hidas
+ *   palvelin (vastausaika yli 2 s). Ei kirjata: puhelin lukossa / välilehti taustalla, laitteen netti poissa,
+ *   palvelimen päivitys, huolto, väärä salasana tms. käyttäjän omat virheet.
+ * Nopeus (perf): peli pyörii näkyvissä ollessaan alle 12 kuvaa sekunnissa 15 sekunnin ajan.
+ * Sama virhe lähetetään korkeintaan kerran 10 minuutissa, ja yhdestä istunnosta enintään 30 ilmoitusta.
+ * Lähettämättömät ilmoitukset säilyvät laitteessa (myös sivun uudelleenlatauksen yli) ja lähtevät, kun yhteys palaa. */
 (function (ISO) {
   'use strict';
-  const queue = [], sent = new Map(); let total = 0;
+  const QK = 'pikselihuone.bugq';
+  const queue = (() => { try { const q = JSON.parse(localStorage.getItem(QK) || '[]'); return Array.isArray(q) ? q.filter(x => x && x.h === 'bug_report').slice(-30) : []; } catch (e) { return []; } })();
+  const keep = () => { try { if (queue.length) localStorage.setItem(QK, JSON.stringify(queue.slice(-30))); else localStorage.removeItem(QK); } catch (e) { /* - */ } };
+  const sent = new Map(); let total = 0;
   const ORIGIN = location.origin;
   const clip = (s, n) => String(s == null ? '' : s).slice(0, n);
   // pinon rivit lyhyemmiksi: oma osoite pois, ettei loki täyty pitkistä poluista
@@ -20,17 +29,21 @@
   function report(kind, msg, detail) {
     msg = clip(msg, 300).trim(); if (!msg) return;
     if (/^Script error\.?$/i.test(msg) || /ResizeObserver loop/i.test(msg)) return;   // ei tietoa (vieras skripti) / selaimen harmiton varoitus
-    const key = kind + '|' + msg + '|' + clip(detail, 200), now = Date.now();
+    const key = kind + '|' + msg + (kind === 'net' || kind === 'perf' ? '' : '|' + clip(detail, 200)), now = Date.now();
     if (sent.has(key) && now - sent.get(key) < 600000) return;
     if (total >= 30) return;
     sent.set(key, now); total++;
     queue.push({ h: 'bug_report', kind, msg, detail: detail ? tidy(detail) : undefined, page: clip(location.pathname, 200), client: client(), room: room() || undefined });
-    flush();
+    if (queue.length > 30) queue.splice(0, queue.length - 30);
+    keep(); flush();
   }
   function flush() {
     const ok = ISO.net && ISO.auth && ISO.auth.user && ISO.online && ISO.online.active;
     if (!ok) return;
-    while (queue.length) { try { ISO.net.send(queue.shift()); } catch (e) { break; } }
+    if (!ISO.net.open) return;
+    const n = queue.length;
+    while (queue.length) { try { ISO.net.send(queue[0]); queue.shift(); } catch (e) { break; } }
+    if (n !== queue.length) keep();
   }
   setInterval(flush, 3000);
   addEventListener('error', e => {
@@ -44,20 +57,60 @@
   }, true);
   addEventListener('unhandledrejection', e => { const r = e.reason; report('promise', (r && r.message) || String(r), r && r.stack); });
 
+  /* ---------- Yhteys ja nopeus ---------- */
+  const NETW = { longMs: 15000, maxMs: 6 * 60000, burst: 3, burstMs: 10 * 60000, slowMs: 2000, fps: 12, fpsWindows: 3 };
+  const why = (code, reason) => code === 4900 || reason === 'no_reply' ? 'palvelin ei vastannut' : code === 1006 ? 'yhteys katkesi yllättäen' : code === 1011 ? 'palvelimen virhe' : code === 1000 || code === 1001 ? 'yhteys suljettiin' : 'koodi ' + code;
+  let drop = null, lastRestart = 0, drops = [], rtts = [];
+  const quiet = () => document.visibilityState !== 'visible' || navigator.onLine === false || Date.now() - lastRestart < 3 * 60000;
+  document.addEventListener('visibilitychange', () => { if (drop && document.visibilityState !== 'visible') drop.skip = true; });
+  addEventListener('offline', () => { if (drop) drop.skip = true; });
+  function netPacket(pk) {
+    if (pk.h === 'restart' || pk.h === 'restart_soon') { lastRestart = Date.now(); return; }
+    if (pk.h === '_closed') {
+      const live = ISO.online && ISO.online.active, normal = [4002, 4003, 4004].includes(pk.code) || pk.reason === 'logged_out' || /somewhere else/i.test(pk.reason || '');
+      if (drop) { drop.tries++; return; }
+      if (!live || normal) return;
+      drop = { at: Date.now(), code: pk.code, reason: pk.reason || '', tries: 0, skip: quiet() };
+      if (!drop.skip) {
+        const now = Date.now(); drops = drops.filter(t => now - t < NETW.burstMs); drops.push(now);
+        if (drops.length >= NETW.burst) report('net', 'Yhteys katkeilee toistuvasti', `${drops.length} katkoa ${Math.round(NETW.burstMs / 60000)} minuutissa, viimeisin: ${why(pk.code, pk.reason)}`);
+      }
+      return;
+    }
+    if (pk.h === 'auth_ok' && drop) {
+      const d = drop, ms = Date.now() - d.at; drop = null;
+      if (!d.skip && !quiet() && ms >= NETW.longMs && ms <= NETW.maxMs) report('net', `Pitkä yhteyskatko (${why(d.code, d.reason)})`, `kesto ${Math.round(ms / 1000)} s, uusia yrityksiä ${d.tries + 1}, koodi ${d.code}${d.reason ? ' ' + clip(d.reason, 40) : ''}`);
+      return;
+    }
+    if (pk.h === 'pong' && typeof pk.t === 'number' && document.visibilityState === 'visible') {
+      rtts.push(Date.now() - pk.t); if (rtts.length > 6) rtts.shift();
+      if (rtts.length === 6) { const m = [...rtts].sort((a, b) => a - b)[3]; if (m > NETW.slowMs) { report('net', 'Hidas yhteys palvelimeen', `vastausaika ${m} ms (6 viimeistä: ${rtts.join(', ')})`); rtts = []; } }
+    }
+  }
+  // peli pätkii: kuvia sekunnissa 5 s jaksoissa, vain sivun ollessa näkyvissä (taustalla selain hidastaa tarkoituksella)
+  { let frames = 0, t0 = performance.now(), low = 0;
+    const tick = now => { frames++; if (now - t0 >= 5000) {
+      const fps = frames * 1000 / (now - t0); frames = 0; t0 = now;
+      if (document.visibilityState === 'visible' && ISO.online && ISO.online.active && fps < NETW.fps) { if (++low >= NETW.fpsWindows) { low = 0; report('perf', 'Peli pyörii hitaasti', `${fps.toFixed(1)} kuvaa/s ${NETW.fpsWindows * 5} s ajan`); } }
+      else low = 0;
+    } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    document.addEventListener('visibilitychange', () => { frames = 0; t0 = performance.now(); low = 0; }); }
+
   /* ---------- Ylläpito: bugiloki (vain audit_read tai staff_admin; palvelin tarkistaa joka pyynnön) ---------- */
   Object.assign(ISO.T.fi, { bg_admin: 'Ylläpito', bg_log: 'Bugiloki', bg_log_n: 'Bugiloki ({n} uutta)', bg_market: 'Kaupan ylläpito', bg_open: 'Avoimet', bg_fixed: 'Korjatut',
     bg_none_open: 'Ei avoimia bugeja.', bg_none_fixed: 'Ei korjattuja bugeja.', bg_seen: 'Nähty', bg_fix: 'Korjattu', bg_reopen: 'Avaa uudelleen', bg_new: 'Uusi', bg_st_seen: 'Nähty', bg_st_fixed: 'Korjattu',
     bg_times: '{n}×', bg_players: '{n} pelaajaa', bg_player1: '1 pelaaja', bg_last: 'viimeksi {t}', bg_first: 'Ensimmäinen kerta {t}', bg_who: 'Pelaaja {n}', bg_room: 'Huone {r}', bg_page: 'Sivu {p}',
     bg_client: 'Laite {c}', bg_marked: '{s}: {n}, {t}', bg_server: 'palvelin', bg_refresh: 'Päivitä', bg_close: 'Sulje', bg_details: 'Tiedot', bg_toast: 'Uusi bugi: {m}', bg_err: 'Toiminto epäonnistui ({c}).',
-    bg_k_js: 'JS-virhe', bg_k_promise: 'JS-virhe', bg_k_resource: 'Lataus', bg_k_server: 'Palvelin', bg_k_ui: 'Käyttöliittymä' });
+    bg_k_js: 'JS-virhe', bg_k_promise: 'JS-virhe', bg_k_resource: 'Lataus', bg_k_server: 'Palvelin', bg_k_ui: 'Käyttöliittymä', bg_k_net: 'Yhteys', bg_k_perf: 'Nopeus' });
   Object.assign(ISO.T.en, { bg_admin: 'Admin', bg_log: 'Bug log', bg_log_n: 'Bug log ({n} new)', bg_market: 'Market admin', bg_open: 'Open', bg_fixed: 'Fixed',
     bg_none_open: 'No open bugs.', bg_none_fixed: 'No fixed bugs.', bg_seen: 'Seen', bg_fix: 'Fixed', bg_reopen: 'Reopen', bg_new: 'New', bg_st_seen: 'Seen', bg_st_fixed: 'Fixed',
     bg_times: '{n}×', bg_players: '{n} players', bg_player1: '1 player', bg_last: 'last {t}', bg_first: 'First seen {t}', bg_who: 'Player {n}', bg_room: 'Room {r}', bg_page: 'Page {p}',
     bg_client: 'Device {c}', bg_marked: '{s}: {n}, {t}', bg_server: 'server', bg_refresh: 'Refresh', bg_close: 'Close', bg_details: 'Details', bg_toast: 'New bug: {m}', bg_err: 'Action failed ({c}).',
-    bg_k_js: 'JS error', bg_k_promise: 'JS error', bg_k_resource: 'Loading', bg_k_server: 'Server', bg_k_ui: 'Interface' });
+    bg_k_js: 'JS error', bg_k_promise: 'JS error', bg_k_resource: 'Loading', bg_k_server: 'Server', bg_k_ui: 'Interface', bg_k_net: 'Connection', bg_k_perf: 'Speed' });
   const api = { report, flush, openLog() {}, closeLog() {}, isStaff: () => false, count: () => 0,
     get staff() { return api.isStaff(); }, get newCount() { return api.count(); }, get pending() { return queue.length; } };
-  ISO.bugs = api;
+  ISO.bugs = api; api.NETW = NETW;   // rajat (testit voivat muuttaa)
   function setup() {
   const css = `#bugWin{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(5,10,18,.55);font:14px 'Ubuntu',system-ui,sans-serif;color:#eef2f8}
     #bugWin[hidden]{display:none!important}
@@ -73,7 +126,7 @@
     #bugWin .bug.new{border-color:#d4a64a;box-shadow:inset 3px 0 0 #eac76b}
     #bugWin .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#9fb0c8}
     #bugWin .k{padding:1px 7px;border-radius:6px;background:#2a3550;color:#cfe0f5;font-weight:700}
-    #bugWin .k.server{background:#5a2b33;color:#ffd5da}#bugWin .k.ui{background:#2d4a3a;color:#cff3dc}#bugWin .k.resource{background:#4a4228;color:#f6e7b4}
+    #bugWin .k.server{background:#5a2b33;color:#ffd5da}#bugWin .k.ui{background:#2d4a3a;color:#cff3dc}#bugWin .k.resource{background:#4a4228;color:#f6e7b4}#bugWin .k.net{background:#24405e;color:#cfe6ff}#bugWin .k.perf{background:#45305e;color:#ead8ff}
     #bugWin .s{margin-left:auto;font-weight:700}#bugWin .s.new{color:#eac76b}#bugWin .s.seen{color:#8fc8ff}#bugWin .s.fixed{color:#55cd8b}
     #bugWin .msg{margin:5px 0 3px;font-weight:700;word-break:break-word}
     #bugWin .meta{font-size:12px;color:#b9c9d9}
@@ -137,6 +190,7 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && !win.hidden) closeLog(); });
   ISO.onLang(() => { texts(); if (!win.hidden) render(); });
   ISO.net.on(pk => {
+    netPacket(pk); if (pk.h === 'auth_ok') setTimeout(flush, 500);
     switch (pk.h) {
       case 'auth_ok': staff = false; asked = false; newCount = 0; rows = null; closeLog(); dot(); return;
       case 'mk_me': staff = isStaff(); if (staff && !asked) { asked = true; ISO.net.send({ h: 'bug_list', open: true }); } dot(); return;

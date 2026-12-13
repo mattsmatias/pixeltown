@@ -86,7 +86,7 @@
       const r = screen === 'login' ? await ISO.net.login(email, pass) : await ISO.net.register(val('name').trim(), email, pass);
       const remember = screen === 'register' || $('[name=remember]').checked;
       enter(r, remember);
-    } catch (e) { btn.disabled = false; fail(e.message); }
+    } catch (e) { btn.disabled = false; netFail(screen === 'login' ? 'Kirjautuminen' : 'Rekisteröityminen', e.message); fail(e.message); }
   }
   // sisään huoneeseen: tilin nimi hahmolle; tunnus talteen, jos Muista minut
   // Tunnukset: jokainen välilehti muistaa OMAN tilinsä (sessionStorage + muisti), joten kaksi eri tiliä saman selaimen
@@ -112,12 +112,15 @@
     ISO.net.logout(); ISO.auth.user = null; show('login', { key: 'a_logged_out', ok: true });
   }
   // alussa: tämän välilehden tili (päivitys) tai muistettu tili (uusi välilehti) -> automaattinen kirjautuminen, muuten kirjautumissivu
+  // yhteyden takia epäonnistunut kirjautuminen bugilokiin (lähtee, kun pelaaja pääsee sisään); käyttäjän omat virheet eivät
+  function netFail(what, why) { if (!ISO.bugs || !['timeout', 'no_connection', 'origin'].includes(why) || navigator.onLine === false) return; ISO.bugs.report('net', `${what} epäonnistui: ${why === 'timeout' ? 'palvelin ei vastannut' : why === 'origin' ? 'palvelin hylkäsi osoitteen' : 'ei yhteyttä palvelimeen'}`, why); }
   async function start() {
     const t = memToken || tab.get() || store.get(TOKEN);
     if (!t) { show('login'); return; }
     screen = 'resume'; root.hidden = false; root.innerHTML = '<div class="card"><h1>PIXELTOWN</h1><h2>' + ISO.t('a_logging_in') + '</h2></div>';
     try { enter(await ISO.net.resume(t)); }
     catch (e) {
+      netFail('Automaattinen kirjautuminen', e.message);
       if (e.message === 'session_expired') { if (tab.get() === t) tab.del(); if (store.get(TOKEN) === t) store.del(TOKEN); if (memToken === t) memToken = null; }
       show('login', MSG[e.message] ? { key: e.message } : { text: e.message });
     }

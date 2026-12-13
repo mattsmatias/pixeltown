@@ -94,7 +94,7 @@
   let enterT = 0, enterTries = 0, linkUp = false;
   function enter() {
     clearTimeout(enterT); ISO.net.send({ h: 'px_enter' });
-    enterT = setTimeout(() => { if (++enterTries <= 2) enter(); else { enterTries = 0; ISO.net.dead(); } }, ISO.ONLINE.enterMs);
+    enterT = setTimeout(() => { if (++enterTries <= 2) enter(); else { enterTries = 0; if (ISO.bugs) ISO.bugs.report('net', 'Huoneeseen meno ei onnistunut (palvelin ei vastannut)', `3 yritystä, ${ISO.ONLINE.enterMs} ms välein`); ISO.net.dead(); } }, ISO.ONLINE.enterMs);
   }
   function start() {
     me = ISO.testpanel ? ISO.testpanel.actors[0] : R.actors[0];
@@ -146,7 +146,7 @@
     try { ISO.net.drop(); await ISO.auth.reconnect(); tries = -1; say(ISO.t('o_back')); }   // aina uusi yhteys: vanha voi olla puolikuollut     // auth.onEnter -> start() -> px_enter
     catch (e) {
       if (e.message === 'session_expired' || e.message === 'banned' || e.message === 'maintenance') { tries = -1; stop(); ISO.auth.user = null; ISO.auth.show('login', { key: e.message }); }
-      else if (++tries > RETRY.length + 3) { tries = -1; stop(); ISO.auth.user = null; ISO.auth.show('login', { key: 'o_gave_up' }); }
+      else if (++tries > RETRY.length + 3) { if (ISO.bugs && document.visibilityState === 'visible' && navigator.onLine !== false) ISO.bugs.report('net', 'Uudelleenyhdistys epäonnistui, pelaaja palautettiin kirjautumiseen', `${tries} yritystä, viimeisin virhe ${e.message}`); tries = -1; stop(); ISO.auth.user = null; ISO.auth.show('login', { key: 'o_gave_up' }); }
       else schedule();
     } finally { connecting = false; }
   }
