@@ -71,7 +71,15 @@
     .fpop .req button{height:32px;padding:0 10px;display:flex;align-items:center;gap:4px;font-size:12px}.fpop .req .ok-ic{width:18px;height:18px}.fpop .req .yes{background:linear-gradient(#36a05e,#2a8049);border-color:#6fbf8a}
     .fpop .scroll{max-height:min(50vh,360px);overflow-y:auto;margin:0 -4px;padding:0 4px}
     .fpop .news{margin:8px 0 12px}.fpop .news time{color:#8392ab;font-size:12px}.fpop .news h4{margin:2px 0 4px;font-size:15px}.fpop .news p{margin:0;color:#dfe5ee;white-space:pre-line}
-    .fpop form{margin:0}.fpop .sep{height:1px;background:#2e3850;margin:12px 0 10px}`;
+    .fpop form{margin:0}.fpop .sep{height:1px;background:#2e3850;margin:12px 0 10px}
+    .fpop.nf{width:min(300px,calc(100% - 16px));padding:46.6px 12.6px 24.0px 12.6px;border:0;border-radius:0;box-shadow:none;background:transparent no-repeat 0 0/100% 100%;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+    .fpop.nf h3{position:absolute;left:58px;right:16px;top:0;height:39px;display:flex;align-items:center;margin:0;font:700 19px 'Ubuntu',system-ui,sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 2px 0 #0b2357,0 0 1px #0b2357}
+    .fpop.nf .scroll{max-height:min(46vh,340px);margin:0;padding:6px 6px 2px}
+    .fpop.nf .news{margin:4px 0 12px}.fpop.nf .news:last-child{margin-bottom:4px}
+    .fpop.nf .news time{display:flex;align-items:center;gap:6px;color:#aebbd0;font-size:12px}.fpop.nf .news time svg{flex:none;width:14px;height:14px}
+    .fpop.nf .news h4{margin:4px 0 6px;padding-bottom:5px;font-size:16px;color:#fff;border-bottom:2px solid #3d78d6}
+    .fpop.nf .news p{color:#e6ecf5;font-size:14px;line-height:1.35}
+    .fpop.nf .news+.news{border-top:1px solid #2c3a58;padding-top:10px}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const ic = n => `<img class="ic" src="${n === 'kauppa' ? 'assets/ui/market/kolikot.png' : `assets/ui/icons/s/${n}.png`}" data-ui-ic="${n}" alt="" aria-hidden="true">`;   // uusi ikoni arkista (src/uiicons.js)
   const bar = Object.assign(document.createElement('nav'), { id: 'fbar', hidden: true });
@@ -150,10 +158,10 @@
   function place(anchor) {
     const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, vw = document.documentElement.clientWidth;
     pop.style.left = Math.round(Math.min(Math.max(8, r.left + r.width / 2 - w / 2), vw - w - 8)) + 'px';
-    pop.style.bottom = Math.round(innerHeight - r.top + 8) + 'px';
+    pop.style.bottom = Math.round(innerHeight - r.top + (pop.classList.contains('nf') ? 1 : 8)) + 'px';
   }
   function show(kind, anchor, html) {
-    popFor = kind; pop.innerHTML = html; pop.hidden = false; place(anchor);
+    popFor = kind; pop.innerHTML = html; pop.classList.toggle('nf', kind === 'news'); if (kind !== 'news') pop.style.backgroundImage = ''; pop.hidden = false; place(anchor);
     for (const [b, k] of [[addBtn, 'add'], [gearBtn, 'gear'], [listBtn, 'list'], [newsBtn, 'news']]) b.setAttribute('aria-expanded', kind === k);
     for (const b of pop.querySelectorAll('button:not(.frow)')) { b.classList.add('pbtn'); pressable(b); }
   }
@@ -222,19 +230,55 @@
   // uutiset: assets/news.json [{ date, fi: { title, text }, en: { title, text } }], uusin ensin; keltainen piste = lukemattomia
   let news = null; const SEEN = 'pikselihuone.newsSeen';
   const newest = () => news && news.length ? news.map(n => String(n.date)).sort().pop() : '';
+  const CAL = '<svg viewBox="0 0 14 14" aria-hidden="true" shape-rendering="crispEdges"><path fill="#aebbd0" d="M3 0h2v2H3zM9 0h2v2H9zM1 2h12v12H1zm1 4v7h10V6z"/><path fill="#aebbd0" d="M3 7h2v2H3zM6 7h2v2H6zM9 7h2v2H9zM3 10h2v2H3zM6 10h2v2H6z"/></svg>';
   async function loadNews() { try { news = await (await fetch('assets/news.json', { cache: 'no-cache' })).json(); } catch (e) { news = null; } newsDot(); }
   function newsDot() { let seen = ''; try { seen = localStorage.getItem(SEEN) || ''; } catch (e) { /* - */ } ndot.hidden = !(newest() > seen); }
+  // ---- uutisikkuna: assets/ui/news/uutiset_ikkuna.png SELLAISENAAN (ei rajattu tai muokattu tiedosto) ----
+  // Selain piirtää kuvan alueet kankaalle ikkunan kokoon: kulmat ja otsikon kuvake ennallaan, keskiosat venyvät,
+  // osoitinkärki siirtyy Uutiset-napin kohdalle. Otsikon oikean reunan ruutukuvio peittyy tasaisella sinisellä
+  // (otsikon oikea pää otetaan vasta kuvion jälkeen). Mitat ovat kuvan pikseleitä.
+  const NF = { src: 'assets/ui/news/uutiset_ikkuna.png', k: 0.2,
+    x0: 82, xL: 400, xM0: 420, xM1: 640, x1: 1366,                 // vasen pää (kuvake), venyvä kohta (ei kärkeä eikä ruutukuviota)
+    xRh: 1326, xRb: 1300,                                            // oikea pää: otsikossa ruutukuvion jälkeen, rungossa paneelin reuna mukana
+    y0: 103, yH: 322, yP: 420, yM1: 820, yB: 880, yBody: 951, y1: 993,   // otsikko, paneelin yläreuna, venyvä keskiosa, alareuna, kärjen alaraja
+    px0: 664, px1: 786 };                                            // osoitinkärki (alareunan kohta)
+  let nfImg = null;
+  const nfLoad = () => nfImg || (nfImg = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = NF.src; }));
+  async function newsFrame() {
+    const im = await nfLoad(); if (!im || popFor !== 'news') return;
+    const dpr = Math.min(3, window.devicePixelRatio || 1), W = pop.offsetWidth, H = pop.offsetHeight, k = NF.k;
+    const c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    const S = v => v * k * dpr, cw = c.width, ch = c.height, lw = S(NF.xL - NF.x0);
+    // rivi: lähteen y-väli, kohteen y ja korkeus, oikean pään alku (otsikko / runko)
+    const band = (sy0, sy1, dy, dh, xR) => {
+      const rw = S(NF.x1 - xR), mw = cw - lw - rw; if (mw <= 0) return;
+      for (const [sx0, sx1, dx, dw] of [[NF.x0, NF.xL, 0, lw], [NF.xM0, NF.xM1, lw, mw], [xR, NF.x1, lw + mw, rw]]) g.drawImage(im, sx0, sy0, sx1 - sx0, sy1 - sy0, dx, dy, dw, dh);
+    };
+    const hh = S(NF.yH - NF.y0), ph = S(NF.yP - NF.yH), bh = S(NF.yBody - NF.yB), tipH = S(NF.y1 - NF.yB), mh = ch - hh - ph - S(NF.y1 - NF.yB);
+    if (mh <= 0) return;
+    band(NF.y0, NF.yH, 0, hh, NF.xRh);                     // otsikko
+    band(NF.yH, NF.yP, hh, ph, NF.xRb);                    // paneelin yläreuna
+    band(NF.yP, NF.yM1, hh + ph, mh, NF.xRb);              // venyvä keskiosa
+    band(NF.yB, NF.yBody, hh + ph + mh, bh, NF.xRb);       // alareuna ilman kärkeä
+    const r = newsBtn.getBoundingClientRect(), pr = pop.getBoundingClientRect(), pw = S(NF.px1 - NF.px0), rwb = S(NF.x1 - NF.xRb);
+    const tip = Math.min(Math.max((r.left + r.width / 2 - pr.left) * dpr, lw + pw / 2), cw - rwb - pw / 2);
+    g.drawImage(im, NF.px0, NF.yB, NF.px1 - NF.px0, NF.y1 - NF.yB, tip - pw / 2, hh + ph + mh, pw, tipH);   // kärki napin kohdalle
+    pop.style.backgroundImage = `url(${c.toDataURL()})`;
+  }
   async function openNews() {
     show('news', newsBtn, `<h3>${esc(ISO.t('fb_news'))}</h3><div class="scroll"></div>`);
+    const redo = () => { if (popFor === 'news') { place(newsBtn); newsFrame(); } };
     const box = pop.querySelector('.scroll');
     if (!news) await loadNews();
     if (popFor !== 'news') return;
-    if (!news) { box.innerHTML = `<div class="st">${esc(ISO.t('n_fail'))}</div>`; return; }
+    if (!news) { box.innerHTML = `<div class="st">${esc(ISO.t('n_fail'))}</div>`; redo(); return; }
     try { localStorage.setItem(SEEN, newest()); } catch (e) { /* - */ } newsDot();
     const items = [...news].sort((a, b) => String(b.date).localeCompare(String(a.date)));
     box.innerHTML = items.length ? items.map(n => { const t = n[ISO.LANG] || n.fi || {}; const d = new Date(n.date);
-      return `<article class="news"><time datetime="${esc(n.date)}">${esc(isNaN(d) ? n.date : d.toLocaleDateString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</time><h4>${esc(t.title || '')}</h4><p>${esc(t.text || '')}</p></article>`; }).join('')
+      return `<article class="news"><time datetime="${esc(n.date)}">${CAL}${esc(isNaN(d) ? n.date : d.toLocaleDateString(ISO.LANG === 'fi' ? 'fi-FI' : 'en-GB'))}</time><h4>${esc(t.title || '')}</h4><p>${esc(t.text || '')}</p></article>`; }).join('')
       : `<div class="st">${esc(ISO.t('n_empty'))}</div>`;
+    redo();
   }
   listBtn.addEventListener('click', () => popFor === 'list' ? closePop() : openList());
   newsBtn.addEventListener('click', () => popFor === 'news' ? closePop() : openNews());
