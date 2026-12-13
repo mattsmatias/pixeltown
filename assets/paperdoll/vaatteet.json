@@ -1,0 +1,142 @@
+{
+ "size": {
+  "width": 128,
+  "height": 128
+ },
+ "order": [
+  "bottom",
+  "shoes",
+  "top",
+  "hair",
+  "head"
+ ],
+ "walk_frames": 6,
+ "items": [
+  {
+   "id": "valkoiset_cargohousut",
+   "slot": "bottom",
+   "name": {
+    "fi": "Valkoiset cargohousut",
+    "en": "White cargo pants"
+   },
+   "source": "bottoms/1_white_cargo_pants"
+  },
+  {
+   "id": "valkoiset_tennarit",
+   "slot": "shoes",
+   "name": {
+    "fi": "Valkoiset tennarit",
+    "en": "White sneakers"
+   },
+   "source": "shoes/2_white_sneakers"
+  },
+  {
+   "id": "valkoinen_toppatakki",
+   "slot": "top",
+   "name": {
+    "fi": "Valkoinen toppatakki",
+    "en": "White puffer jacket"
+   },
+   "source": "top/3_white_puffer_jacket"
+  },
+  {
+   "id": "valkoinen_tpaita",
+   "slot": "top",
+   "name": {
+    "fi": "Valkoinen T-paita",
+    "en": "White T-shirt"
+   },
+   "source": "top/7_Tshirt"
+  },
+  {
+   "id": "sininen_urheilupaita",
+   "slot": "top",
+   "name": {
+    "fi": "Sininen urheilupaita",
+    "en": "Blue sports shirt"
+   },
+   "source": "top/8_Tshirt"
+  },
+  {
+   "id": "liekki_tpaita",
+   "slot": "top",
+   "name": {
+    "fi": "Liekki-T-paita",
+    "en": "Flame T-shirt"
+   },
+   "source": "top/9_Tshirt_flame"
+  },
+  {
+   "id": "liekkicollege",
+   "slot": "top",
+   "name": {
+    "fi": "Liekkicollege",
+    "en": "Flame sweatshirt"
+   },
+   "source": "top/10_Tshirt_flame2"
+  },
+  {
+   "id": "raidallinen_neule",
+   "slot": "top",
+   "name": {
+    "fi": "Raidallinen neule",
+    "en": "Striped sweater"
+   },
+   "source": "top/11_Shirt_college"
+  },
+  {
+   "id": "musta_kuviopaita",
+   "slot": "top",
+   "name": {
+    "fi": "Musta kuviopaita",
+    "en": "Black print shirt"
+   },
+   "source": "top/12_Tshirt_3"
+  },
+  {
+   "id": "musta_pitka_paita",
+   "slot": "top",
+   "name": {
+    "fi": "Musta pitkä paita",
+    "en": "Long black shirt"
+   },
+   "source": "top/13_Tshirt_two"
+  },
+  {
+   "id": "punainen_collegetakki",
+   "slot": "top",
+   "name": {
+    "fi": "Punainen collegetakki",
+    "en": "Red varsity jacket"
+   },
+   "source": "top/14_Jacket_pix"
+  },
+  {
+   "id": "sotkuinen_tukka",
+   "slot": "hair",
+   "name": {
+    "fi": "Sotkuinen tukka",
+    "en": "Messy hair"
+   },
+   "source": "hair/5_Messy_hair"
+  },
+  {
+   "id": "vaalea_tukka",
+   "slot": "hair",
+   "name": {
+    "fi": "Vaalea tukka",
+    "en": "Blonde hair"
+   },
+   "source": "hair/6_Blonde_hair"
+  },
+  {
+   "id": "valkoiset_aurinkolasit",
+   "slot": "head",
+   "name": {
+    "fi": "Valkoiset aurinkolasit",
+    "en": "White sunglasses"
+   },
+   "source": "head/4_white_frame_sunglasses"
+  }
+ ]
+}

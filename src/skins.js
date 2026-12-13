@@ -40,9 +40,9 @@
       base: 'assets/skins/nahkatakki/'
     }
   };
-  // vaatekaapin pohjahahmo (PixelLab-vienti sellaisenaan, 120 × 120, vain seisova); käytetään vaatekaapin kautta (src/wardrobe.js)
+  // vaatekaapin pohjahahmo (PixelLab-vienti sellaisenaan, seisova + kävely); käytetään vaatekaapin kautta (src/wardrobe.js)
   ISO.SKINS.pohja = { id: 'pohja', name: 'Pohja', rarity: 'perus', acquisition: null, owner: null,
-    size: { w: 120, h: 120 }, anchor: { x: 61, y: 92 }, states: ['idle'], frames: { idle: 1 }, base: 'assets/skins/pohja/' };
+    size: { w: 128, h: 128 }, anchor: { x: 65, y: 96 }, states: ['idle', 'walk'], frames: { idle: 1, walk: 6 }, base: 'assets/paperdoll/base/' };   // PixelLab paperdoll (Idle_5), 128 × 128
   // valittavissa olevat asut (järjestys valitsimessa); palvelin tarkistaa saman listan
   ISO.SKIN_LIST = ['neulepaita', 'talvitakki', 'nahkatakki'];
   // Kävelynopeus on sama ruudulla joka suuntaan: suora askel (+x, +y, −x, −y) kestää 0,5 s (2 ruutua sekunnissa),

@@ -54,10 +54,12 @@ async def main():
             ok(px > 100, f'esikatselussa valittu ihonväri ({px} pikseliä)')
             await A.screenshot(path=str(SH / 'wd_2_oma.png'))
             # vaatteet: jokaiselta välilehdeltä yksi
-            for t, ids in [('hair', ['sotkuinen_tukka', 'valkoiset_aurinkolasit']), ('top', ['valkoinen_toppatakki']), ('bottom', ['valkoiset_cargohousut']), ('shoes', ['valkoiset_tennarit'])]:
+            for t, ids in [('hair', ['sotkuinen_tukka', 'valkoiset_aurinkolasit']), ('top', ['punainen_collegetakki', 'valkoinen_toppatakki']), ('bottom', ['valkoiset_cargohousut']), ('shoes', ['valkoiset_tennarit'])]:
                 await A.tap(f'#wardrobe .tabs button[data-t={t}]'); await A.wait_for_timeout(200)
                 for i in ids: await A.tap(f'#wardrobe .it.cl[data-id={i}]'); await A.wait_for_timeout(250)
                 if t == 'hair': await A.wait_for_timeout(600); await A.screenshot(path=str(SH / 'wd_3_hiukset.png'))
+                if t == 'top': await A.wait_for_timeout(900); await A.screenshot(path=str(SH / 'wd_6_paidat.png'))
+                if t == 'top': ok(await A.evaluate("[...document.querySelectorAll('#wardrobe .it.cl img')].every(i=>i.naturalWidth && Math.abs(i.getBoundingClientRect().width*devicePixelRatio - i.naturalWidth*Math.floor(devicePixelRatio))<0.6)"), 'pikkukuvat täysinä pikseleinä (ei pienennystä)')
             want = 'pd:5.hair=sotkuinen_tukka.head=valkoiset_aurinkolasit.top=valkoinen_toppatakki.bottom=valkoiset_cargohousut.shoes=valkoiset_tennarit'
             await A.wait_for_timeout(1200); await A.screenshot(path=str(SH / 'wd_5_puettu.png'))
             await A.tap('#wardrobe .save'); await A.wait_for_timeout(900)
@@ -65,13 +67,13 @@ async def main():
             # kerrokset pikselilleen: pohja + vaatteet järjestyksessä 1–5 (ihonväri 2 = pohjan oma)
             r = await A.evaluate('''(async()=>{ const id=ISO.lookSkin('pd:2.hair=sotkuinen_tukka.head=valkoiset_aurinkolasit.top=valkoinen_toppatakki.bottom=valkoiset_cargohousut.shoes=valkoiset_tennarit');
               await ISO.preloadSkin(id); const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s;}); let bad=0;
-              for (let d=0; d<8; d++) { const f=ISO.skinFrame(id,'idle',d); const c=document.createElement('canvas'); c.width=120;c.height=120; const g=c.getContext('2d');
-                g.drawImage(await ld('assets/skins/pohja/idle_'+d+'.png'),0,0);
-                for (const p of ['bottom/valkoiset_cargohousut','shoes/valkoiset_tennarit','top/valkoinen_toppatakki','head/valkoiset_aurinkolasit','hair/sotkuinen_tukka']) g.drawImage(await ld('assets/clothes/'+p+'/idle_'+d+'.png'),0,0);
-                const e=document.createElement('canvas'); e.width=120;e.height=120; const h=e.getContext('2d'); h.drawImage(f.img,0,0);
-                const a=g.getImageData(0,0,120,120).data, b=h.getImageData(0,0,120,120).data; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) { bad++; break; } }
+              for (const [st,fn] of [['idle',d=>'idle_'+d],['walk',d=>'walk_'+d+'_2']]) for (let d=0; d<8; d++) { const f=ISO.skinFrame(id,st,d,2); if(!f||!f.img.naturalWidth){bad++;continue;} const c=document.createElement('canvas'); c.width=128;c.height=128; const g=c.getContext('2d');
+                g.drawImage(await ld('assets/paperdoll/base/'+fn(d)+'.png'),0,0);
+                for (const p of ['bottom/valkoiset_cargohousut','shoes/valkoiset_tennarit','top/valkoinen_toppatakki','hair/sotkuinen_tukka','head/valkoiset_aurinkolasit']) g.drawImage(await ld('assets/paperdoll/'+p+'/'+fn(d)+'.png'),0,0);
+                const e=document.createElement('canvas'); e.width=128;e.height=128; const h=e.getContext('2d'); h.drawImage(f.img,0,0);
+                const a=g.getImageData(0,0,128,128).data, b=h.getImageData(0,0,128,128).data; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) { bad++; break; } }
               return bad; })()''')
-            ok(r == 0, f'puettu hahmo = pohja + vaatekerrokset pikselilleen kaikissa suunnissa ({r} eroavaa suuntaa)')
+            ok(r == 0, f'puettu hahmo = pohja + vaatekerrokset pikselilleen, seisova ja kävely, kaikki suunnat ({r} eroavaa)')
             await A.tap('#wardrobe .x'); ok(await A.is_hidden('#wardrobe'), 'vaatekaappi sulkeutuu')
             await A.wait_for_timeout(600); await A.screenshot(path=str(SH / 'wd_4_huone.png'))
             # muiden profiilissa ei vaatekaappia

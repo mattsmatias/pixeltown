@@ -15,7 +15,7 @@ async def run(p, label, vp, dpr, mobile):
     ctx = await b.new_context(viewport=vp, device_scale_factor=dpr, is_mobile=mobile, has_touch=mobile); pg = await ctx.new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(f'http://127.0.0.1:{PORT}/testi.html'); await pg.wait_for_function('window.ISO && ISO.auth'); await pg.evaluate('ISO.auth.el.hidden = true'); await pg.wait_for_function("ISO.profile && ISO.skinFrame('neulepaita','idle',2)")
-    await pg.evaluate("localStorage.clear()")
+    await pg.evaluate("localStorage.clear()"); await pg.wait_for_function("document.elementFromPoint(innerWidth/2, innerHeight/2)"); await pg.wait_for_timeout(500)   # sivu piirretty ennen kosketusta
     # hahmon pikselin kohta (vartalo) CSS-pikseleinä
     body = """(()=>{const R=ISO.app.renderer,a=R.actors[0],c=ISO.tileAnchor(a.x,a.y,0,R.originX,R.originY),k=R.canvas.width/R.canvas.clientWidth,r=R.canvas.getBoundingClientRect();
        return [r.left+(R.ox+c.x*R.scale)/k, r.top+(R.oy+(c.y-30)*R.scale)/k]})()"""
