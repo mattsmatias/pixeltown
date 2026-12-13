@@ -99,18 +99,18 @@
     @media (min-width:430px){.fpop.kf .ft{font-size:12px;gap:5px}}
     .fpop.kf .nb{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#e0423b;color:#fff;font:700 10px/16px 'Ubuntu',sans-serif;text-align:center;margin:0}
     .fpop.kf .fsearch{display:flex;align-items:center;gap:6px;height:32px;margin:0 2px 6px;box-sizing:border-box;border-style:solid;border-width:16px 12px 16px 40px;border-image:var(--fw-search) 37 32 37 100 fill / 16px 12px 16px 40px stretch}
-    .fpop.kf .fsearch.add,.fpop.kf .fsearch.dmf{border-left-width:12px;border-image-width:16px 12px 16px 12px;border-image-slice:37 30 37 30 fill;border-image-source:var(--fw-row)}
+    .fpop.kf .fsearch.add,.fpop.kf .fsearch.dmf{border-left-width:12px;border-image-width:16px 12px 16px 12px;border-image-slice:36 30 36 30 fill;border-image-source:var(--fw-row)}
     .fpop.kf .fsearch input{flex:1;min-width:0;height:28px;margin:-14px 0;padding:0 4px;border:0;background:transparent;color:#eef4ff;font:15px 'Ubuntu',system-ui,sans-serif;outline:none;-webkit-appearance:none;appearance:none}
     .fpop.kf .fsearch input::placeholder{color:#8fa6c8}.fpop.kf .fsearch input::-webkit-search-cancel-button{display:none}
     .fpop.kf .fsearch .fadd{flex:none;margin:-14px -8px -14px 0;height:26px;padding:0 10px;border:0;background:none;border-style:solid;border-width:6px;border-image:var(--fw-tab_on) 30 fill / 6px stretch;color:#fff;font:700 12px 'Ubuntu',sans-serif;cursor:pointer}
     .fpop.kf .fadd>*,.fpop.kf .fadd{line-height:14px}
     .fpop.kf .scroll{max-height:min(48vh,330px);margin:0;padding:0 2px 2px;overflow-y:auto;overscroll-behavior:contain}
-    .fpop.kf .fr2{display:flex;align-items:center;gap:6px;height:44px;margin:0 0 4px;box-sizing:border-box;border-style:solid;border-width:20px 10px;border-image:var(--fw-row) 37 30 fill / 20px 10px stretch}
+    .fpop.kf .fr2{display:flex;align-items:center;gap:6px;height:44px;margin:0 0 4px;box-sizing:border-box;border-style:solid;border-width:20px 10px;border-image:var(--fw-row) 36 30 fill / 20px 10px stretch}
     .fpop.kf .fr2>*{margin:-20px 0}
-    .fpop.kf .av{flex:none;width:34px;height:31px;display:flex;align-items:center;justify-content:center;background:var(--fw-avatar) 0 0/100% 100%}
+    .fpop.kf .av{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;margin-left:-2px}
     .fpop.kf .av .hd{width:30px;height:30px;object-fit:contain;image-rendering:auto}
     .fpop.kf .dt{flex:none;width:12px;height:12px;background:var(--fw-dot) 0 0/100% 100%}
-    .fpop.kf .fr2:not(.on) .dt{filter:grayscale(1) brightness(.85)}
+    .fpop.kf .fr2.on .sb{color:#6fe08e}
     .fpop.kf .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font:700 15px 'Ubuntu',system-ui,sans-serif}
     .fpop.kf .sb{flex:none;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b8c7dc;font-size:12px}
     .fpop.kf .fr2 .sp:not(.back){position:relative;flex:none;width:46px;height:30px;padding:0;border:0;display:flex;align-items:center;justify-content:center;background:var(--fw-more) 0 0/100% 100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -118,7 +118,7 @@
     .fpop.kf .fr2 .sp.no:not(.back){background:none;border:0 solid;border-width:7px 6px;border-image:var(--fw-tab_off) 30 fill / 7px 6px stretch}
     .fpop.kf .fr2 .sp.yes>*,.fpop.kf .fr2 .sp.addf>*{margin:-7px 0}
     .fpop.kf .fr2 .sp:active{transform:translateY(1px);filter:brightness(1.1)}
-    .fpop.kf .fr2 .addf svg{width:20px;height:16px}
+    .fpop.kf .fr2 .addf svg{width:20px;height:16px}.fpop.kf .fr2 .chat svg{width:20px;height:18px}
     .fpop.kf .fr2 .yes,.fpop.kf .fr2 .no{width:auto;min-width:72px;padding:0 8px;color:#fff;font:700 12px 'Ubuntu',sans-serif}
     
     .fpop.kf .req{display:block;margin:0}.fpop.kf .req .sb{display:none}
@@ -246,11 +246,10 @@
   // ja yksityisviestit kaverin kanssa. Kehys: kaverit_ikkuna.png, osat: kaverit_osat.png – molemmat SELLAISENAAN,
   // selain lukee alueet (kuten kaupan spritet). ----
   const fw = { from: 'list', tab: 'friends', q: '', dm: null, menu: null, hist: new Map(), unread: new Map() };
-  const UI = { src: 'assets/ui/friends/kaverilista.png', rects: {
-    tab_on: [150, 330, 385, 81], tab_off: [544, 330, 368, 81], avatar: [161, 521, 62, 57], dot: [237, 534, 29, 30],
-    chat: [1114, 520, 92, 59], more: [1212, 520, 87, 59] },
+  const UI = { src: 'assets/ui/friends/kaverilista2.png', rects: {
+    tab_on: [133, 329, 399, 79], tab_off: [541, 329, 374, 79], chat: [1113, 516, 94, 62], more: [1216, 516, 87, 62] },
     // rivit ja hakukenttä ilman sisältöä: vasen pää + tyhjä keskikohta + oikea pää samasta kuvasta
-    strips: { row: { y: 512, h: 75, parts: [[133, 30], [600, 60], [1286, 31]] }, search: { y: 422, h: 75, parts: [[136, 100], [600, 60], [1281, 32]] } },
+    strips: { row: { y: 512, h: 73, parts: [[132, 30], [600, 60], [1287, 30]] }, search: { y: 421, h: 75, parts: [[133, 100], [600, 60], [1285, 32]] } },
     group: { src: 'assets/ui/friends/kaverit_osat.png', rect: [154, 136, 136, 104] } };   // välilehden kuvake
   let uiReady = null;
   function uiLoad() {
@@ -335,7 +334,7 @@
   }
   const stTxt = (id, on) => ISO.t(on ? 'fb_online' : 'fb_offline');
   function rowHtml(id, name, skin, sub, on, acts) {
-    return `<div class="fr2${on ? ' on' : ''}" data-id="${id}"><span class="av">${head(skin)}</span><span class="dt"></span><span class="nm">${esc(name)}</span><span class="sb">${esc(sub)}</span>${acts}</div>`;
+    return `<div class="fr2${on ? ' on' : ''}" data-id="${id}"><span class="av">${head(skin)}</span><span class="nm">${esc(name)}</span><span class="sb">${esc(sub)}</span>${acts}</div>`;
   }
   function fillList(box) {
     if (!box) return;
@@ -348,7 +347,7 @@
           `<button type="button" class="sp yes">${esc(ISO.t('fr_yes'))}</button><button type="button" class="sp no">${esc(ISO.t('fr_no'))}</button>`) + '</div>').join('');
       h = oks.map(([id, f]) => { const u = fw.unread.get(id) || 0;
         return rowHtml(id, f.name, skinOf(id), stTxt(id, f.on), f.on,
-          `<button type="button" class="sp chat" aria-label="${esc(ISO.t('fw_msg', { name: f.name }))}">${u ? `<b class="nb">${u > 9 ? '9+' : u}</b>` : ''}</button><button type="button" class="sp more" aria-label="${esc(ISO.t('fw_more'))}" aria-expanded="${fw.menu === id}"></button>`) +
+          `<button type="button" class="sp chat" aria-label="${esc(ISO.t('fw_msg', { name: f.name }))}">${SVG.chat}${u ? `<b class="nb">${u > 9 ? '9+' : u}</b>` : ''}</button><button type="button" class="sp more" aria-label="${esc(ISO.t('fw_more'))}" aria-expanded="${fw.menu === id}"></button>`) +
           (fw.menu === id ? `<div class="fmenu" data-id="${id}"><button type="button" class="prof">${esc(ISO.t('fb_profile'))}</button><button type="button" class="danger del">${esc(ISO.t('fb_remove'))}</button></div>` : ''); }).join('');
       if (!friendsSorted().length) h = `<div class="st">${esc(ISO.t('fb_none'))}</div>`;
       else if (!oks.length) h = `<div class="st">${esc(ISO.t('fw_nohit'))}</div>`;
@@ -366,7 +365,7 @@
       const rs = recentList().filter(r => !q || r.name.toLowerCase().includes(q));
       h = rs.length ? rs.map(r => { const st = ISO.social.friends.get(r.id), here = ISO.online.byId.has(r.id);
         return rowHtml(r.id, r.name, r.skin, here ? ISO.t('fb_online') : ISO.t('fw_seen', { t: ago(r.at) }), here,
-          (st === 'ok' ? `<button type="button" class="sp chat" aria-label="${esc(ISO.t('fw_msg', { name: r.name }))}"></button>` :
+          (st === 'ok' ? `<button type="button" class="sp chat" aria-label="${esc(ISO.t('fw_msg', { name: r.name }))}">${SVG.chat}</button>` :
           st === 'out' || st === 'in' ? '' : `<button type="button" class="sp addf" aria-label="${esc(ISO.t('fb_add'))}">${SVG.add}</button>`) +
           `<button type="button" class="sp more prof1" aria-label="${esc(ISO.t('fb_profile'))}"></button>`); }).join('')
         : `<div class="st">${esc(ISO.t(q ? 'fw_nohit' : 'fw_recent_none'))}</div>`;
@@ -433,9 +432,9 @@
     news: { src: 'assets/ui/news/uutiset_ikkuna.png', k: 0.2, btn: () => newsBtn,
       x0: 82, xL: 400, xM0: 420, xM1: 640, x1: 1366, xRh: 1326, xRb: 1300,
       y0: 103, yH: 322, yP: 420, yM1: 820, yB: 880, yBody: 951, y1: 993, px0: 664, px1: 786 },
-    friends: { src: 'assets/ui/friends/kaverilista.png', k: 0.22, btn: () => (fw.from === 'add' ? addBtn : listBtn),
+    friends: { src: 'assets/ui/friends/kaverilista2.png', k: 0.22, btn: () => (fw.from === 'add' ? addBtn : listBtn),
       x0: 81, xL: 400, xM0: 420, xM1: 640, x1: 1368, xRh: 1328, xRb: 1320,
-      y0: 105, yH: 313, yP: 318, yM1: 328, yB: 880, yBody: 941, y1: 982, px0: 640, px1: 810 } };
+      y0: 104, yH: 312, yP: 318, yM1: 328, yB: 892, yBody: 944, y1: 987, px0: 640, px1: 810 } };
   const frImg = {};
   const imgLoad = src => frImg[src] || (frImg[src] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }));
   // Ikkunan kehys piirretään kuvasta sellaisenaan: kulmat ja kuvake ennallaan, keskiosat venyvät, kärki napin kohdalle,

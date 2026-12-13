@@ -31,7 +31,7 @@ async def main():
             ok(await A.evaluate("document.body.classList.contains('fwopen')"), 'pyyntöponnahdus ei peitä ikkunaa')
             ok(f'Cecil{T}' in await A.inner_text('#friendPop .flist2'), 'saapunut pyyntö näkyy Kaverit-välilehden alussa')
             await A.wait_for_function("document.getElementById('friendPop').style.backgroundImage.startsWith('url(\"data:') || document.getElementById('friendPop').style.backgroundImage.startsWith('url(data:')", timeout=5000); ok(True, 'kehys piirretty kuvasta')
-            ok(await A.evaluate("['tab_on','row','search','chat','more','dot','avatar'].every(n=>getComputedStyle(document.getElementById('friendPop')).getPropertyValue('--fw-'+n).includes('data:image'))"), 'osat luettu osat-kuvasta')
+            ok(await A.evaluate("['tab_on','tab_off','row','search','chat','more'].every(n=>getComputedStyle(document.getElementById('friendPop')).getPropertyValue('--fw-'+n).includes('data:image'))"), 'osat luettu osat-kuvasta')
             ok(await A.evaluate("(()=>{const r=document.getElementById('friendPop').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0})()"), 'mahtuu puhelimeen')
             ok(f'Bruno{T}' in await A.inner_text('#friendPop .flist2') and 'Paikalla' in await A.inner_text('#friendPop .flist2') and 'Samassa' not in await A.inner_text('#friendPop .flist2'), 'kaveri ja tila (ei samassa huoneessa -tekstiä)')
             ok(await A.evaluate("!!document.querySelector('#friendPop .ft[data-t=req] .nb')"), 'pyynnöissä numero')
