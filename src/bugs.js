@@ -60,25 +60,33 @@
   /* ---------- Yhteys ja nopeus ---------- */
   const NETW = { longMs: 15000, maxMs: 6 * 60000, burst: 3, burstMs: 10 * 60000, slowMs: 2000, fps: 12, fpsWindows: 3 };
   const why = (code, reason) => code === 4900 || reason === 'no_reply' ? 'palvelin ei vastannut' : code === 1006 ? 'yhteys katkesi yllättäen' : code === 1011 ? 'palvelimen virhe' : code === 1000 || code === 1001 ? 'yhteys suljettiin' : 'koodi ' + code;
-  let drop = null, lastRestart = 0, drops = [], rtts = [];
-  const quiet = () => document.visibilityState !== 'visible' || navigator.onLine === false || Date.now() - lastRestart < 3 * 60000;
-  document.addEventListener('visibilitychange', () => { if (drop && document.visibilityState !== 'visible') drop.skip = true; });
+  let drop = null, lastRestart = 0, drops = [], rtts = [], serverVer = '', hiddenAt = 0, shownAt = 0;
+  // Ei kirjata: sivu taustalla nyt tai äskettäin (iOS/Android katkaisee taustalla olevan yhteyden ja ilmoittaa siitä vasta,
+  // kun sivu palaa näkyviin), laitteen netti poissa, palvelimen uudelleenkäynnistys tai uusi versio (Fly-julkaisu).
+  const quiet = () => { const now = Date.now(); return document.visibilityState !== 'visible' || now - hiddenAt < 30000 || now - shownAt < 5000 || navigator.onLine === false || now - lastRestart < 3 * 60000; };
+  document.addEventListener('visibilitychange', () => { const now = Date.now(); if (document.visibilityState !== 'visible') { hiddenAt = now; if (drop) drop.skip = true; } else { shownAt = now; hiddenAt = now; } });
+  addEventListener('pagehide', () => { hiddenAt = Date.now(); if (drop) drop.skip = true; });
   addEventListener('offline', () => { if (drop) drop.skip = true; });
   function netPacket(pk) {
     if (pk.h === 'restart' || pk.h === 'restart_soon') { lastRestart = Date.now(); return; }
+    if (pk.h === 'welcome') {   // palvelimen versio vaihtui katkon aikana = julkaisu, ei vika
+      const v = String(pk.ver || ''); if (serverVer && v && v !== serverVer) { lastRestart = Date.now(); drops = []; if (drop) drop.skip = true; } if (v) serverVer = v; return;
+    }
     if (pk.h === '_closed') {
-      const live = ISO.online && ISO.online.active, normal = [4002, 4003, 4004].includes(pk.code) || pk.reason === 'logged_out' || /somewhere else/i.test(pk.reason || '');
+      const live = ISO.online && ISO.online.active, normal = [4002, 4003, 4004, 1012].includes(pk.code) || pk.reason === 'logged_out' || pk.reason === 'restart' || /somewhere else/i.test(pk.reason || '');
       if (drop) { drop.tries++; return; }
-      if (!live || normal) return;
+      if (!live) return;
+      if (normal) { if (pk.code === 1012 || pk.reason === 'restart') lastRestart = Date.now(); return; }
       drop = { at: Date.now(), code: pk.code, reason: pk.reason || '', tries: 0, skip: quiet() };
-      if (!drop.skip) {
-        const now = Date.now(); drops = drops.filter(t => now - t < NETW.burstMs); drops.push(now);
-        if (drops.length >= NETW.burst) report('net', 'Yhteys katkeilee toistuvasti', `${drops.length} katkoa ${Math.round(NETW.burstMs / 60000)} minuutissa, viimeisin: ${why(pk.code, pk.reason)}`);
-      }
       return;
     }
     if (pk.h === 'auth_ok' && drop) {
+      // arvio vasta kun yhteys palasi: silloin tiedetään, oliko kyse julkaisusta tai taustalla olosta
       const d = drop, ms = Date.now() - d.at; drop = null;
+      if (!d.skip && !quiet()) {
+        const now = Date.now(); drops = drops.filter(t => now - t < NETW.burstMs); drops.push(d.at);
+        if (drops.length >= NETW.burst) { report('net', 'Yhteys katkeilee toistuvasti', `${drops.length} katkoa ${Math.round(NETW.burstMs / 60000)} minuutissa, viimeisin: ${why(d.code, d.reason)}`); drops = []; }
+      }
       if (!d.skip && !quiet() && ms >= NETW.longMs && ms <= NETW.maxMs) report('net', `Pitkä yhteyskatko (${why(d.code, d.reason)})`, `kesto ${Math.round(ms / 1000)} s, uusia yrityksiä ${d.tries + 1}, koodi ${d.code}${d.reason ? ' ' + clip(d.reason, 40) : ''}`);
       return;
     }

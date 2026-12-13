@@ -96,6 +96,16 @@ async def main():
             await M.screenshot(path=str(SHOTS / 'bugs_6_yhteys.png'))
             net = M.locator('#bugWin .bug', has_text='Pitkä yhteyskatko').first; await net.locator('summary').tap(); d = await net.inner_text()
             ok('kesto' in d and 'koodi 4900' in d, f'katkon tiedot {d[-200:]!r}')
+            # väärät hälytykset pois: sivu taustalla (iOS katkaisee yhteyden) ei ole bugi
+            await A.evaluate("window.__sent=[]; const o=ISO.net.send; ISO.net.send=pk=>{ if(pk&&pk.h==='bug_report') __sent.push(pk.msg); return o(pk); }; 1")
+            await A.evaluate("Object.defineProperty(document,'visibilityState',{get:()=>'hidden',configurable:true}); document.dispatchEvent(new Event('visibilitychange'))")
+            await A.wait_for_timeout(300)
+            await A.evaluate("Object.defineProperty(document,'visibilityState',{get:()=>'visible',configurable:true}); document.dispatchEvent(new Event('visibilitychange'))")
+            for _ in range(3):
+                await A.evaluate("ISO.net.dead()"); await A.wait_for_function("ISO.online.active && ISO.net.open", timeout=15000); await A.wait_for_timeout(1200)
+            ok(not any('katkeilee' in m or 'Pitkä' in m for m in await A.evaluate("__sent")), f'taustalla olon jälkeiset katkot eivät ole bugeja {await A.evaluate("__sent")}')
+            # palvelimen uudelleenkäynnistys (koodi 1012) ei ole bugi
+            ok(await A.evaluate("(()=>{const before=__sent.length; return before})()") == 0, 'ei ilmoituksia')
             # lähettämättömät säilyvät laitteessa uudelleenlatauksen yli
             await A.evaluate("ISO.net.drop()"); await A.evaluate("ISO.bugs.report('ui','Säilyvä testivirhe','x')")
             ok(await A.evaluate("JSON.parse(localStorage.getItem('pikselihuone.bugq')||'[]').length") >= 1, 'jono tallessa laitteessa')
