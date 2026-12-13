@@ -90,13 +90,7 @@
     .fpop.nf .news+.news{border-top:1px solid #2c3a58;padding-top:10px}
     .fpop.kf{width:min(390px,calc(100% - 12px));padding:51px 13px 25px 13px}
     .fpop.kf h3{left:64px;height:45px;font-size:20px}
-    .fpop.kf .ftabs{display:grid;grid-template-columns:0.92fr 1.18fr 1.04fr;gap:4px;margin:2px 2px 6px}
     body.fwopen #friendReq{display:none!important}
-    .fpop.kf .ft{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;height:34px;padding:0;box-sizing:border-box;background:none;border-style:solid;border-width:9px 6px;border-image:var(--fw-tab_off) 30 fill / 9px 6px stretch;color:#e8f0fb;font:700 11px 'Ubuntu',system-ui,sans-serif;letter-spacing:-.1px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-    .fpop.kf .ft>*{margin:-9px 0}.fpop.kf .ft span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .fpop.kf .ft.on{border-image-source:var(--fw-tab_on)}.fpop.kf .ft:active{transform:translateY(1px)}
-    .fpop.kf .ft svg{flex:none;width:16px;height:13px}.fpop.kf .ft .gi{flex:none;width:19px;height:15px;object-fit:contain}
-    @media (min-width:430px){.fpop.kf .ft{font-size:12px;gap:5px}}
     .fpop.kf .nb{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#e0423b;color:#fff;font:700 10px/16px 'Ubuntu',sans-serif;text-align:center;margin:0}
     .fpop.kf .fsearch{display:flex;align-items:center;gap:6px;height:32px;margin:0 2px 6px;box-sizing:border-box;border-style:solid;border-width:16px 12px 16px 40px;border-image:var(--fw-search) 37 32 37 100 fill / 16px 12px 16px 40px stretch}
     .fpop.kf .fsearch.add,.fpop.kf .fsearch.dmf{border-left-width:12px;border-image-width:16px 12px 16px 12px;border-image-slice:36 30 36 30 fill;border-image-source:var(--fw-row)}
@@ -126,7 +120,6 @@
     .fpop.kf .fmenu .danger{background:linear-gradient(#8a3440,#6e2731);border-color:#c25a66}
     .fpop.kf .st{padding:14px 6px;text-align:center;color:#a9b9d0}
     .fpop.kf .sec{margin:8px 4px 4px}
-    .fpop.kf.dmv .ftabs{display:none}
     .fpop.kf .dmhead{position:relative}.fpop.kf .dmhead .fr2{padding-left:30px}
     .fpop.kf .dmhead .back{position:absolute;left:8px;top:8px;width:24px;height:28px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}.fpop.kf .dmhead .back svg{width:11px;height:15px}
     .fpop.kf .dmlog{height:min(38vh,260px);display:flex;flex-direction:column;gap:5px;padding:4px 4px 6px}
@@ -291,20 +284,15 @@
     try { localStorage.setItem(RKEY(), JSON.stringify(list)); } catch (e) { /* - */ }
     if (popFor === 'friends' && fw.tab === 'recent' && !fw.dm) fillFriends();
   }
-  setInterval(noteRecent, 5000);
   const skinOf = id => { const a = ISO.online.byId.get(id); return a && a.skin; };
   const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? ISO.t('fw_now') : m < 60 ? ISO.t('fw_min', { n: m }) : m < 1440 ? ISO.t('fw_h', { n: Math.round(m / 60) }) : ISO.t('fw_d', { n: Math.round(m / 1440) }); };
   function head(skin) { const d = ISO.chat.headData(skin || 'neulepaita'); return d ? `<img class="hd" src="${d.url}" alt="">` : ''; }
 
   function openFriends(tab, from) {
-    fw.from = from || fw.from; if (tab) fw.tab = tab; fw.dm = null; fw.menu = null;
+    fw.from = from || fw.from; fw.tab = tab || (fw.from === 'add' ? 'req' : 'friends'); if (from) fw.q = ''; fw.dm = null; fw.menu = null;
     const n = friendsSorted().length, ins = [...ISO.social.friends.values()].filter(s => s === 'in').length;
-    show('friends', fw.from === 'add' ? addBtn : listBtn, `<h3>${esc(ISO.t('fb_count', { n }))}</h3><div class="ftabs" role="tablist">` +
-      `<button type="button" class="sp ft" data-t="friends" role="tab"><img class="gi" alt="" aria-hidden="true"><span>${esc(ISO.t('fb_count', { n }))}</span></button>` +
-      `<button type="button" class="sp ft" data-t="req" role="tab">${SVG.add}<span>${esc(ISO.t('fb_requests'))}</span>${ins ? `<b class="nb">${ins > 9 ? '9+' : ins}</b>` : ''}</button>` +
-      `<button type="button" class="sp ft" data-t="recent" role="tab">${SVG.recent}<span>${esc(ISO.t('fw_recent'))}</span></button></div><div class="fbody"></div>`);
-    uiLoad().then(u => { const gi = pop.querySelector('.gi'); if (u && gi) gi.src = u.group; });
-    for (const b of pop.querySelectorAll('.ft')) b.onclick = () => { fw.tab = b.dataset.t; fw.menu = null; fw.q = ''; fillFriends(true); };
+    // ei välilehtiä: kaverilistanappi = kaverit (saapuneet pyynnöt ylimpänä), kaveripyyntönappi = pyynnöt + lisäys nimellä
+    show('friends', fw.from === 'add' ? addBtn : listBtn, `<h3>${esc(ISO.t(fw.tab === 'req' ? 'fb_requests' : 'fb_count', { n }))}</h3><div class="fbody"></div>`);
     fillFriends(true);
   }
   function redoFrame() { if (popFor === 'friends') { place(fw.from === 'add' ? addBtn : listBtn); frame('friends'); } }
@@ -312,7 +300,6 @@
   function fillFriends(full) {
     if (popFor !== 'friends') return;
     document.body.classList.add('fwopen');   // pyynnöt näkyvät ikkunassa: ei päällekkäistä ponnahdusta ikkunan päällä
-    for (const b of pop.querySelectorAll('.ft')) { const on = b.dataset.t === fw.tab && !fw.dm; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }
     const body = pop.querySelector('.fbody'); if (!body) return;
     pop.classList.toggle('dmv', !!fw.dm);
     if (fw.dm) { fillDm(body, full); return; }
@@ -572,8 +559,7 @@
     const on = !!(ISO.online && ISO.online.active);
     if (bar.hidden === on) { bar.hidden = !on; if (!on) closePop(); layout(); if (on && !news) loadNews(); }
     if (on) { render(); if (popFor === 'friends') { const n = friendsSorted().length, ins = [...ISO.social.friends.values()].filter(x => x === 'in').length;
-      pop.querySelector('h3').textContent = ISO.t('fb_count', { n }); const t0 = pop.querySelector('.ft[data-t=friends] span'); if (t0) t0.textContent = ISO.t('fb_count', { n });
-      const rq = pop.querySelector('.ft[data-t=req]'); if (rq) { let b = rq.querySelector('.nb'); if (ins && !b) { b = document.createElement('b'); b.className = 'nb'; rq.appendChild(b); } if (b) { if (ins) b.textContent = ins > 9 ? '9+' : ins; else b.remove(); } }
+      pop.querySelector('h3').textContent = ISO.t(fw.tab === 'req' && !fw.dm ? 'fb_requests' : 'fb_count', { n });
       if (fw.dm) fillFriends(); else fillList(pop.querySelector('.flist2')); } }
   }
   texts(); ISO.onLang(() => { texts(); render(); if (popFor === 'friends') { const d = fw.dm; openFriends(); if (d) openDm(d); } else if (popFor === 'gear') openGear(); else if (popFor === 'news') openNews(); });
