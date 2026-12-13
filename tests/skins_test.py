@@ -53,11 +53,25 @@ async def main():
             px = await A.evaluate("(()=>{const c=document.querySelector('#wardrobe .stage canvas'),g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]&&Math.abs(d[i]-160)<14&&Math.abs(d[i+1]-98)<14&&Math.abs(d[i+2]-62)<14)n++;return n})()")
             ok(px > 100, f'esikatselussa valittu ihonväri ({px} pikseliä)')
             await A.screenshot(path=str(SH / 'wd_2_oma.png'))
-            await A.tap('#wardrobe .tabs button[data-t=top]'); await A.wait_for_timeout(200)
-            ok('kun vaatekuvat lisätään' in await A.inner_text('#wardrobe .left'), 'vaatevälilehdellä tulossa-teksti')
-            await A.screenshot(path=str(SH / 'wd_3_paidat.png'))
+            # vaatteet: jokaiselta välilehdeltä yksi
+            for t, ids in [('hair', ['sotkuinen_tukka', 'valkoiset_aurinkolasit']), ('top', ['valkoinen_toppatakki']), ('bottom', ['valkoiset_cargohousut']), ('shoes', ['valkoiset_tennarit'])]:
+                await A.tap(f'#wardrobe .tabs button[data-t={t}]'); await A.wait_for_timeout(200)
+                for i in ids: await A.tap(f'#wardrobe .it.cl[data-id={i}]'); await A.wait_for_timeout(250)
+                if t == 'hair': await A.wait_for_timeout(600); await A.screenshot(path=str(SH / 'wd_3_hiukset.png'))
+            want = 'pd:5.hair=sotkuinen_tukka.head=valkoiset_aurinkolasit.top=valkoinen_toppatakki.bottom=valkoiset_cargohousut.shoes=valkoiset_tennarit'
+            await A.wait_for_timeout(1200); await A.screenshot(path=str(SH / 'wd_5_puettu.png'))
             await A.tap('#wardrobe .save'); await A.wait_for_timeout(900)
-            await B.wait_for_function(f"ISO.online.byId.get({me}).skin==='pd:5'", timeout=5000); ok(True, 'oma hahmo näkyy muille')
+            await B.wait_for_function(f"ISO.online.byId.get({me}).skin==='{want}'", timeout=5000); ok(True, 'puettu hahmo näkyy muille')
+            # kerrokset pikselilleen: pohja + vaatteet järjestyksessä 1–5 (ihonväri 2 = pohjan oma)
+            r = await A.evaluate('''(async()=>{ const id=ISO.lookSkin('pd:2.hair=sotkuinen_tukka.head=valkoiset_aurinkolasit.top=valkoinen_toppatakki.bottom=valkoiset_cargohousut.shoes=valkoiset_tennarit');
+              await ISO.preloadSkin(id); const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s;}); let bad=0;
+              for (let d=0; d<8; d++) { const f=ISO.skinFrame(id,'idle',d); const c=document.createElement('canvas'); c.width=120;c.height=120; const g=c.getContext('2d');
+                g.drawImage(await ld('assets/skins/pohja/idle_'+d+'.png'),0,0);
+                for (const p of ['bottom/valkoiset_cargohousut','shoes/valkoiset_tennarit','top/valkoinen_toppatakki','head/valkoiset_aurinkolasit','hair/sotkuinen_tukka']) g.drawImage(await ld('assets/clothes/'+p+'/idle_'+d+'.png'),0,0);
+                const e=document.createElement('canvas'); e.width=120;e.height=120; const h=e.getContext('2d'); h.drawImage(f.img,0,0);
+                const a=g.getImageData(0,0,120,120).data, b=h.getImageData(0,0,120,120).data; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) { bad++; break; } }
+              return bad; })()''')
+            ok(r == 0, f'puettu hahmo = pohja + vaatekerrokset pikselilleen kaikissa suunnissa ({r} eroavaa suuntaa)')
             await A.tap('#wardrobe .x'); ok(await A.is_hidden('#wardrobe'), 'vaatekaappi sulkeutuu')
             await A.wait_for_timeout(600); await A.screenshot(path=str(SH / 'wd_4_huone.png'))
             # muiden profiilissa ei vaatekaappia

@@ -1,0 +1,9 @@
+{
+ "id": "valkoiset_tennarit",
+ "slot": "shoes",
+ "source": "PixelLab Idle_4.zip layers/layers/shoes/2_white_sneakers",
+ "name": {
+  "fi": "Valkoiset tennarit",
+  "en": "White sneakers"
+ }
+}

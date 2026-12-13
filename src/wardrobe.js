@@ -5,35 +5,41 @@
  * - Ulkonäkö on merkkijono: valmis asu ('neulepaita' …) tai 'pd:<ihonväri>[.<paikka>=<vaate>…]' (esim. 'pd:2.top=huppari').
  *   Palvelin tarkistaa saman muodon ja vaatelistan (emu src/rooms/pixel.ts).
  * - Vaatteet lisätään listaan ISO.PD.items, kun niiden kuvat (erilliset kerrokset samalle pohjahahmolle, 8 suuntaa) ovat pelissä:
- *   { id, slot: 'hair'|'top'|'bottom'|'shoes', name: { fi, en }, base: 'assets/clothes/<slot>/<id>/' } -> idle_<0–7>.png (120 × 120). */
+ *   { id, slot: 'hair'|'head'|'top'|'bottom'|'shoes', name: { fi, en }, base: 'assets/clothes/<slot>/<id>/' } -> idle_<0–7>.png (120 × 120). */
 (function (ISO) {
   'use strict';
-  const SLOTS = ['hair', 'top', 'bottom', 'shoes'];
-  const ORDER = ['bottom', 'shoes', 'top', 'hair'];          // piirtojärjestys pohjan päälle
+  const SLOTS = ['hair', 'head', 'top', 'bottom', 'shoes'];
+  const ORDER = ['bottom', 'shoes', 'top', 'head', 'hair'];   // piirtojärjestys pohjan päälle (PixelLabin kerrosnumerot 1–5)
   ISO.PD = {
     base: 'pohja',
     // ihonvärit vaaleasta tummaan; 2 = pohjahahmon oma sävy
     tones: [[252, 214, 180], [246, 194, 152], [237, 164, 115], [222, 146, 98], [196, 124, 80], [160, 98, 62], [122, 72, 46], [92, 56, 38]],
     defaultTone: 2,
-    items: []
+    items: [   // PixelLab Idle_4.zip, layers/layers/… sellaisinaan (assets/clothes/<paikka>/<id>/idle_0–7.png)
+      { id: 'sotkuinen_tukka', slot: 'hair', name: { fi: 'Sotkuinen tukka', en: 'Messy hair' }, base: 'assets/clothes/hair/sotkuinen_tukka/' },
+      { id: 'valkoiset_aurinkolasit', slot: 'head', name: { fi: 'Valkoiset aurinkolasit', en: 'White sunglasses' }, base: 'assets/clothes/head/valkoiset_aurinkolasit/' },
+      { id: 'valkoinen_toppatakki', slot: 'top', name: { fi: 'Valkoinen toppatakki', en: 'White puffer jacket' }, base: 'assets/clothes/top/valkoinen_toppatakki/' },
+      { id: 'valkoiset_cargohousut', slot: 'bottom', name: { fi: 'Valkoiset cargohousut', en: 'White cargo pants' }, base: 'assets/clothes/bottom/valkoiset_cargohousut/' },
+      { id: 'valkoiset_tennarit', slot: 'shoes', name: { fi: 'Valkoiset tennarit', en: 'White sneakers' }, base: 'assets/clothes/shoes/valkoiset_tennarit/' }
+    ]
   };
   Object.assign(ISO.T.fi, { wd_title: 'Vaatekaappi', wd_open: 'Vaatekaappi', wd_save: 'Tallenna muutokset', wd_saved: 'Ulkonäkö tallennettu', wd_close: 'Sulje vaatekaappi',
     wd_t_body: 'Hahmo', wd_t_hair: 'Hiukset ja päähineet', wd_t_top: 'Paidat ja takit', wd_t_bottom: 'Housut ja hameet', wd_t_shoes: 'Kengät',
     wd_ready: 'Valmiit asut', wd_own: 'Oma hahmo', wd_tone: 'Ihonväri', wd_tone_only: 'Ihonväri koskee omaa hahmoa.', wd_none: 'Ei mitään',
     wd_coming: 'Tänne tulevat {what}, kun vaatekuvat lisätään peliin.', wd_rot_l: 'Käännä vasemmalle', wd_rot_r: 'Käännä oikealle',
-    wd_no_walk: 'Omalla hahmolla ei vielä ole kävely- ja puheanimaatiota.', skin_pd: 'Oma hahmo' });
+    wd_no_walk: 'Omalla hahmolla ei vielä ole kävely- ja puheanimaatiota.', skin_pd: 'Oma hahmo', wd_s_hair: 'Hiukset', wd_s_head: 'Päähineet ja lasit' });
   Object.assign(ISO.T.en, { wd_title: 'Wardrobe', wd_open: 'Wardrobe', wd_save: 'Save changes', wd_saved: 'Look saved', wd_close: 'Close wardrobe',
     wd_t_body: 'Character', wd_t_hair: 'Hair and hats', wd_t_top: 'Shirts and jackets', wd_t_bottom: 'Trousers and skirts', wd_t_shoes: 'Shoes',
     wd_ready: 'Ready outfits', wd_own: 'Own character', wd_tone: 'Skin tone', wd_tone_only: 'Skin tone applies to your own character.', wd_none: 'Nothing',
     wd_coming: '{what} will appear here once the clothing images are added.', wd_rot_l: 'Turn left', wd_rot_r: 'Turn right',
-    wd_no_walk: 'Your own character has no walking or talking animation yet.', skin_pd: 'Own character' });
+    wd_no_walk: 'Your own character has no walking or talking animation yet.', skin_pd: 'Own character', wd_s_hair: 'Hair', wd_s_head: 'Hats and glasses' });
 
   // ---- ulkonäkö-merkkijono ----
   const itemOf = id => ISO.PD.items.find(i => i.id === id);
   function parse(look) {
     const m = /^pd:([0-9])((?:\.[a-z]+=[a-z0-9_]{1,24})*)$/.exec(String(look || '')); if (!m) return null;
     const tone = +m[1]; if (tone >= ISO.PD.tones.length) return null;
-    const out = { tone, hair: null, top: null, bottom: null, shoes: null };
+    const out = { tone, hair: null, head: null, top: null, bottom: null, shoes: null };
     for (const part of m[2].split('.').slice(1)) { const [slot, id] = part.split('='); const it = itemOf(id); if (!SLOTS.includes(slot) || !it || it.slot !== slot || out[slot]) return null; out[slot] = id; }
     return out;
   }
@@ -91,7 +97,11 @@
     #wardrobe .lbl{color:#a9b6ca;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:10px 0 6px}.wardrobe-first{margin-top:0}
     #wardrobe .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
     #wardrobe .it{position:relative;height:64px;padding:0;border-radius:8px;border:1px solid #2f3a52;background:#1b2232;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-    #wardrobe .it img{height:60px;image-rendering:pixelated;pointer-events:none}
+    #wardrobe .it img{max-height:40px;max-width:48px;margin:auto 0;image-rendering:pixelated;pointer-events:none}
+    #wardrobe .it.cl{height:74px;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 2px 2px}
+    #wardrobe .it.cl span{position:static;margin-top:2px}
+    #wardrobe .it.ready img{max-height:60px;max-width:none;margin-bottom:0;height:60px}
+    #wardrobe .it.own img{height:60px;max-height:none;margin-bottom:0}
     #wardrobe .it span{position:absolute;left:2px;right:2px;bottom:2px;font-size:10px;line-height:1.1;text-align:center;color:#dfe5ee;text-shadow:0 1px 0 #000;pointer-events:none}
     #wardrobe .it.on{border-color:#7fe0ff;box-shadow:0 0 0 2px #36aed2 inset;background:#203252}
     #wardrobe .it.none{align-items:center;color:#a9b6ca;font-size:12px}
@@ -141,6 +151,16 @@
       go();
     }));
   }
+  const itemThumbs = {};
+  function itemThumb(it) {
+    if (!it) return Promise.resolve(null);
+    return itemThumbs[it.id] || (itemThumbs[it.id] = load(it.base + 'idle_3.png').then(im => {
+      if (!im) return null; const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data; let t = c.height, b = 0, l = c.width, r = 0;
+      for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { t = Math.min(t, y); b = Math.max(b, y); l = Math.min(l, x); r = Math.max(r, x); }
+      if (r < l) return null; const o = document.createElement('canvas'); o.width = r - l + 1; o.height = b - t + 1; o.getContext('2d').drawImage(c, l, t, o.width, o.height, 0, 0, o.width, o.height); return o.toDataURL();
+    }));
+  }
   const curLook = () => (look && look.ready) || (look && format(look.pd));
   function draw() {
     for (const b of $('.tabs').children) { const on = b.dataset.t === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.setAttribute('aria-label', ISO.t('wd_t_' + b.dataset.t)); b.title = ISO.t('wd_t_' + b.dataset.t); }
@@ -153,17 +173,23 @@
         ISO.PD.tones.map((c, i) => `<button type="button" class="tone${!look.ready && look.pd.tone === i ? ' on' : ''}" data-i="${i}" style="background:rgb(${c})" aria-label="${esc(ISO.t('wd_tone'))} ${i + 1}"${look.ready ? ' disabled' : ''}></button>`).join('') + '</div>' +
         `<div class="note">${esc(look.ready ? ISO.t('wd_tone_only') : ISO.t('wd_no_walk'))}</div>`;
     } else {
-      const items = ISO.PD.items.filter(i => i.slot === tab);
-      h += `<div class="grid"><button type="button" class="it none${!look.ready && !look.pd[tab] ? ' on' : ''}" data-id="">${esc(ISO.t('wd_none'))}</button>` +
-        items.map(i => `<button type="button" class="it cl${!look.ready && look.pd[tab] === i.id ? ' on' : ''}" data-id="${i.id}"><img alt=""><span>${esc((i.name && (i.name[ISO.LANG] || i.name.fi)) || i.id)}</span></button>`).join('') + '</div>' +
-        (items.length ? '' : `<div class="note">${esc(ISO.t('wd_coming', { what: ISO.t('wd_t_' + tab).toLowerCase() }))}</div>`);
+      const slots = tab === 'hair' ? ['hair', 'head'] : [tab];
+      for (const slot of slots) {
+        const items = ISO.PD.items.filter(i => i.slot === slot);
+        if (slots.length > 1) h += `<div class="lbl"${slot === slots[0] ? ' style="margin-top:0"' : ''}>${esc(ISO.t('wd_s_' + slot))}</div>`;
+        h += `<div class="grid"><button type="button" class="it none${!look.ready && !look.pd[slot] ? ' on' : ''}" data-slot="${slot}" data-id="">${esc(ISO.t('wd_none'))}</button>` +
+          items.map(i => `<button type="button" class="it cl${!look.ready && look.pd[slot] === i.id ? ' on' : ''}" data-slot="${slot}" data-id="${i.id}"><img alt=""><span>${esc((i.name && (i.name[ISO.LANG] || i.name.fi)) || i.id)}</span></button>`).join('') + '</div>' +
+          (items.length ? '' : `<div class="note">${esc(ISO.t('wd_coming', { what: ISO.t(slots.length > 1 ? 'wd_s_' + slot : 'wd_t_' + tab).toLowerCase() }))}</div>`);
+      }
     }
     L.innerHTML = h;
     for (const b of L.querySelectorAll('.it.ready')) { thumb(b.dataset.id).then(u => { const i = b.querySelector('img'); if (i) i.src = u; }); b.onclick = () => { look.ready = b.dataset.id; changed(); }; }
     const own = L.querySelector('.it.own'); if (own) { thumb(ISO.lookSkin(format(look.pd))).then(u => { const i = own.querySelector('img'); if (i) i.src = u; }); own.onclick = () => { look.ready = null; changed(); }; }
     for (const b of L.querySelectorAll('.tone')) b.onclick = () => { look.pd.tone = +b.dataset.i; look.ready = null; changed(); };
-    for (const b of L.querySelectorAll('.it.none,.it.cl')) { if (b.classList.contains('cl')) thumb(ISO.lookSkin(format({ ...look.pd, [tab]: b.dataset.id }))).then(u => { const i = b.querySelector('img'); if (i) i.src = u; });
-      b.onclick = () => { look.pd[tab] = b.dataset.id || null; look.ready = null; changed(); }; }
+    // vaatteen pikkukuva: vain vaate itse (alkuperäinen kerroskuva suunnassa 3)
+    for (const b of L.querySelectorAll('.it.none,.it.cl')) { const slot = b.dataset.slot;
+      if (b.classList.contains('cl')) { const it = itemOf(b.dataset.id); itemThumb(it).then(u => { const i = b.querySelector('img'); if (i && u) i.src = u; }); }
+      b.onclick = () => { look.pd[slot] = b.dataset.id || null; look.ready = null; changed(); }; }
     for (const b of L.querySelectorAll('button')) if (!b.classList.contains('pbtn')) b.addEventListener('pointerdown', () => {});
     preview();
     $('.who').textContent = look.ready ? ISO.skinName(look.ready) : ISO.t('wd_own');
@@ -186,7 +212,7 @@
   function open(a) {
     actor = a || ISO.app.renderer.actors[0]; if (!actor) return;
     saved = actor.skin; const pd = parse(actor.skin);
-    look = { ready: pd ? null : actor.skin, pd: pd ? { ...pd } : { tone: ISO.PD.defaultTone, hair: null, top: null, bottom: null, shoes: null } };
+    look = { ready: pd ? null : actor.skin, pd: pd ? { ...pd } : { tone: ISO.PD.defaultTone, hair: null, head: null, top: null, bottom: null, shoes: null } };
     tab = 'body'; dir = 2; texts(); box.hidden = false; draw();
     for (const b of box.querySelectorAll('.pbtn')) if (!b.dataset.pr && ISO.pressable) { b.dataset.pr = 1; ISO.pressable(b); }
   }
