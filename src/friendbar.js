@@ -98,25 +98,27 @@
     .fpop.kf .ft svg{flex:none;width:16px;height:13px}.fpop.kf .ft .gi{flex:none;width:19px;height:15px;object-fit:contain}
     @media (min-width:430px){.fpop.kf .ft{font-size:12px;gap:5px}}
     .fpop.kf .nb{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#e0423b;color:#fff;font:700 10px/16px 'Ubuntu',sans-serif;text-align:center;margin:0}
-    .fpop.kf .fsearch{display:flex;align-items:center;gap:6px;height:32px;margin:0 2px 6px;box-sizing:border-box;border-style:solid;border-width:16px 12px 16px 40px;border-image:var(--fw-search) 34 31 34 101 fill / 16px 12px 16px 40px stretch}
-    .fpop.kf .fsearch.add,.fpop.kf .fsearch.dmf{border-left-width:12px;border-image-width:16px 12px 16px 12px;border-image-slice:34 31 34 31 fill;border-image-source:var(--fw-row)}
+    .fpop.kf .fsearch{display:flex;align-items:center;gap:6px;height:32px;margin:0 2px 6px;box-sizing:border-box;border-style:solid;border-width:16px 12px 16px 40px;border-image:var(--fw-search) 37 32 37 100 fill / 16px 12px 16px 40px stretch}
+    .fpop.kf .fsearch.add,.fpop.kf .fsearch.dmf{border-left-width:12px;border-image-width:16px 12px 16px 12px;border-image-slice:37 30 37 30 fill;border-image-source:var(--fw-row)}
     .fpop.kf .fsearch input{flex:1;min-width:0;height:28px;margin:-14px 0;padding:0 4px;border:0;background:transparent;color:#eef4ff;font:15px 'Ubuntu',system-ui,sans-serif;outline:none;-webkit-appearance:none;appearance:none}
     .fpop.kf .fsearch input::placeholder{color:#8fa6c8}.fpop.kf .fsearch input::-webkit-search-cancel-button{display:none}
-    .fpop.kf .fsearch .fadd{flex:none;margin:-14px -8px -14px 0;height:26px;padding:0 10px;border:0;background:none;border-style:solid;border-width:6px;border-image:var(--fw-chat) 22 fill / 6px stretch;color:#fff;font:700 12px 'Ubuntu',sans-serif;cursor:pointer}
+    .fpop.kf .fsearch .fadd{flex:none;margin:-14px -8px -14px 0;height:26px;padding:0 10px;border:0;background:none;border-style:solid;border-width:6px;border-image:var(--fw-tab_on) 30 fill / 6px stretch;color:#fff;font:700 12px 'Ubuntu',sans-serif;cursor:pointer}
     .fpop.kf .fadd>*,.fpop.kf .fadd{line-height:14px}
     .fpop.kf .scroll{max-height:min(48vh,330px);margin:0;padding:0 2px 2px;overflow-y:auto;overscroll-behavior:contain}
-    .fpop.kf .fr2{display:flex;align-items:center;gap:6px;height:44px;margin:0 0 4px;box-sizing:border-box;border-style:solid;border-width:20px 10px;border-image:var(--fw-row) 41 30 fill / 20px 10px stretch}
+    .fpop.kf .fr2{display:flex;align-items:center;gap:6px;height:44px;margin:0 0 4px;box-sizing:border-box;border-style:solid;border-width:20px 10px;border-image:var(--fw-row) 37 30 fill / 20px 10px stretch}
     .fpop.kf .fr2>*{margin:-20px 0}
-    .fpop.kf .av{flex:none;width:38px;height:31px;display:flex;align-items:center;justify-content:center;background:var(--fw-avatar) 0 0/100% 100%}
+    .fpop.kf .av{flex:none;width:34px;height:31px;display:flex;align-items:center;justify-content:center;background:var(--fw-avatar) 0 0/100% 100%}
     .fpop.kf .av .hd{width:30px;height:30px;object-fit:contain;image-rendering:auto}
     .fpop.kf .dt{flex:none;width:12px;height:12px;background:var(--fw-dot) 0 0/100% 100%}
-    .fpop.kf .fr2.on .dt{filter:sepia(1) saturate(9) hue-rotate(68deg) brightness(1.05)}
+    .fpop.kf .fr2:not(.on) .dt{filter:grayscale(1) brightness(.85)}
     .fpop.kf .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font:700 15px 'Ubuntu',system-ui,sans-serif}
     .fpop.kf .sb{flex:none;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b8c7dc;font-size:12px}
-    .fpop.kf .fr2 .sp:not(.back){position:relative;flex:none;width:40px;height:31px;padding:0;border:0;display:flex;align-items:center;justify-content:center;background:var(--fw-more) 0 0/100% 100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
-    .fpop.kf .fr2 .sp.chat:not(.back),.fpop.kf .fr2 .sp.addf:not(.back),.fpop.kf .fr2 .sp.yes:not(.back){background-image:var(--fw-chat)}
+    .fpop.kf .fr2 .sp:not(.back){position:relative;flex:none;width:46px;height:30px;padding:0;border:0;display:flex;align-items:center;justify-content:center;background:var(--fw-more) 0 0/100% 100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .fpop.kf .fr2 .sp.chat:not(.back){background-image:var(--fw-chat)}.fpop.kf .fr2 .sp.addf:not(.back),.fpop.kf .fr2 .sp.yes:not(.back){background:none;border:0 solid;border-width:7px 6px;border-image:var(--fw-tab_on) 30 fill / 7px 6px stretch}
+    .fpop.kf .fr2 .sp.no:not(.back){background:none;border:0 solid;border-width:7px 6px;border-image:var(--fw-tab_off) 30 fill / 7px 6px stretch}
+    .fpop.kf .fr2 .sp.yes>*,.fpop.kf .fr2 .sp.addf>*{margin:-7px 0}
     .fpop.kf .fr2 .sp:active{transform:translateY(1px);filter:brightness(1.1)}
-    .fpop.kf .fr2 .chat svg{width:21px;height:19px}.fpop.kf .fr2 .more svg{width:18px;height:6px}.fpop.kf .fr2 .addf svg{width:21px;height:17px}
+    .fpop.kf .fr2 .addf svg{width:20px;height:16px}
     .fpop.kf .fr2 .yes,.fpop.kf .fr2 .no{width:auto;min-width:72px;padding:0 8px;color:#fff;font:700 12px 'Ubuntu',sans-serif}
     
     .fpop.kf .req{display:block;margin:0}.fpop.kf .req .sb{display:none}
@@ -244,14 +246,15 @@
   // ja yksityisviestit kaverin kanssa. Kehys: kaverit_ikkuna.png, osat: kaverit_osat.png – molemmat SELLAISENAAN,
   // selain lukee alueet (kuten kaupan spritet). ----
   const fw = { from: 'list', tab: 'friends', q: '', dm: null, menu: null, hist: new Map(), unread: new Map() };
-  const UI = { src: 'assets/ui/friends/kaverit_osat.png', rects: {
-    tab_on: [127, 270, 400, 79], tab_off: [536, 270, 388, 79], avatar: [152, 451, 91, 72], dot: [257, 468, 37, 37],
-    chat: [1112, 452, 95, 72], more: [1214, 452, 94, 72], group: [154, 136, 136, 104] },
+  const UI = { src: 'assets/ui/friends/kaverilista.png', rects: {
+    tab_on: [150, 330, 385, 81], tab_off: [544, 330, 368, 81], avatar: [161, 521, 62, 57], dot: [237, 534, 29, 30],
+    chat: [1114, 520, 92, 59], more: [1212, 520, 87, 59] },
     // rivit ja hakukenttä ilman sisältöä: vasen pää + tyhjä keskikohta + oikea pää samasta kuvasta
-    strips: { row: { y: 445, h: 82, parts: [[130, 30], [600, 60], [1290, 30]] }, search: { y: 364, h: 68, parts: [[129, 101], [600, 60], [1289, 31]] } } };
+    strips: { row: { y: 512, h: 75, parts: [[133, 30], [600, 60], [1286, 31]] }, search: { y: 422, h: 75, parts: [[136, 100], [600, 60], [1281, 32]] } },
+    group: { src: 'assets/ui/friends/kaverit_osat.png', rect: [154, 136, 136, 104] } };   // välilehden kuvake
   let uiReady = null;
   function uiLoad() {
-    return uiReady || (uiReady = imgLoad(UI.src).then(im => {
+    return uiReady || (uiReady = imgLoad(UI.src).then(async im => {
       if (!im) return null;
       const url = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); return c.toDataURL(); };
       const out = {};
@@ -260,6 +263,8 @@
         const W = st.parts.reduce((a, [, w]) => a + w, 0);
         out[n] = url(W, st.h, g => { let dx = 0; for (const [x, w] of st.parts) { g.drawImage(im, x, st.y, w, st.h, dx, 0, w, st.h); dx += w; } });
       }
+      const gi = await imgLoad(UI.group.src);
+      if (gi) { const [x, y, w, h] = UI.group.rect; out.group = url(w, h, g => g.drawImage(gi, x, y, w, h, 0, 0, w, h)); }
       return out;
     }));
   }
@@ -328,7 +333,7 @@
     fillList(body.querySelector('.flist2'));
     redoFrame();
   }
-  const stTxt = (id, on) => ISO.t(ISO.online.byId.has(id) ? 'fb_here' : on ? 'fb_online' : 'fb_offline');
+  const stTxt = (id, on) => ISO.t(on ? 'fb_online' : 'fb_offline');
   function rowHtml(id, name, skin, sub, on, acts) {
     return `<div class="fr2${on ? ' on' : ''}" data-id="${id}"><span class="av">${head(skin)}</span><span class="dt"></span><span class="nm">${esc(name)}</span><span class="sb">${esc(sub)}</span>${acts}</div>`;
   }
@@ -343,7 +348,7 @@
           `<button type="button" class="sp yes">${esc(ISO.t('fr_yes'))}</button><button type="button" class="sp no">${esc(ISO.t('fr_no'))}</button>`) + '</div>').join('');
       h = oks.map(([id, f]) => { const u = fw.unread.get(id) || 0;
         return rowHtml(id, f.name, skinOf(id), stTxt(id, f.on), f.on,
-          `<button type="button" class="sp chat" aria-label="${esc(ISO.t('fw_msg', { name: f.name }))}">${SVG.chat}${u ? `<b class="nb">${u > 9 ? '9+' : u}</b>` : ''}</button><button type="button" class="sp more" aria-label="${esc(ISO.t('fw_more'))}" aria-expanded="${fw.menu === id}">${SVG.more}</button>`) +
+          `<button type="button" class="sp chat" aria-label="${esc(ISO.t('fw_msg', { name: f.name }))}">${u ? `<b class="nb">${u > 9 ? '9+' : u}</b>` : ''}</button><button type="button" class="sp more" aria-label="${esc(ISO.t('fw_more'))}" aria-expanded="${fw.menu === id}"></button>`) +
           (fw.menu === id ? `<div class="fmenu" data-id="${id}"><button type="button" class="prof">${esc(ISO.t('fb_profile'))}</button><button type="button" class="danger del">${esc(ISO.t('fb_remove'))}</button></div>` : ''); }).join('');
       if (!friendsSorted().length) h = `<div class="st">${esc(ISO.t('fb_none'))}</div>`;
       else if (!oks.length) h = `<div class="st">${esc(ISO.t('fw_nohit'))}</div>`;
@@ -360,10 +365,10 @@
     } else {
       const rs = recentList().filter(r => !q || r.name.toLowerCase().includes(q));
       h = rs.length ? rs.map(r => { const st = ISO.social.friends.get(r.id), here = ISO.online.byId.has(r.id);
-        return rowHtml(r.id, r.name, r.skin, here ? ISO.t('fb_here') : ISO.t('fw_seen', { t: ago(r.at) }), here,
-          (st === 'ok' ? `<button type="button" class="sp chat" aria-label="${esc(ISO.t('fw_msg', { name: r.name }))}">${SVG.chat}</button>` :
+        return rowHtml(r.id, r.name, r.skin, here ? ISO.t('fb_online') : ISO.t('fw_seen', { t: ago(r.at) }), here,
+          (st === 'ok' ? `<button type="button" class="sp chat" aria-label="${esc(ISO.t('fw_msg', { name: r.name }))}"></button>` :
           st === 'out' || st === 'in' ? '' : `<button type="button" class="sp addf" aria-label="${esc(ISO.t('fb_add'))}">${SVG.add}</button>`) +
-          `<button type="button" class="sp more prof1" aria-label="${esc(ISO.t('fb_profile'))}">${SVG.more}</button>`); }).join('')
+          `<button type="button" class="sp more prof1" aria-label="${esc(ISO.t('fb_profile'))}"></button>`); }).join('')
         : `<div class="st">${esc(ISO.t(q ? 'fw_nohit' : 'fw_recent_none'))}</div>`;
     }
     box.innerHTML = h; box.scrollTop = top;
@@ -428,9 +433,9 @@
     news: { src: 'assets/ui/news/uutiset_ikkuna.png', k: 0.2, btn: () => newsBtn,
       x0: 82, xL: 400, xM0: 420, xM1: 640, x1: 1366, xRh: 1326, xRb: 1300,
       y0: 103, yH: 322, yP: 420, yM1: 820, yB: 880, yBody: 951, y1: 993, px0: 664, px1: 786 },
-    friends: { src: 'assets/ui/friends/kaverit_ikkuna.png', k: 0.22, btn: () => (fw.from === 'add' ? addBtn : listBtn),
-      x0: 80, xL: 400, xM0: 420, xM1: 640, x1: 1367, xRh: 1328, xRb: 1300,
-      y0: 106, yH: 326, yP: 420, yM1: 820, yB: 868, yBody: 944, y1: 984, px0: 650, px1: 798 } };
+    friends: { src: 'assets/ui/friends/kaverilista.png', k: 0.22, btn: () => (fw.from === 'add' ? addBtn : listBtn),
+      x0: 81, xL: 400, xM0: 420, xM1: 640, x1: 1368, xRh: 1328, xRb: 1320,
+      y0: 105, yH: 313, yP: 318, yM1: 328, yB: 880, yBody: 941, y1: 982, px0: 640, px1: 810 } };
   const frImg = {};
   const imgLoad = src => frImg[src] || (frImg[src] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }));
   // Ikkunan kehys piirretään kuvasta sellaisenaan: kulmat ja kuvake ennallaan, keskiosat venyvät, kärki napin kohdalle,
