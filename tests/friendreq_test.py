@@ -43,6 +43,7 @@ async def main():
             await A.tap('#fbar .add'); await A.wait_for_selector('#friendPop .req .yes'); await A.tap('#friendPop .req .yes')
             await A.wait_for_function(f"ISO.social.friends.get(ISO.social.request?0:[...ISO.social.friends.keys()][0])==='ok'", timeout=5000)
             await A.wait_for_function(f"{badge}===''", timeout=5000); ok(True, 'hyväksyntä listasta toimii, numero pois')
+            await A.tap('#fbar .add'); ok(await A.is_hidden('#friendPop'), 'ikkuna sulkeutuu napista')
             # 5) pyytäjä vaihtaa huonetta = lähtee aulasta: sama käytös; hylkäys ponnahduksesta toimii kun paikalla
             C, ce = await register(cc, f'Cc{t}', f'c{t}@e.fi'); await A.wait_for_function("ISO.app.renderer.actors.length===2")
             await C.evaluate(f"ISO.net.send({{h:'f_add',id:{aid}}})"); await A.wait_for_selector('#friendReq:not([hidden])', timeout=5000)
