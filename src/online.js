@@ -76,6 +76,7 @@
       case 'px_typing': if (a && a !== me) { a.typing = pk.on && !(ISO.social && ISO.social.isMuted(a.id)); ISO.chat.place(); } break;
       case 'px_dir': if (a && !a.step) { a.dir = pk.dir; redraw(); } break;
       case 'px_motto': if (a) { a.motto = pk.motto; if (ISO.profile) ISO.profile.refresh(); } break;
+      case 'px_skin': if (a && ISO.SKINS[pk.skin]) { a.skin = pk.skin; ISO.preloadSkin(pk.skin).then(() => { R.dirty = true; app.draw(); }); R.dirty = true; app.draw(); if (ISO.profile) ISO.profile.refresh(); } break;
       case 'px_rot': { const f = R.furni.find(x => x.i === pk.i); if (f) { f.rot = pk.rot; redraw(); if (ISO.furniInfo && ISO.furniInfo.current === f) ISO.furniInfo.refresh(); } break; }
       case 'px_fail': say(failText(pk.why)); if (lastChat && !ISO.chat.input.value) { ISO.chat.input.value = lastChat; ISO.chat.place(); } lastChat = ''; break;
     }
@@ -165,6 +166,7 @@
     typing: on => { if (on === typingSent) return; typingSent = on; ISO.net.send({ h: 'px_typing', on }); },
     dir: d => ISO.net.send({ h: 'px_dir', dir: d }),
     motto: (() => { let t = 0; return m => { clearTimeout(t); t = setTimeout(() => ISO.net.send({ h: 'px_motto', text: m }), 500); }; })(),
+    skin: id => ISO.net.send({ h: 'px_skin', skin: id }),
     rot: i => ISO.net.send({ h: 'px_rot', i }),
     start, stop, applyDev, isDev, toast: say, syncNow, get linkUp() { return linkUp; },
   };

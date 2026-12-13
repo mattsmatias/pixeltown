@@ -78,7 +78,7 @@
         const t = room.get(a.x, a.y); if (!t) continue;
         if (a.furni) { const fr = ISO.furniFrame(a.furni.id, a.furni.rot); if (fr) { const c = ISO.tileAnchor(a.x, a.y, t.z, this.originX, this.originY); g.drawImage(fr.img, Math.round(c.x - fr.ax), Math.round(c.y - fr.ay)); } continue; }
         const c0 = ISO.tileAnchor(px(a), py(a), t.z, this.originX, this.originY), c = { x: Math.round(c0.x), y: Math.round(c0.y) };
-        if (a.skin) { const f = ISO.skinFrame(a.skin, Renderer.actorState(a), a.dir, a.frame || 0); if (f) g.drawImage(f.img, c.x - f.ax, c.y - f.ay); }   // skin: kokonainen hahmo
+        if (a.skin) { const ast = Renderer.actorState(a), f = ISO.skinFrame(a.skin, ast, a.dir, Renderer.actorFrame(a, ast)); if (f) g.drawImage(f.img, c.x - f.ax, c.y - f.ay); }   // skin: kokonainen hahmo
         else { const sp = ISO.avatarCanvas(a.H, a.dir); g.drawImage(sp.canvas, c.x - sp.ax, c.y - sp.ay); }                       // väliaikainen pohjahahmo
       }
       this.dirty = false;
@@ -148,7 +148,7 @@
       const px = a => a.fx !== undefined ? a.fx : a.x, py = a => a.fy !== undefined ? a.fy : a.y;
       for (const a of [...this.actors].sort((p, q) => (px(q) + py(q)) - (px(p) + py(p)))) {
         if (!a.skin) continue; const t = this.room.get(a.x, a.y); if (!t) continue;
-        const f = ISO.skinFrame(a.skin, Renderer.actorState(a), a.dir, a.frame || 0); if (!f) continue;
+        const ast = Renderer.actorState(a), f = ISO.skinFrame(a.skin, ast, a.dir, Renderer.actorFrame(a, ast)); if (!f) continue;
         const c0 = ISO.tileAnchor(px(a), py(a), t.z, this.originX, this.originY), ix = wx - (Math.round(c0.x) - f.ax), iy = wy - (Math.round(c0.y) - f.ay);
         if (ix < 0 || iy < 0 || ix >= f.w || iy >= f.h) continue;
         if (Renderer.alphaAt(f.img, ix, iy)) return a;
@@ -170,7 +170,7 @@
   }
   // hahmon kuva-alue ja kiinnityspiste (skin tai väliaikainen pohjahahmo)
   // Puhuminen (Habbo-tyyli): seisova hahmo vuorottelee suu kiinni / auki ISO.TALK.flipMs välein, kunnes a.talkUntil on ohi.
-  ISO.TALK = { flipMs: 150, laughMs: 180, exprMs: 3000 };
+  ISO.TALK = { flipMs: 150, laughMs: 180, exprMs: 3000, animMs: 110 };
   Renderer.now = () => performance.now();
   // kuvan läpinäkyvyys pikselin kohdalla (osumatestiin); maski lasketaan kerran kuvaa kohden
   const alphaMasks = new WeakMap();
@@ -187,10 +187,14 @@
       if (a.expr === 'laugh') return Math.floor((now - a.exprStart) / ISO.TALK.laughMs) % 2 === 0 ? 'laugh' : 'smile';
       return a.expr;
     }
-    if (st === 'idle' && a.talkUntil && Renderer.now() < a.talkUntil && s && s.states.includes('talk'))
-      return Math.floor((Renderer.now() - (a.talkStart || 0)) / ISO.TALK.flipMs) % 2 === 0 ? 'talk' : 'idle';
+    if (st === 'idle' && a.talkUntil && Renderer.now() < a.talkUntil && s) {
+      if (ISO.skinHas(a.skin, 'puhe', a.dir)) return 'puhe';                 // puheanimaatio (useita kuvia)
+      if (s.states.includes('talk')) return Math.floor((Renderer.now() - (a.talkStart || 0)) / ISO.TALK.flipMs) % 2 === 0 ? 'talk' : 'idle';
+    }
     return st;
   };
+  // animaation kuva: kävely a.framesta, puhe ajasta (ISO.TALK.animMs per kuva)
+  Renderer.actorFrame = (a, st) => st === 'puhe' ? Math.floor((Renderer.now() - (a.talkStart || 0)) / ISO.TALK.animMs) : (a.frame || 0);
   Renderer.actorBox = a => { if (a.skin) { const e = ISO.skinExtent(a.skin); return { w: e.left + e.right, h: e.up + e.down, ax: e.left, ay: e.up }; } const sp = ISO.avatarCanvas(a.H, a.dir); return { w: sp.canvas.width, h: sp.canvas.height, ax: sp.ax, ay: sp.ay }; };
   Renderer.MIN_SCALE = 1; Renderer.MAX_SCALE = 4;             // zoomin rajat kaikille ohjaustavoille (rulla, näppäimet, nipistys, ohjelma, sovitus)
   Renderer.CAM_MARGIN = 8;                                       // laitepikseliä tyhjää huoneen ympärillä, kun kamera on reunassa

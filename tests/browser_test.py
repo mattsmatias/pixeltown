@@ -266,7 +266,7 @@ async def main():
         await pg.evaluate("ISO.app.setActors([])")
         # ---- skinit (kokonaiset hahmot): neulepaita ----
         skins = await pg.evaluate("Object.keys(ISO.SKINS)")
-        ok(skins == ['neulepaita'], f'skinit rekisterissä (testihahmo poistettu): {skins}')
+        ok(skins == ['neulepaita', 'talvitakki', 'nahkatakki'], f'skinit rekisterissä (testihahmo poistettu, kolme asua): {skins}')
         for sk in skins: await pg.evaluate(f"ISO.preloadSkin('{sk}')")
         await pg.wait_for_timeout(300)
         skinpal = set(await pg.evaluate("""(()=>{const s=new Set();for(const [id,sk] of Object.entries(ISO.SKINS))for(const st of sk.states)for(let d=0;d<8;d++)for(let k=0;k<ISO.skinFrames(id,st);k++){const f=ISO.skinFrame(id,st,d,k),c=document.createElement('canvas');c.width=f.w;c.height=f.h;const g=c.getContext('2d');g.drawImage(f.img,0,0);const dd=g.getImageData(0,0,f.w,f.h).data;

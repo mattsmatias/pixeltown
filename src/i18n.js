@@ -25,7 +25,7 @@
       c_placeholder: 'Kirjoita viesti…', c_send: 'Lähetä', c_aria: 'Viesti', c_typing: 'kirjoittaa',
       // profiili
       p_aria: 'Hahmon profiili', p_close: 'Sulje profiili', p_motto: 'Motto', p_motto_ph: 'Kirjoita motto…', p_outfit: 'Asu', p_logout: 'Kirjaudu ulos', p_char: 'Hahmo',
-      skin_neulepaita: 'Neulepaita',
+      skin_neulepaita: 'Neulepaita', skin_talvitakki: 'Talvitakki', skin_nahkatakki: 'Nahkatakki', p_skin_prev: 'Edellinen asu', p_skin_next: 'Seuraava asu',
       // huonekalut
       f_aria: 'Huonekalu', f_close: 'Sulje', f_turn: 'Käännä ↻', f_angle: 'Kulma {n}/{m} ({r})',
       rar_common: 'COMMON', rar_rare: 'RARE', rar_ltd: 'LTD', rar_common_sub: '', rar_rare_sub: 'Harvinainen', rar_ltd_sub: 'Limited Edition', fi_exhibit: 'Näyttelyesine',
@@ -65,7 +65,7 @@
       lang: 'Language',
       c_placeholder: 'Type a message…', c_send: 'Send', c_aria: 'Message', c_typing: 'typing',
       p_aria: 'Character profile', p_close: 'Close profile', p_motto: 'Motto', p_motto_ph: 'Write a motto…', p_outfit: 'Outfit', p_logout: 'Log out', p_char: 'Character',
-      skin_neulepaita: 'Knit sweater',
+      skin_neulepaita: 'Knit sweater', skin_talvitakki: 'Winter coat', skin_nahkatakki: 'Leather jacket', p_skin_prev: 'Previous outfit', p_skin_next: 'Next outfit',
       f_aria: 'Furniture', f_close: 'Close', f_turn: 'Rotate ↻', f_angle: 'Angle {n}/{m} ({r})',
       rar_common: 'COMMON', rar_rare: 'RARE', rar_ltd: 'LTD', rar_common_sub: '', rar_rare_sub: 'Rare', rar_ltd_sub: 'Limited Edition', fi_exhibit: 'Display Item',
       furni_kissapatsas: 'Cat statue', rot0: 'front', rot1: 'right', rot2: 'back', rot3: 'left',
