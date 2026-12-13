@@ -430,17 +430,53 @@
   // (otsikon oikea pää otetaan vasta kuvion jälkeen). Mitat ovat kuvan pikseleitä.
   const FR = {
     news: { src: 'assets/ui/news/uutiset_ikkuna.png', k: 0.2, btn: () => newsBtn,
-      x0: 82, xL: 400, xM0: 420, xM1: 640, x1: 1366, xRh: 1326, xRb: 1300,
+      x0: 82, xL: 400, xM0: 420, xM1: 640, x1: 1366, xRh: 1290, xN: 1100, hM0: 420, hM1: 1098, xRb: 1300, clean: [1140, 168, 1326, 256],
       y0: 103, yH: 322, yP: 420, yM1: 820, yB: 880, yBody: 951, y1: 993, px0: 664, px1: 786 },
     // kaverilista: kehys samasta kuvasta kuin uutiset (värit täsmäävät), otsikon lapset kaverilista2.png:stä
     friends: { src: 'assets/ui/news/uutiset_ikkuna.png', k: 0.22, btn: () => (fw.from === 'add' ? addBtn : listBtn),
-      x0: 82, xL: 400, xM0: 420, xM1: 640, x1: 1366, xRh: 1326, xRb: 1300,
+      x0: 82, xL: 400, xLh: 150, xM0: 420, xM1: 640, x1: 1366, xRh: 1290, xN: 1100, hM0: 420, hM1: 1098, xRb: 1300, clean: [1140, 168, 1326, 256],
       y0: 103, yH: 312, yP: 318, yM1: 328, yB: 892, yBody: 951, y1: 993, px0: 664, px1: 786,
       icon: { src: 'assets/ui/friends/kaverilista2.png', box: [150, 120, 222, 176], x0: 81, y0: 104, bg: [450, 1100] } } };
   const frImg = {};
   const imgLoad = src => frImg[src] || (frImg[src] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }));
   // Ikkunan kehys piirretään kuvasta sellaisenaan: kulmat ja kuvake ennallaan, keskiosat venyvät, kärki napin kohdalle,
   // otsikon oikean reunan ruutukuvio jää pois (otsikon oikea pää otetaan kuvion jälkeen). Kuvatiedostoa ei muuteta.
+  // Otsikon ruutukuvio pois: muistiin kopio kuvasta, jossa kuvion alue täytetään rivi kerrallaan otsikon omalla
+  // liukuvärillä (alueen vasemman ja oikean reunan välillä). Kuvatiedostoa ei muuteta.
+  const cleanCache = {};
+  async function cleanFrame(F) {
+    if (!F.clean) return imgLoad(F.src);
+    if (cleanCache[F.src]) return cleanCache[F.src];
+    const im = await imgLoad(F.src); if (!im) return null;
+    const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+    // ruutujen pikselit pois: joka riville sovitetaan tasainen liukuväri (2. asteen käyrä, kirkkaat ruudut ohitetaan),
+    // ruutujen kohdat (ja reunat) korvataan sillä, ja käyrät tasoitetaan pystysuunnassa – muut pikselit ennallaan
+    const [x0, y0, x1, y1] = F.clean, w = x1 - x0, h = y1 - y0, d = g.getImageData(x0, y0, w, h), p = d.data;
+    const fit2 = (xs, ys) => { let s0 = 0, s1 = 0, s2 = 0, s3 = 0, s4 = 0, t0 = 0, t1 = 0, t2 = 0;
+      for (let i = 0; i < xs.length; i++) { const x = xs[i] / w, y = ys[i], x2 = x * x; s0++; s1 += x; s2 += x2; s3 += x2 * x; s4 += x2 * x2; t0 += y; t1 += x * y; t2 += x2 * y; }
+      const M = [[s4, s3, s2], [s3, s2, s1], [s2, s1, s0]], v = [t2, t1, t0], det = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+      const D = det(M) || 1, col = (k) => det(M.map((r, i) => r.map((q, j) => j === k ? v[i] : q))) / D; const a = col(0), b = col(1), c0 = col(2);
+      return x => { const t = x / w; return a * t * t + b * t + c0; }; };
+    const fits = [], masks = [];
+    for (let y = 0; y < h; y++) {
+      const px = (x, ch) => p[(y * w + x) * 4 + ch]; let keep = new Array(w).fill(true), f = null;
+      for (let it = 0; it < 4; it++) {
+        const xs = [], cs = [[], [], []]; for (let x = 0; x < w; x++) if (keep[x]) { xs.push(x); for (let ch = 0; ch < 3; ch++) cs[ch].push(px(x, ch)); }
+        if (xs.length < 6) break;
+        f = [0, 1, 2].map(ch => fit2(xs, cs[ch]));
+        keep = keep.map((_, x) => (px(x, 0) - f[0](x)) + (px(x, 1) - f[1](x)) + (px(x, 2) - f[2](x)) < 18);
+      }
+      const bad = keep.map(k => !k), bad2 = bad.map((b, x) => b || bad[x - 1] || bad[x + 1] || bad[x - 2] || bad[x + 2]);
+      fits.push(f); masks.push(bad2);
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (masks[y][x] && fits[y]) {
+      const i = (y * w + x) * 4;
+      for (let ch = 0; ch < 3; ch++) { let sum = 0, n = 0; for (let k = -2; k <= 2; k++) { const fy = fits[y + k]; if (fy) { sum += fy[ch](x); n++; } } p[i + ch] = Math.max(0, Math.min(255, Math.round(sum / n))); }
+    }
+    g.putImageData(d, x0, y0);
+    return (cleanCache[F.src] = c);
+  }
   // otsikon kuvake toisesta kuvasta: vain kuvakkeen pikselit (otsikon tausta jää pois), muistissa, tiedostoa ei muuteta
   const iconCache = {};
   async function iconOf(I) {
@@ -460,18 +496,24 @@
     g.putImageData(d, 0, 0); return (iconCache[I.src] = c);
   }
   async function frame(kind) {
-    const F = FR[kind], im = await imgLoad(F.src); if (!im || popFor !== kind) return;
+    const F = FR[kind], im = await cleanFrame(F); if (!im || popFor !== kind) return;
     const dpr = Math.min(3, window.devicePixelRatio || 1), W = pop.offsetWidth, H = pop.offsetHeight, k = F.k;
     const c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     const S = v => v * k * dpr, cw = c.width, ch = c.height, lw = S(F.xL - F.x0);
-    const band = (sy0, sy1, dy, dh, xR) => {
-      const rw = S(F.x1 - xR), mw = cw - lw - rw; if (mw <= 0) return;
-      for (const [sx0, sx1, dx, dw] of [[F.x0, F.xL, 0, lw], [F.xM0, F.xM1, lw, mw], [xR, F.x1, lw + mw, rw]]) g.drawImage(im, sx0, sy0, sx1 - sx0, sy1 - sy0, dx, dy, dw, dh);
+    // rivi: lähteen y-väli, kohteen y ja korkeus, oikean pään alku, vasemman pään loppu
+    // xN: oikean pään eteen luonnollisen kokoinen siirtymä (otsikon liukuväri tummuu oikeaa reunaa kohti)
+    const band = (sy0, sy1, dy, dh, xR, xLx = F.xL, xN = xR, m0 = F.xM0, m1 = F.xM1) => {
+      const lw2 = S(xLx - F.x0), rw = S(F.x1 - xN), mw = cw - lw2 - rw; if (mw <= 0) return;
+      for (const [sx0, sx1, dx, dw] of [[F.x0, xLx, 0, lw2], [m0, m1, lw2, mw], [xN, F.x1, lw2 + mw, rw]]) g.drawImage(im, sx0, sy0, sx1 - sx0, sy1 - sy0, dx, dy, dw, dh);
     };
     const hh = S(F.yH - F.y0), ph = S(F.yP - F.yH), bh = S(F.yBody - F.yB), mh = ch - hh - ph - S(F.y1 - F.yB);
     if (mh <= 0) return;
-    band(F.y0, F.yH, 0, hh, F.xRh); band(F.yH, F.yP, hh, ph, F.xRb); band(F.yP, F.yM1, hh + ph, mh, F.xRb); band(F.yB, F.yBody, hh + ph + mh, bh, F.xRb);
+    // otsikon oikea pää viistettyine kulmineen kokonaan (ruutukuvio on jo poistettu muistissa olevasta kopiosta);
+    // xLh: otsikon vasen pää vain reunaan asti (kuvan oma kuvake jää pois, tilalle oma kuvake)
+    const xLh = F.xLh || F.xL;
+    band(F.y0, F.yH, 0, hh, F.xRh, xLh, Math.min(F.xRh, F.xN || F.xRh), F.hM0 || F.xM0, F.hM1 || F.xM1);
+    band(F.yH, F.yP, hh, ph, F.xRb); band(F.yP, F.yM1, hh + ph, mh, F.xRb); band(F.yB, F.yBody, hh + ph + mh, bh, F.xRb);
     const r = F.btn().getBoundingClientRect(), pr = pop.getBoundingClientRect(), pw = S(F.px1 - F.px0), rwb = S(F.x1 - F.xRb);
     const tip = Math.min(Math.max((r.left + r.width / 2 - pr.left) * dpr, lw + pw / 2), cw - rwb - pw / 2);
     g.drawImage(im, F.px0, F.yB, F.px1 - F.px0, F.y1 - F.yB, tip - pw / 2, hh + ph + mh, pw, S(F.y1 - F.yB));
