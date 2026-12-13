@@ -33,11 +33,10 @@
     #profile .friend:disabled{background:#26314a;border-color:#3a4560;color:#b9c6da;cursor:default}#profile .friend.accept{background:#c07a1c;border-color:#f0b35a}#profile .friend[hidden]{display:none}
     #profile .pic canvas{image-rendering:crisp-edges;image-rendering:pixelated}
     #profile .pic{position:relative}
-    #profile .sk{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:40px;padding:0;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(10,16,30,.55);color:#fff;font:700 20px/1 'Ubuntu',system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
-    #profile .sk.prev{left:6px}#profile .sk.next{right:6px}#profile .sk:active{transform:translateY(-50%) scale(.94)}
     #profile .skname{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 0 #000,0 0 3px #000;pointer-events:none}
-    #profile .sk[hidden],#profile .skname[hidden]{display:none}
-    @media (max-width:520px){#profile .sk{width:24px;height:32px;font-size:16px}}
+    #profile .wdbtn{position:absolute;right:6px;top:6px;height:30px;padding:0 10px;border-radius:8px;border:1px solid #7fb4e2;background:rgba(44,90,140,.92);color:#fff;font:700 12px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
+    #profile .skname[hidden],#profile .wdbtn[hidden]{display:none}
+
     #profile .rows{padding:12px 12px 12px;font-size:13px;line-height:1.3}
     #profile .lbl{color:#a9b6ca;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
     #profile .lbl:first-child{margin-top:0}
@@ -52,7 +51,7 @@
     #profile .motto-view[hidden],#profile input[hidden]{display:none}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const box = document.createElement('aside'); box.id = 'profile'; box.hidden = true; box.innerHTML = `<header><span class="name"></span><button type="button" class="close">×</button></header>
-    <div class="pic"><canvas width="1" height="1"></canvas><button type="button" class="sk prev" hidden>‹</button><button type="button" class="sk next" hidden>›</button><div class="skname" hidden></div></div>
+    <div class="pic"><canvas width="1" height="1"></canvas><div class="skname" hidden></div><button type="button" class="wdbtn" hidden></button></div>
     <div class="rows"><div class="lbl l-motto"></div><input class="motto" type="text" autocomplete="off"><div class="motto-view"></div>
     <div class="sep"></div><div class="bhead"><div class="lbl l-badges" style="margin:0"></div><div class="bcount"></div></div>
     <div class="badges"><img src="assets/ui/badges/s/beta.png" width="40" height="40" alt="Beta" decoding="async"><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span></div>
@@ -91,10 +90,10 @@
     const mine = own(a); mottoIn.hidden = !mine; $('.motto-view').hidden = mine;
     if (mine) { if (document.activeElement !== mottoIn) mottoIn.value = a.motto || ''; } else $('.motto-view').textContent = a.motto || '–';
     drawPic(a);
-    // oma asu: nuolilla vaihdetaan (ISO.SKIN_LIST), nimi kuvan alla
-    const list = (ISO.SKIN_LIST || []).filter(id => ISO.SKINS[id]), canPick = mine && list.length > 1;
-    $('.sk.prev').hidden = $('.sk.next').hidden = $('.skname').hidden = !canPick;
-    if (canPick) { $('.skname').textContent = ISO.skinName(a.skin); $('.sk.prev').setAttribute('aria-label', ISO.t('p_skin_prev')); $('.sk.next').setAttribute('aria-label', ISO.t('p_skin_next')); }
+    // oma hahmo: Vaatekaappi-nappi, asun nimi kuvan alla
+    const canPick = mine && !!ISO.wardrobe;
+    $('.wdbtn').hidden = $('.skname').hidden = !canPick;
+    if (canPick) { $('.skname').textContent = ISO.skinName(a.skin); $('.wdbtn').textContent = ISO.t('wd_open'); }
     if (ISO.profileHook) ISO.profileHook(a, mine, box);                  // kaveripyyntö-nappi (src/social.js)
   }
   // paikka: oikea alakulma, kirjoituspalkin (tai paneelin) yläpuolella
@@ -123,14 +122,7 @@
   mottoIn.addEventListener('input', () => { if (!current) return; current.motto = mottoIn.value.slice(0, ISO.PROFILE.mottoMax); if (own(current)) { if (ISO.online && ISO.online.active) ISO.online.motto(current.motto); else store.set('pikselihuone.motto', current.motto); } });
   mottoIn.addEventListener('keydown', e => { if (e.key === 'Enter') mottoIn.blur(); });
   $('.close').addEventListener('click', close);
-  function stepSkin(k) {
-    const a = current; if (!a || !own(a)) return; const list = (ISO.SKIN_LIST || []).filter(id => ISO.SKINS[id]); if (list.length < 2) return;
-    const i = Math.max(0, list.indexOf(a.skin)), id = list[(i + k + list.length) % list.length];
-    a.skin = id; ISO.preloadSkin(id).then(() => { R.dirty = true; app.draw(); render(); });
-    if (ISO.online && ISO.online.active) ISO.online.skin(id);
-    R.dirty = true; app.draw(); render();
-  }
-  $('.sk.prev').addEventListener('click', () => stepSkin(-1)); $('.sk.next').addEventListener('click', () => stepSkin(1));
+  $('.wdbtn').addEventListener('click', () => { if (current && ISO.wardrobe) ISO.wardrobe.open(current); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
   // hahmon kosketus avaa profiilin; lattian kosketus sulkee sen ja toimii muuten kuten ennen
   app.onActorTap = a => { if (current === a && !box.hidden) close(); else open(a); };

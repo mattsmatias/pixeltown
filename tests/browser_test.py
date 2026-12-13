@@ -266,7 +266,7 @@ async def main():
         await pg.evaluate("ISO.app.setActors([])")
         # ---- skinit (kokonaiset hahmot): neulepaita ----
         skins = await pg.evaluate("Object.keys(ISO.SKINS)")
-        ok(skins == ['neulepaita', 'talvitakki', 'nahkatakki'], f'skinit rekisterissä (testihahmo poistettu, kolme asua): {skins}')
+        ok(skins == ['neulepaita', 'talvitakki', 'nahkatakki', 'pohja'], f'skinit rekisterissä (testihahmo poistettu, kolme asua + vaatekaapin pohja): {skins}')
         for sk in skins: await pg.evaluate(f"ISO.preloadSkin('{sk}')")
         await pg.wait_for_timeout(300)
         skinpal = set(await pg.evaluate("""(()=>{const s=new Set();for(const [id,sk] of Object.entries(ISO.SKINS))for(const st of sk.states)for(let d=0;d<8;d++)for(let k=0;k<ISO.skinFrames(id,st);k++){const f=ISO.skinFrame(id,st,d,k),c=document.createElement('canvas');c.width=f.w;c.height=f.h;const g=c.getContext('2d');g.drawImage(f.img,0,0);const dd=g.getImageData(0,0,f.w,f.h).data;
@@ -284,7 +284,8 @@ async def main():
                   const cv=document.createElement('canvas');cv.width=f.w;cv.height=f.h;const g=cv.getContext('2d');g.drawImage(f.img,0,0);const s=g.getImageData(0,0,f.w,f.h).data,b=R.buffer.getContext('2d').getImageData(c.x-f.ax,c.y-f.ay,f.w,f.h).data;
                   let diff=0;for(let i=0;i<s.length;i+=4)if(s[i+3]&&(s[i]!==b[i]||s[i+1]!==b[i+1]||s[i+2]!==b[i+2]))diff++;
                   return {{diff,int:Number.isInteger(c.x-f.ax)&&Number.isInteger(c.y-f.ay),ax:f.ax,ay:f.ay,src:f.img.src.split('/').pop()}}}})()""")
-                want = f'{st}_{d}.png' if n == 1 else f'{st}_{d}_{k}.png'
+                want = (f'{st}_{d}.png' if n == 1 else f'{st}_{d}_{k}.png') if st in meta[0] else f'idle_{d}.png'   # tila puuttuu (pohja: ei kävelyä) -> seisova
+                if st not in meta[0]: off = meta[4].get('idle', {}).get(str(d), [0, 0])
                 ea, eb = meta[1] + off[0], meta[2] + off[1]
                 ok(r['diff'] == 0 and r['int'] and (r['ax'], r['ay']) == (ea, eb) and r['src'] == want,
                    f'{sk} {st} suunta {d} kuva {k}: {r["src"]} piirretty pikselilleen sellaisenaan kokonaislukukohtaan, kiinnityspiste ({ea}, {eb}) ruudun 2,2 keskellä ({r["diff"]} eroa)')

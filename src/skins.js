@@ -40,6 +40,9 @@
       base: 'assets/skins/nahkatakki/'
     }
   };
+  // vaatekaapin pohjahahmo (PixelLab-vienti sellaisenaan, 120 × 120, vain seisova); käytetään vaatekaapin kautta (src/wardrobe.js)
+  ISO.SKINS.pohja = { id: 'pohja', name: 'Pohja', rarity: 'perus', acquisition: null, owner: null,
+    size: { w: 120, h: 120 }, anchor: { x: 61, y: 92 }, states: ['idle'], frames: { idle: 1 }, base: 'assets/skins/pohja/' };
   // valittavissa olevat asut (järjestys valitsimessa); palvelin tarkistaa saman listan
   ISO.SKIN_LIST = ['neulepaita', 'talvitakki', 'nahkatakki'];
   // Kävelynopeus on sama ruudulla joka suuntaan: suora askel (+x, +y, −x, −y) kestää 0,5 s (2 ruutua sekunnissa),
@@ -65,7 +68,8 @@
       im = imgs[key] = new Image();
       im.onload = () => onLoad && onLoad(key);
       im.onerror = () => { im.failed = true; console.warn('skin-kuvaa ei löydy', key); };
-      im.src = (ISO.ASSET_BASE || '') + s.base + state + '_' + dir + (n > 1 ? '_' + f : '') + '.png';
+      if (s.compose) s.compose(state, dir, f).then(url => { if (url) im.src = url; else im.failed = true; });   // vaatekaapin hahmo: kerrokset yhdistetään selaimessa
+      else im.src = (ISO.ASSET_BASE || '') + s.base + state + '_' + dir + (n > 1 ? '_' + f : '') + '.png';
     }
     const o = (s.offset && s.offset[state] && s.offset[state][dir]) || [0, 0];
     return im.complete && im.naturalWidth ? { img: im, ax: s.anchor.x + o[0], ay: s.anchor.y + o[1], w: im.naturalWidth, h: im.naturalHeight, frame: f } : null;
@@ -84,7 +88,7 @@
     const s = ISO.SKINS[skinId], jobs = [];
     for (const st of s.states) for (let d = 0; d < 8; d++) if (ISO.skinHas(skinId, st, d)) for (let f = 0; f < ISO.skinFrames(skinId, st); f++) jobs.push(new Promise(res => {
       ISO.skinFrame(skinId, st, d, f); const n = ISO.skinFrames(skinId, st), im = imgs[skinId + '/' + st + '/' + d + (n > 1 ? '/' + f : '')];
-      if (im.complete) res(); else { im.addEventListener('load', res); im.addEventListener('error', res); }
+      if (im.complete && (im.naturalWidth || im.failed)) res(); else { im.addEventListener('load', res); im.addEventListener('error', res); if (ISO.SKINS[skinId].compose) setTimeout(res, 4000); }
     }));
     return Promise.all(jobs);
   };

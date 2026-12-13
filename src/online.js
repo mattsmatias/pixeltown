@@ -36,7 +36,7 @@
   ISO.onLang(() => { if (active) showCount(); });
   function actorFor(u) {
     const a = u.id === meId() ? me : { skin: 'neulepaita' };
-    Object.assign(a, { id: u.id, name: u.name, skin: ISO.SKINS[u.skin] ? u.skin : 'neulepaita', motto: u.motto || '', x: u.nx !== undefined ? u.nx : u.x, y: u.ny !== undefined ? u.ny : u.y,
+    Object.assign(a, { id: u.id, name: u.name, skin: ISO.lookSkin ? ISO.lookSkin(u.skin) : (ISO.SKINS[u.skin] ? u.skin : 'neulepaita'), motto: u.motto || '', x: u.nx !== undefined ? u.nx : u.x, y: u.ny !== undefined ? u.ny : u.y,
       dir: u.dir, state: 'idle', step: null, path: [], goal: null, fx: undefined, fy: undefined, frame: 0, net: true, netStop: null, typing: false });
     byId.set(u.id, a); return a;
   }
@@ -76,7 +76,7 @@
       case 'px_typing': if (a && a !== me) { a.typing = pk.on && !(ISO.social && ISO.social.isMuted(a.id)); ISO.chat.place(); } break;
       case 'px_dir': if (a && !a.step) { a.dir = pk.dir; redraw(); } break;
       case 'px_motto': if (a) { a.motto = pk.motto; if (ISO.profile) ISO.profile.refresh(); } break;
-      case 'px_skin': if (a && ISO.SKINS[pk.skin]) { a.skin = pk.skin; ISO.preloadSkin(pk.skin).then(() => { R.dirty = true; app.draw(); }); R.dirty = true; app.draw(); if (ISO.profile) ISO.profile.refresh(); } break;
+      case 'px_skin': if (a && ISO.isLook(pk.skin)) { a.skin = ISO.lookSkin(pk.skin); ISO.preloadSkin(a.skin).then(() => { R.dirty = true; app.draw(); }); R.dirty = true; app.draw(); if (ISO.profile) ISO.profile.refresh(); } break;
       case 'px_rot': { const f = R.furni.find(x => x.i === pk.i); if (f) { f.rot = pk.rot; redraw(); if (ISO.furniInfo && ISO.furniInfo.current === f) ISO.furniInfo.refresh(); } break; }
       case 'px_fail': say(failText(pk.why)); if (lastChat && !ISO.chat.input.value) { ISO.chat.input.value = lastChat; ISO.chat.place(); } lastChat = ''; break;
     }

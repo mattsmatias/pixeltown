@@ -1,0 +1,21 @@
+{
+ "id": "pohja",
+ "source": "PixelLab",
+ "group_id": "1d3660b8-1dde-40c4-9f7f-aa249b77b843",
+ "direction_map": {
+  "north-east": 0,
+  "east": 1,
+  "south-east": 2,
+  "south": 3,
+  "south-west": 4,
+  "west": 5,
+  "north-west": 6,
+  "north": 7
+ },
+ "states": {},
+ "notes": [],
+ "anchor": [
+  60,
+  97
+ ]
+}
