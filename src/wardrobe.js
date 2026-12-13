@@ -57,7 +57,8 @@
   ISO.isLook = look => !!(ISO.SKINS[look] && (ISO.SKIN_LIST || []).includes(look)) || !!parse(look);
 
   // ---- kuvat: pohja ihonvärillä + vaatekerrokset ----
-  const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = (ISO.ASSET_BASE || '') + src; });
+  const loaded = {};
+  const load = src => loaded[src] || (loaded[src] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => { delete loaded[src]; res(null); }; im.src = (ISO.ASSET_BASE || '') + src; }));
   const baseCache = {};
   const frameFile = (st, dir, f) => st === 'walk' ? `walk_${dir}_${f}.png` : `idle_${dir}.png`;
   function toneImg(st, dir, f, tone) {
@@ -87,7 +88,8 @@
     if (ISO.SKINS[look] && (ISO.SKIN_LIST || []).includes(look)) return look;
     const l = parse(look); if (!l) return (ISO.SKIN_LIST || ['neulepaita'])[0];
     const id = format(l);
-    if (!ISO.SKINS[id]) { const b = ISO.SKINS[ISO.PD.base]; ISO.SKINS[id] = { ...b, id, name: 'Oma hahmo', look: l, compose: (st, dir, f) => compose(l, st, dir, f) }; }
+    if (!ISO.SKINS[id]) { const b = ISO.SKINS[ISO.PD.base]; ISO.SKINS[id] = { ...b, id, name: 'Oma hahmo', look: l, compose: (st, dir, f) => compose(l, st, dir, f) };
+      setTimeout(() => ISO.preloadSkin(id), 0); }   // kaikki suunnat ja kävelykuvat valmiiksi heti, ei vasta kävellessä
     return id;
   };
   const prevName = ISO.skinName; ISO.skinName = id => (/^pd:/.test(id) ? ISO.t('skin_pd') : prevName(id));

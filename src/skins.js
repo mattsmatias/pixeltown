@@ -72,7 +72,9 @@
       else im.src = (ISO.ASSET_BASE || '') + s.base + state + '_' + dir + (n > 1 ? '_' + f : '') + '.png';
     }
     const o = (s.offset && s.offset[state] && s.offset[state][dir]) || [0, 0];
-    return im.complete && im.naturalWidth ? { img: im, ax: s.anchor.x + o[0], ay: s.anchor.y + o[1], w: im.naturalWidth, h: im.naturalHeight, frame: f } : null;
+    if (im.complete && im.naturalWidth) return { img: im, ax: s.anchor.x + o[0], ay: s.anchor.y + o[1], w: im.naturalWidth, h: im.naturalHeight, frame: f };
+    // kuva ei ole vielä valmis (esim. vaatekaapin hahmon kävelykuvat yhdistetään selaimessa): näytetään seisova kuva, ettei hahmo katoa
+    return state !== 'idle' ? ISO.skinFrame(skinId, 'idle', dir, 0) : null;
   };
   // Skinin kuva-alue kiinnityspisteen ympärillä kaikissa tiloissa ja suunnissa (puskurin rajoihin)
   ISO.skinExtent = function (skinId) {

@@ -76,6 +76,11 @@ async def main():
             ok(r == 0, f'puettu hahmo = pohja + vaatekerrokset pikselilleen, seisova ja kävely, kaikki suunnat ({r} eroavaa)')
             await A.tap('#wardrobe .x'); ok(await A.is_hidden('#wardrobe'), 'vaatekaappi sulkeutuu')
             await A.wait_for_timeout(600); await A.screenshot(path=str(SH / 'wd_4_huone.png'))
+            # kävellessä hahmo näkyy koko ajan (uusi ulkonäkö, kuvia ei ladattu etukäteen)
+            vis = await A.evaluate('''(async()=>{ const id=ISO.lookSkin('pd:6.hair=vaalea_tukka.top=liekki_tpaita'); let miss=0, n=0;
+              for (let t=0; t<30; t++) { await new Promise(r=>setTimeout(r,40)); for (let d=0; d<8; d++) { n++; if (!ISO.skinFrame(id,'walk',d,t%6) && ISO.skinFrame(id,'idle',d)) miss++; } }
+              return miss; })()''')
+            ok(vis == 0, f'kävelevä oma hahmo ei katoa ({vis} puuttuvaa kuvaa)')
             # muiden profiilissa ei vaatekaappia
             await B.evaluate(f"ISO.profile.open(ISO.online.byId.get({me}))"); await B.wait_for_timeout(300)
             ok(not await B.is_visible('#profile .wdbtn'), 'toisen profiilissa ei vaatekaappia')
