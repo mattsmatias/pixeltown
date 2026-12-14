@@ -94,7 +94,7 @@
       const c = this.canvas, g = this.ctx, s = this.scale;
       this.clampCamera();
       this.ox = Math.round((c.width - this.buffer.width * s) / 2) + this.camX; this.oy = Math.round((c.height - this.buffer.height * s) / 2) + this.camY;
-      g.imageSmoothingEnabled = false; g.fillStyle = ISO.COLORS.background; g.fillRect(0, 0, c.width, c.height);
+      g.imageSmoothingEnabled = false; g.fillStyle = (this.art && this.art.bg) || ISO.COLORS.background; g.fillRect(0, 0, c.width, c.height);
       g.drawImage(this.buffer, this.ox, this.oy, this.buffer.width * s, this.buffer.height * s);
       if (this.dev) this.drawDevOverlay(g);
     }

@@ -33,15 +33,15 @@
    * skaalata eikä muokata, vaan se piirretään 1:1. ax/ay = kuvan piste, jossa ruudun 0,0 yläkärki on. Kuva otetaan käyttöön vain,
    * jos huoneen korkeuskartta on täsmälleen sama kuin kuvassa (muuten piirretään tavallinen ruutuhuone). */
   ISO.ROOM_ART = {
-    aula: { src: 'assets/rooms/aula.png', ax: 732, ay: 386,
-      heightmap: ["xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "000000000000000000000", "000000000000000000000", "000000000000000000000", "000000000000000000000", "00000000000000000xxxx", "00000000000000000xxxx", "00000000000000000xxxx", "00000000000000000xxxx"] }
+    aula: { src: 'assets/rooms/aula2.png', ax: 659, ay: 408, w: 1448, h: 1086, bg: '#000000',
+      heightmap: ["0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000"] }
   };
   const artImg = {};
   ISO.roomArt = room => {
     const a = room && ISO.ROOM_ART[room.id]; if (!a || !room.rows || room.rows.join('|') !== a.heightmap.join('|')) return null;
     let im = artImg[room.id];
     if (!im) { im = artImg[room.id] = new Image(); im.onload = () => { if (ISO.app && ISO.app.renderer) { ISO.app.renderer.dirty = true; if (ISO.app.draw) ISO.app.draw(); } }; im.src = (ISO.ASSET_BASE || '') + a.src; }
-    return { img: im, ax: a.ax, ay: a.ay, w: 1536, h: 1024, ready: im.complete && im.naturalWidth > 0 };
+    return { img: im, ax: a.ax, ay: a.ay, w: a.w, h: a.h, bg: a.bg, ready: im.complete && im.naturalWidth > 0 };
   };
   const rect = (w, h) => Array.from({ length: h }, () => '0'.repeat(w));
   ISO.Room = Room;
