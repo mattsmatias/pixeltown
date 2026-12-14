@@ -8,7 +8,7 @@ def ok(c, m):
     global passed, failed
     if c: passed += 1
     else: failed += 1; print('FAIL', m)
-URL = f'http://127.0.0.1:{PORT}/testi.html?server={EMU}'
+URL = f'http://127.0.0.1:{PORT}/testi.html?luo=0&server={EMU}'
 async def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
     try:

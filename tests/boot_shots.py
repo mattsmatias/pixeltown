@@ -3,7 +3,7 @@ import asyncio, socket, subprocess, sys, time, pathlib
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent; OUT = ROOT / 'shots' / 'boot'; OUT.mkdir(parents=True, exist_ok=True)
 dead = socket.socket(); dead.bind(('127.0.0.1', 8091)); dead.listen(8)   # ottaa yhteyden vastaan, ei vastaa koskaan
-URL = 'http://127.0.0.1:8898/testi.html?server=ws://127.0.0.1:8091/ws'
+URL = 'http://127.0.0.1:8898/testi.html?luo=0&server=ws://127.0.0.1:8091/ws'
 async def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8898', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
     fails = 0

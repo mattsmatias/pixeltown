@@ -9,7 +9,7 @@ def ok(c, m):
     global passed, failed
     if c: passed += 1
     else: failed += 1; print('FAIL', m)
-URL = f'http://127.0.0.1:{PORT}/testi.html?server={EMU}'
+URL = f'http://127.0.0.1:{PORT}/testi.html?luo=0&server={EMU}'
 hook = lambda path: urllib.request.urlopen('http://127.0.0.1:8090' + path, timeout=5).read()
 
 async def register(ctx, name, email):

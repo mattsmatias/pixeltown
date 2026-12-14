@@ -12,7 +12,7 @@ async def run(p, label, vp, dpr, mobile):
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     ctx = await b.new_context(viewport=vp, device_scale_factor=dpr, is_mobile=mobile, has_touch=mobile); pg = await ctx.new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    URL = f'http://127.0.0.1:{PORT}/testi.html?server={EMU}'
+    URL = f'http://127.0.0.1:{PORT}/testi.html?luo=0&server={EMU}'
     await pg.goto(URL); await pg.wait_for_function("window.ISO && ISO.auth && ISO.auth.screen==='login'")
     msg = lambda: pg.inner_text('#auth .msg')
     ok(await pg.evaluate("!ISO.auth.el.hidden"), f'{label}: sivu alkaa kirjautumisesta')
@@ -61,7 +61,7 @@ async def run(p, label, vp, dpr, mobile):
     await b.close()
 async def bad_server(p):
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = await b.new_page()
-    await pg.goto(f'http://127.0.0.1:{PORT}/testi.html?server=ws://127.0.0.1:9/ws'); await pg.wait_for_function("window.ISO && ISO.auth && ISO.auth.screen==='login'")
+    await pg.goto(f'http://127.0.0.1:{PORT}/testi.html?luo=0&server=ws://127.0.0.1:9/ws'); await pg.wait_for_function("window.ISO && ISO.auth && ISO.auth.screen==='login'")
     await pg.fill('#auth [name=email]', 'a@b.fi'); await pg.fill('#auth [name=pass]', 'x'); await pg.click('#auth button.main')
     await pg.wait_for_function("!/Kirjaudutaan/.test(document.querySelector('#auth .msg').textContent)", timeout=15000)
     ok(await pg.inner_text('#auth .msg') == ISO_MSG['no_connection'] and await pg.is_enabled('#auth button.main'), 'ei palvelinta -> selkeä virhe, nappi taas käytössä')
@@ -72,7 +72,7 @@ async def main():
     try:
         async with async_playwright() as p:
             b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = await b.new_page()
-            await pg.goto(f'http://127.0.0.1:{PORT}/testi.html?server={EMU}'); await pg.wait_for_function("window.ISO && ISO.auth")
+            await pg.goto(f'http://127.0.0.1:{PORT}/testi.html?luo=0&server={EMU}'); await pg.wait_for_function("window.ISO && ISO.auth")
             ISO_MSG = await pg.evaluate("ISO.auth.MSG"); await b.close()
             await run(p, 'puhelin', {'width': 390, 'height': 844}, 3, True)
             await run(p, 'tietokone', {'width': 1280, 'height': 800}, 1, False)

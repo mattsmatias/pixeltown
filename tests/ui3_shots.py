@@ -3,7 +3,7 @@
 import asyncio, json, subprocess, sys, time, pathlib
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent; OUT = ROOT / 'shots' / 'ui3'; OUT.mkdir(parents=True, exist_ok=True)
-T, IDS = sys.argv[1], json.loads(sys.argv[2]); URL = 'http://127.0.0.1:8895/testi.html?server=ws://127.0.0.1:8090/ws'
+T, IDS = sys.argv[1], json.loads(sys.argv[2]); URL = 'http://127.0.0.1:8895/testi.html?luo=0&server=ws://127.0.0.1:8090/ws'
 ASK = {k: IDS[f'kissapatsas_{k}{T}:ask'] for k in ('juhla', 'sini', 'tasa', 'uusi')}; COM = IDS[f'kissapatsas_tavis{T}']
 passed = failed = 0; log = []
 def ok(c, m):

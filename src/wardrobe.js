@@ -33,12 +33,12 @@
       { id: 'valkoiset_tennarit', slot: 'shoes', name: { fi: 'Valkoiset tennarit', en: 'White sneakers' }, base: 'assets/paperdoll/shoes/valkoiset_tennarit/' }
     ]
   };
-  Object.assign(ISO.T.fi, { wd_title: 'Vaatekaappi', wd_open: 'Vaatekaappi', wd_save: 'Tallenna muutokset', wd_saved: 'Ulkonäkö tallennettu', wd_close: 'Sulje vaatekaappi',
+  Object.assign(ISO.T.fi, { wd_title: 'Vaatekaappi', wd_create: 'Luo hahmosi', wd_open: 'Vaatekaappi', wd_save: 'Tallenna muutokset', wd_saved: 'Ulkonäkö tallennettu', wd_close: 'Sulje vaatekaappi',
     wd_t_body: 'Hahmo', wd_t_hair: 'Hiukset ja päähineet', wd_t_top: 'Paidat ja takit', wd_t_bottom: 'Housut ja hameet', wd_t_shoes: 'Kengät',
     wd_ready: 'Valmiit asut', wd_own: 'Oma hahmo', wd_tone: 'Ihonväri', wd_tone_only: 'Ihonväri koskee omaa hahmoa.', wd_none: 'Ei mitään',
     wd_coming: 'Tänne tulevat {what}, kun vaatekuvat lisätään peliin.', wd_rot_l: 'Käännä vasemmalle', wd_rot_r: 'Käännä oikealle',
     wd_no_walk: 'Omalla hahmolla on kävelyanimaatio; puheanimaatio tulee myöhemmin.', skin_pd: 'Oma hahmo', wd_s_hair: 'Hiukset', wd_s_head: 'Päähineet ja lasit' });
-  Object.assign(ISO.T.en, { wd_title: 'Wardrobe', wd_open: 'Wardrobe', wd_save: 'Save changes', wd_saved: 'Look saved', wd_close: 'Close wardrobe',
+  Object.assign(ISO.T.en, { wd_title: 'Wardrobe', wd_create: 'Create your character', wd_open: 'Wardrobe', wd_save: 'Save changes', wd_saved: 'Look saved', wd_close: 'Close wardrobe',
     wd_t_body: 'Character', wd_t_hair: 'Hair and hats', wd_t_top: 'Shirts and jackets', wd_t_bottom: 'Trousers and skirts', wd_t_shoes: 'Shoes',
     wd_ready: 'Ready outfits', wd_own: 'Own character', wd_tone: 'Skin tone', wd_tone_only: 'Skin tone applies to your own character.', wd_none: 'Nothing',
     wd_coming: '{what} will appear here once the clothing images are added.', wd_rot_l: 'Turn left', wd_rot_r: 'Turn right',
@@ -148,7 +148,7 @@
     <div class="side"><div class="who"></div><div class="rot"><button type="button" class="pbtn rl">↶</button><button type="button" class="pbtn rr">↷</button></div><button type="button" class="pbtn save"></button></div></div></div></div>`;
   document.body.appendChild(box);
   const $ = q => box.querySelector(q);
-  let tab = 'body', look = null, saved = null, dir = 2, actor = null;
+  let tab = 'body', look = null, saved = null, dir = 2, actor = null, creating = false;
   const TABS = ['body', 'hair', 'top', 'bottom', 'shoes'];
   for (const t of TABS) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pbtn'; b.dataset.t = t; b.setAttribute('role', 'tab'); b.innerHTML = ICON[t]; b.onclick = () => { tab = t; draw(); }; $('.tabs').appendChild(b); }
 
@@ -223,12 +223,14 @@
     go();
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
-  function texts() { $('h3').textContent = ISO.t('wd_title'); $('.x').setAttribute('aria-label', ISO.t('wd_close')); $('.save').textContent = ISO.t('wd_save');
+  function texts() { $('h3').textContent = ISO.t(creating ? 'wd_create' : 'wd_title'); $('.x').setAttribute('aria-label', ISO.t('wd_close')); $('.save').textContent = ISO.t('wd_save');
     $('.rl').setAttribute('aria-label', ISO.t('wd_rot_l')); $('.rr').setAttribute('aria-label', ISO.t('wd_rot_r')); }
-  function open(a) {
+  function open(a, opt) {
+    creating = !!(opt && opt.create);
     actor = a || ISO.app.renderer.actors[0]; if (!actor) return;
     saved = actor.skin; const pd = parse(actor.skin);
     look = { ready: pd ? null : actor.skin, pd: pd ? { ...pd } : { tone: ISO.PD.defaultTone, hair: null, head: null, top: null, bottom: null, shoes: null } };
+    if (creating) tab = 'body';
     tab = 'body'; dir = 2; texts(); box.hidden = false; draw();
     for (const b of box.querySelectorAll('.pbtn')) if (!b.dataset.pr && ISO.pressable) { b.dataset.pr = 1; ISO.pressable(b); }
   }

@@ -3,7 +3,7 @@
 import asyncio, subprocess, sys, time, pathlib
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent; PORT = 8894
-URL = f'http://127.0.0.1:{PORT}/testi.html?server=ws://127.0.0.1:8090/ws'; T = sys.argv[1]; passed = failed = 0
+URL = f'http://127.0.0.1:{PORT}/testi.html?luo=0&server=ws://127.0.0.1:8090/ws'; T = sys.argv[1]; passed = failed = 0
 def ok(c, m):
     global passed, failed
     if c: passed += 1
