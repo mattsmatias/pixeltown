@@ -15,6 +15,9 @@
     }
     setRoom(room) {
       this.room = room; this.hover = this.selected = null;
+      // kuvahuone: ruudun koko kuvan mukaan ja hahmojen kerroin; muut huoneet 64 × 32 ja 1
+      this.art = ISO.roomArt ? ISO.roomArt(room) : null; const tw = this.art ? this.art.tile : 64; this.ks = this.art ? this.art.ks : 1;
+      if (ISO.TILE_WIDTH !== tw) { ISO.TILE_WIDTH = tw; ISO.TILE_HEIGHT = tw / 2; this.sprites = ISO.buildSprites(); }
       const hw = ISO.TILE_WIDTH / 2, hh = ISO.TILE_HEIGHT / 2; let l = Infinity, r = -Infinity, t = Infinity, b = -Infinity;
       for (const k of room.list) {
         const sx = (k.x - k.y) * hw, sy = (k.x + k.y) * hh - k.z * ISO.HEIGHT_UNIT;
@@ -23,12 +26,11 @@
       // vaihe 2: seinät (showWalls = false piirtää pelkän lukitun lattian, testejä varten)
       this.allWalls = ISO.buildWalls(room);                                                  // kaikki huonedatan seinät
       const ent = ISO.buildEntrances(room, this.allWalls); this.entrances = ent.entrances; this.entranceErrors = ent.errors;   // vaihe 3: ovet
-      this.art = ISO.roomArt ? ISO.roomArt(room) : null;                                      // valmis huonekuva (lattia + seinät)
       this.walls = this.showWalls === false || this.art ? [] : this.allWalls.filter(e => e.visible);   // piirrettävät seinät
       if (this.art) { l = Math.min(l, -this.art.ax); r = Math.max(r, -this.art.ax + this.art.w); t = Math.min(t, -this.art.ay); b = Math.max(b, -this.art.ay + this.art.h); }
       if (this.walls.length) { const w = ISO.wallBounds(this.walls); l = Math.min(l, w.l); r = Math.max(r, w.r); t = Math.min(t, w.t); b = Math.max(b, w.b); }
       for (const a of this.actors) {                              // hahmot puskurin rajoihin (vain jos hahmoja on)
-        const f = Renderer.actorBox(a);
+        const f0 = Renderer.actorBox(a), K = this.ks, f = { w: f0.w * K, h: f0.h * K, ax: f0.ax * K, ay: f0.ay * K };
         // skin-hahmo voi kävellä mihin tahansa ruutuun: varataan tila sen kuvalle jokaisen ruudun kohdalla
         for (const k of a.skin ? room.list : [room.get(a.x, a.y) || { x: a.x, y: a.y, z: 0 }]) {
           const c = ISO.tileAnchor(k.x, k.y, k.z, 0, 0);
@@ -37,7 +39,7 @@
       }
       for (const f of this.furni) {                               // huonekalut puskurin rajoihin
         const k = room.get(f.x, f.y), fr = ISO.furniFrame(f.id, f.rot); if (!k) continue;
-        const c = ISO.tileAnchor(k.x, k.y, k.z, 0, 0), w = fr ? fr.w : 64, h = fr ? fr.h : 140, ax = fr ? fr.ax : 32, ay = fr ? fr.ay : 124;
+        const K = this.ks, c = ISO.tileAnchor(k.x, k.y, k.z, 0, 0), w = (fr ? fr.w : 64) * K, h = (fr ? fr.h : 140) * K, ax = (fr ? fr.ax : 32) * K, ay = (fr ? fr.ay : 124) * K;
         l = Math.min(l, c.x - ax); r = Math.max(r, c.x - ax + w); t = Math.min(t, c.y - ay); b = Math.max(b, c.y - ay + h);
       }
       this.originX = -l; this.originY = -t;                     // maailman origo puskurissa (ruudun 0,0 yläkärki)
@@ -47,7 +49,7 @@
     }
     // suurin kokonaislukuskaala (laitepikseleinä), jolla huone mahtuu; vähintään 1
     /** oletuszoom ×3 kaikilla laitteilla (rajoissa MIN–MAX); vetämällä näkee reunat, '0' palauttaa sovituksen */
-    defaultScale() { return Math.max(Renderer.MIN_SCALE, Math.min(ISO.DEFAULT_ZOOM || 3, Renderer.MAX_SCALE)); }
+    defaultScale() { return Math.max(Renderer.MIN_SCALE, Math.min(Math.round((ISO.DEFAULT_ZOOM || 3) / (this.ks || 1)), Renderer.MAX_SCALE)); }   // kuvahuone: hahmot jo ×ks maailmassa
     fitScale() {
       const m = 0.92; let s = Math.floor(Math.min(this.canvas.width * m / this.buffer.width, this.canvas.height * m / this.buffer.height));
       return Math.max(Renderer.MIN_SCALE, Math.min(s, Renderer.MAX_SCALE));
@@ -79,12 +81,12 @@
       // kävellessä sijainti (fx, fy) on liukuluku: piirtopiste pyöristetään kokonaisluvuiksi, joten pikselit pysyvät terävinä
       const px = a => a.fx !== undefined ? a.fx : a.x, py = a => a.fy !== undefined ? a.fy : a.y;
       // hahmot ja huonekalut samassa syvyysjärjestyksessä
-      const items = [...this.actors, ...this.furni.map(f => ({ furni: f, x: f.x, y: f.y }))];
+      const items = [...this.actors, ...this.furni.map(f => ({ furni: f, x: f.x, y: f.y }))], K = this.ks || 1;   // K: hahmojen kokonaislukukerroin (kuvahuone)
       for (const a of items.sort((p, q) => (px(p) + py(p)) - (px(q) + py(q)) || px(p) - px(q))) {
         const t = room.get(a.x, a.y); if (!t) continue;
-        if (a.furni) { const fr = ISO.furniFrame(a.furni.id, a.furni.rot); if (fr) { const c = ISO.tileAnchor(a.x, a.y, t.z, this.originX, this.originY); g.drawImage(fr.img, Math.round(c.x - fr.ax), Math.round(c.y - fr.ay)); } continue; }
+        if (a.furni) { const fr = ISO.furniFrame(a.furni.id, a.furni.rot); if (fr) { const c = ISO.tileAnchor(a.x, a.y, t.z, this.originX, this.originY); g.drawImage(fr.img, Math.round(c.x - fr.ax * K), Math.round(c.y - fr.ay * K), fr.w * K, fr.h * K); } continue; }
         const c0 = ISO.tileAnchor(px(a), py(a), t.z, this.originX, this.originY), c = { x: Math.round(c0.x), y: Math.round(c0.y) };
-        if (a.skin) { const ast = Renderer.actorState(a), f = ISO.skinFrame(a.skin, ast, a.dir, Renderer.actorFrame(a, ast)); if (f) g.drawImage(f.img, c.x - f.ax, c.y - f.ay); }   // skin: kokonainen hahmo
+        if (a.skin) { const ast = Renderer.actorState(a), f = ISO.skinFrame(a.skin, ast, a.dir, Renderer.actorFrame(a, ast)); if (f) g.drawImage(f.img, c.x - f.ax * K, c.y - f.ay * K, f.w * K, f.h * K); }   // skin: kokonainen hahmo
         else { const sp = ISO.avatarCanvas(a.H, a.dir); g.drawImage(sp.canvas, c.x - sp.ax, c.y - sp.ay); }                       // väliaikainen pohjahahmo
       }
       this.dirty = false;
@@ -161,7 +163,7 @@
       for (const a of [...this.actors].sort((p, q) => (px(q) + py(q)) - (px(p) + py(p)))) {
         if (!a.skin) continue; const t = this.room.get(a.x, a.y); if (!t) continue;
         const ast = Renderer.actorState(a), f = ISO.skinFrame(a.skin, ast, a.dir, Renderer.actorFrame(a, ast)); if (!f) continue;
-        const c0 = ISO.tileAnchor(px(a), py(a), t.z, this.originX, this.originY), ix = wx - (Math.round(c0.x) - f.ax), iy = wy - (Math.round(c0.y) - f.ay);
+        const K = this.ks || 1, c0 = ISO.tileAnchor(px(a), py(a), t.z, this.originX, this.originY), ix = Math.floor((wx - (Math.round(c0.x) - f.ax * K)) / K), iy = Math.floor((wy - (Math.round(c0.y) - f.ay * K)) / K);
         if (ix < 0 || iy < 0 || ix >= f.w || iy >= f.h) continue;
         if (Renderer.alphaAt(f.img, ix, iy)) return a;
       }
@@ -172,7 +174,7 @@
       const wx = Math.floor((dx - this.ox) / this.scale), wy = Math.floor((dy - this.oy) / this.scale);
       for (const f of [...this.furni].sort((p, q) => (q.x + q.y) - (p.x + p.y))) {
         const t = this.room.get(f.x, f.y), fr = ISO.furniFrame(f.id, f.rot); if (!t || !fr) continue;
-        const c = ISO.tileAnchor(f.x, f.y, t.z, this.originX, this.originY), ix = wx - Math.round(c.x - fr.ax), iy = wy - Math.round(c.y - fr.ay);
+        const K = this.ks || 1, c = ISO.tileAnchor(f.x, f.y, t.z, this.originX, this.originY), ix = Math.floor((wx - Math.round(c.x - fr.ax * K)) / K), iy = Math.floor((wy - Math.round(c.y - fr.ay * K)) / K);
         if (ix >= 0 && iy >= 0 && ix < fr.w && iy < fr.h && Renderer.alphaAt(fr.img, ix, iy)) return f;
       }
       return null;

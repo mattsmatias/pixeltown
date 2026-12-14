@@ -21,7 +21,7 @@ async def player(b, label, vp, dpr, mobile, tag):
     await pg.wait_for_function("ISO.online && ISO.online.active", timeout=10000)
     return pg, name, errs
 
-X0, Y0 = 0, 10   # aulan testikulma: saapuminen X0,Y0+2 (palvelimen test/pixel.ts samoin)
+X0, Y0 = 0, 3   # aulan testikulma: saapuminen X0,Y0+2 (palvelimen test/pixel.ts samoin)
 async def tile_px(pg, x, y):
     return await pg.evaluate(f"""(()=>{{const R=ISO.app.renderer,c=R.tileCenter({x},{y}),k=R.canvas.width/R.canvas.clientWidth,r=R.canvas.getBoundingClientRect();return [r.left+c.x/k,r.top+c.y/k]}})()""")
 def actor_js(name): return f"ISO.app.renderer.actors.find(a=>a.name==={name!r})"
@@ -34,7 +34,14 @@ async def main():
             tag = str(random.randint(1000, 9999))
             A, an, aerr = await player(b, 'Aino', {'width': 390, 'height': 844}, 3, True, tag)
             await A.wait_for_function("ISO.app.renderer.art && ISO.app.renderer.art.img.naturalWidth===1448", timeout=8000)
-            ok(await A.evaluate("ISO.app.renderer.walls.length===0 && ISO.app.renderer.room.count===323"), 'aula piirretään valmiista kuvasta 1:1 (ei ruutuja eikä seiniä päälle)')
+            ok(await A.evaluate("ISO.app.renderer.walls.length===0 && ISO.app.renderer.room.count===72"), 'aula piirretään valmiista kuvasta 1:1 (ei ruutuja eikä seiniä päälle)')
+            ok(await A.evaluate("ISO.TILE_WIDTH===136 && ISO.TILE_HEIGHT===68 && ISO.app.renderer.ks===2 && ISO.app.renderer.scale===2"), 'aula: ruutu 136×68 kuvan lattian mukaan, hahmot ×2, zoom ×2 koko maailmalle')
+            vis = await A.evaluate('''(()=>{const R=ISO.app.renderer,b=R.buffer,a=R.actors[0],c=ISO.tileAnchor(a.x,a.y,0,R.originX,R.originY),
+              d=b.getContext('2d').getImageData(Math.round(c.x)-40,Math.round(c.y)-200,80,220).data;let top=-1,bot=-1;
+              const f=ISO.skinFrame(a.skin,'idle',a.dir),cv=document.createElement('canvas');cv.width=f.w;cv.height=f.h;const g=cv.getContext('2d');g.drawImage(f.img,0,0);
+              const m=g.getImageData(0,0,f.w,f.h).data;let t=f.h,bt=-1;for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++)if(m[(y*f.w+x)*4+3]){t=Math.min(t,y);bt=Math.max(bt,y)}
+              return bt-t+1})()''')
+            ok(70 <= vis <= 76, f'hahmon todellinen näkyvä korkeus {vis} px (kuva 96×96, loput läpinäkyvää); aulassa ×2 = {vis*2} px, oviaukko 255 px')
             ok(await A.evaluate("(()=>{const R=ISO.app.renderer,c=R.canvas,p=R.tileCenter(R.actors[0].x,R.actors[0].y);return p.x>c.width*0.2&&p.x<c.width*0.8&&p.y>c.height*0.2&&p.y<c.height*0.8})()"), 'aulassa kamera on omassa hahmossa')
             ok(await A.evaluate("ISO.app.renderer.room.id") == 'aula' and await A.evaluate("ISO.app.renderer.actors.length") == 1, 'A: Aula, yksin')
             ok(await A.evaluate("[ISO.online.me.x, ISO.online.me.y]") == [X0, Y0 + 2] and await A.evaluate("ISO.online.me === ISO.app.renderer.actors[0]"), 'A: oma hahmo ovella ja ensimmäisenä')
@@ -48,7 +55,7 @@ async def main():
             await A.wait_for_timeout(200)
             ok(await A.evaluate("(()=>{const t=document.getElementById('tp').getBoundingClientRect(),i=document.getElementById('tpInfo').getBoundingClientRect();return t.top<30 && innerWidth-t.right<20 && (i.top>=t.bottom || i.right<=t.left)})()"), 'Maestro: testinapit oikeassa yläkulmassa, eivät infon päällä')
             await A.evaluate(f"ISO.auth.user.name={an!r},ISO.online.applyDev()")
-            ok('1' in await A.inner_text('#pxCount') and 'Aula' in await A.inner_text('#pxCount') and await A.evaluate("ISO.app.renderer.room.count") == 323, 'A: pelaajamäärä näkyy')
+            ok('1' in await A.inner_text('#pxCount') and 'Aula' in await A.inner_text('#pxCount') and await A.evaluate("ISO.app.renderer.room.count") == 72, 'A: pelaajamäärä näkyy')
             B, bn, berr = await player(b, 'Bruno', {'width': 1280, 'height': 800}, 1, False, tag)
             await A.wait_for_function(f"!!{actor_js(bn)}", timeout=4000)
             ok(await B.evaluate(f"!!{actor_js(an)}") and await B.evaluate("ISO.app.renderer.actors.length") == 2, 'B näkee A:n')

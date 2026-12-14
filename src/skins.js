@@ -50,7 +50,8 @@
   // Kävelyanimaatio 12 kuvaa/s, joten 6 kuvan sykli vastaa aina samaa matkaa ruudulla (jalat eivät liu'u).
   ISO.WALK = { secondsPerTile: 0.5, fps: 12 };
   ISO.WALK.pxPerSecond = Math.hypot(ISO.TILE_WIDTH / 2, ISO.TILE_HEIGHT / 2) / ISO.WALK.secondsPerTile;   // ≈ 71,6 px/s
-  ISO.stepSeconds = (dx, dy) => Math.hypot((dx - dy) * ISO.TILE_WIDTH / 2, (dx + dy) * ISO.TILE_HEIGHT / 2) / ISO.WALK.pxPerSecond;
+  // askeleen kesto ruutuina (ei näytön pikseleinä): sama nopeus kaikissa huoneissa, myös kuvahuoneissa, joissa ruutu on isompi
+  ISO.stepSeconds = (dx, dy) => Math.hypot((dx - dy) * 32, (dx + dy) * 16) / ISO.WALK.pxPerSecond;
   const imgs = {};
   let onLoad = null;
   ISO.onSkinLoad = fn => { onLoad = fn; };

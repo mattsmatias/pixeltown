@@ -30,18 +30,22 @@
     }
   }
   /* Huoneet, joilla on valmis kuva (lattia ja seinät samassa kuvassa). Kuva on toimitettu PNG sellaisenaan: sitä ei rajata,
-   * skaalata eikä muokata, vaan se piirretään 1:1. ax/ay = kuvan piste, jossa ruudun 0,0 yläkärki on. Kuva otetaan käyttöön vain,
-   * jos huoneen korkeuskartta on täsmälleen sama kuin kuvassa (muuten piirretään tavallinen ruutuhuone). */
+   * skaalata eikä muokata, vaan se piirretään maailmaan 1:1. Kävelyruudukko on sovitettu kuvan lattiaan: ruudun koko
+   * tile × tile/2 kuvan pikseleinä (2:1), ax/ay = kuvan piste, jossa ruudun 0,0 yläkärki on.
+   * Hahmot ja huonekalut piirretään kokonaislukukertoimella actorScale (lähikuva-asteikko, ei sumennusta), jotta ne ovat
+   * oikean kokoisia kuvan huoneeseen nähden: hahmon näkyvä korkeus 71–75 px × 2 = 142–150 px, oviaukko kuvassa noin 255 px.
+   * Kamera zoomaa koko maailmaa (kuva, hahmot, huonekalut) samalla kertoimella. Kuva otetaan käyttöön vain, jos huoneen
+   * korkeuskartta on täsmälleen sama kuin kuvassa (muuten piirretään tavallinen ruutuhuone). */
   ISO.ROOM_ART = {
-    aula: { src: 'assets/rooms/aula2.png', ax: 659, ay: 408, w: 1448, h: 1086, bg: '#000000',
-      heightmap: ["0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000", "0000000000000000000"] }
+    aula: { src: 'assets/rooms/aula2.png', ax: 657, ay: 407, w: 1448, h: 1086, bg: '#000000', tile: 136, actorScale: 2,
+      heightmap: ["000000000", "000000000", "000000000", "000000000", "000000000", "000000000", "000000000", "000000000"] }
   };
   const artImg = {};
   ISO.roomArt = room => {
     const a = room && ISO.ROOM_ART[room.id]; if (!a || !room.rows || room.rows.join('|') !== a.heightmap.join('|')) return null;
     let im = artImg[room.id];
     if (!im) { im = artImg[room.id] = new Image(); im.onload = () => { if (ISO.app && ISO.app.renderer) { ISO.app.renderer.dirty = true; if (ISO.app.draw) ISO.app.draw(); } }; im.src = (ISO.ASSET_BASE || '') + a.src; }
-    return { img: im, ax: a.ax, ay: a.ay, w: a.w, h: a.h, bg: a.bg, ready: im.complete && im.naturalWidth > 0 };
+    return { img: im, ax: a.ax, ay: a.ay, w: a.w, h: a.h, bg: a.bg, tile: a.tile || 64, ks: a.actorScale || 1, ready: im.complete && im.naturalWidth > 0 };
   };
   const rect = (w, h) => Array.from({ length: h }, () => '0'.repeat(w));
   ISO.Room = Room;

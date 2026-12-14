@@ -88,7 +88,7 @@
   function headWorld(a) {
     const t = R.room && R.room.get(a.x, a.y), z = t ? t.z : 0;
     const c = ISO.tileAnchor(a.fx !== undefined ? a.fx : a.x, a.fy !== undefined ? a.fy : a.y, z, R.originX, R.originY);
-    return { x: Math.round(c.x), y: Math.round(c.y) - ISO.CHAT.headAbove };
+    return { x: Math.round(c.x), y: Math.round(c.y) - ISO.CHAT.headAbove * (R.ks || 1) };
   }
   // suun kohta: suun rivi (ISO.CHAT.mouthAbove pikseliä kiinnityspisteen yläpuolella), x = kasvojen oikea reuna tällä rivillä
   const faceRight = {};
@@ -103,9 +103,9 @@
         cv.getContext('2d').drawImage(f.img, 0, y, f.w, 1, 0, 0, f.w, 1); const d = cv.getContext('2d').getImageData(0, 0, f.w, 1).data;
         for (let x = f.w - 1; x >= 0; x--) if (d[x * 4 + 3]) { dx = x - f.ax + 1; break; }
         faceRight[key] = dx;
-      } else return { x: Math.round(c.x) + dx, y: Math.round(c.y) - ISO.CHAT.mouthAbove };
+      } else return { x: Math.round(c.x) + dx * (R.ks || 1), y: Math.round(c.y) - ISO.CHAT.mouthAbove * (R.ks || 1) };
     }
-    return { x: Math.round(c.x) + faceRight[key], y: Math.round(c.y) - ISO.CHAT.mouthAbove };
+    return { x: Math.round(c.x) + faceRight[key] * (R.ks || 1), y: Math.round(c.y) - ISO.CHAT.mouthAbove * (R.ks || 1) };
   }
   // maailmapuskurin piste -> CSS-pikselit
   function toCss(wx, wy) {
@@ -118,7 +118,7 @@
     const a = speaker();
     typing.hidden = !(a && input.value.trim());                          // näkyy niin kauan kuin kentässä on tekstiä (myös kävellessä)
     const typingOf = who => who === a ? (typing.hidden ? null : typing) : typingOthers.get(who) || null;
-    const putTyping = (el, who) => { const h = headWorld(who), p = toCss(h.x, h.y + ISO.CHAT.typingAbove); el.style.left = Math.round(p.x) + 'px'; el.style.top = Math.round(p.y) + 'px'; };
+    const putTyping = (el, who) => { const h = headWorld(who), p = toCss(h.x, h.y + ISO.CHAT.typingAbove * (R.ks || 1)); el.style.left = Math.round(p.x) + 'px'; el.style.top = Math.round(p.y) + 'px'; };
     if (!typing.hidden) putTyping(typing, a);                             // hännän kärki keskelle pään yläpuolelle
     for (const [who, el] of typingOthers) { if (!R.actors.includes(who) || !who.typing) { el.remove(); typingOthers.delete(who); } }
     for (const who of R.actors) if (who !== a && who.typing) {           // muut pelaajat kirjoittavat
