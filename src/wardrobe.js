@@ -1,5 +1,5 @@
 /* Vaatekaappi: oman hahmon ulkonäkö.
- * - Välilehdet: Paidat & takit (+ valmiit asut), Housut, Kengät, Hiukset, Päähineet, Asusteet; ihonväri, kumoa/tee uudelleen ja satunnainen asu ylhäällä.
+ * - Välilehdet: Paidat & takit, Housut, Kengät, Hiukset, Päähineet, Asusteet; ihonväri, kumoa/tee uudelleen ja satunnainen asu ylhäällä.
  * - Oma hahmo = pohjahahmo (assets/skins/pohja, PixelLab-vienti sellaisenaan) + valitut vaatekerrokset. Kerrokset yhdistetään
  *   selaimessa; kuvatiedostoja ei muuteta. Ihonväri vaihdetaan piirtäessä (vain ihon sävyt, ääriviivat ja alusvaatteet ennallaan).
  * - Ulkonäkö on merkkijono: valmis asu ('neulepaita' …) tai 'pd:<ihonväri>[.<paikka>=<vaate>…]' (esim. 'pd:2.top=huppari').
@@ -60,7 +60,9 @@
     return out;
   }
   const format = l => 'pd:' + l.tone + SLOTS.filter(k => l[k]).map(k => '.' + k + '=' + l[k]).join('');
-  ISO.isLook = look => !!(ISO.SKINS[look] && (ISO.SKIN_LIST || []).includes(look)) || !!parse(look);
+  // pelissä on vain oma hahmo (valmiit asut poistettu 12/2026); muut ulkonäöt, myös vanhat valmiit asut, näytetään perushahmona ilman vaatteita
+  ISO.DEFAULT_LOOK = 'pd:' + ISO.PD.defaultTone;
+  ISO.isLook = look => !!parse(look);
 
   // ---- kuvat: pohja ihonvärillä + vaatekerrokset ----
   const loaded = {};
@@ -91,8 +93,7 @@
   }
   // varmistaa, että ulkonäölle on skin-merkintä (valmis asu tai yhdistetty oma hahmo); palauttaa käytettävän tunnuksen
   ISO.lookSkin = look => {
-    if (ISO.SKINS[look] && (ISO.SKIN_LIST || []).includes(look)) return look;
-    const l = parse(look); if (!l) return (ISO.SKIN_LIST || ['neulepaita'])[0];
+    const l = parse(look) || parse(ISO.DEFAULT_LOOK);
     const id = format(l);
     if (!ISO.SKINS[id]) { const b = ISO.SKINS[ISO.PD.base]; ISO.SKINS[id] = { ...b, id, name: 'Oma hahmo', look: l, compose: (st, dir, f) => compose(l, st, dir, f) };
       setTimeout(() => ISO.preloadSkin(id), 0); }   // kaikki suunnat ja kävelykuvat valmiiksi heti, ei vasta kävellessä
@@ -278,11 +279,9 @@
       const items = ISO.PD.items.filter(i => i.slot === slot);
       h = `<div class="grid">${tile('none' + (!look.ready && !look.pd[slot] ? ' on' : ''), ` data-slot="${slot}" data-id=""`, ISO.t('wd_none'))}` +
         items.map(i => tile('cl' + (!look.ready && look.pd[slot] === i.id ? ' on' : ''), ` data-slot="${slot}" data-id="${i.id}"`, itemName(i), 1)).join('') + '</div>';
-      if (tab === 'top') h += `<div class="lbl">${esc(ISO.t('wd_ready'))}</div><div class="grid">` + (ISO.SKIN_LIST || []).map(id => tile('ready' + (look.ready === id ? ' on' : ''), ` data-id="${id}"`, ISO.skinName(id), 1)).join('') + '</div>';
     }
     L.innerHTML = h;
     const max = innerWidth <= 640 ? 44 : 76;
-    for (const b of L.querySelectorAll('.it.ready')) { thumb(b.dataset.id).then(u => px(b.querySelector('img.t'), u, max)); b.onclick = () => set(l => { l.ready = b.dataset.id; }); }
     for (const b of L.querySelectorAll('.it.none,.it.cl')) { const s = b.dataset.slot;
       if (b.classList.contains('cl')) itemThumb(itemOf(b.dataset.id)).then(u => px(b.querySelector('img.t'), u, max));
       b.onclick = () => set(l => { l.pd[s] = b.dataset.id || null; l.ready = null; }); }
@@ -318,8 +317,8 @@
   function open(a, opt) {
     creating = !!(opt && opt.create);
     actor = a || ISO.app.renderer.actors[0]; if (!actor) return;
-    saved = actor.skin; const pd = parse(actor.skin);
-    look = { ready: pd ? null : actor.skin, pd: pd ? { ...pd } : { tone: ISO.PD.defaultTone, hair: null, head: null, top: null, bottom: null, shoes: null } };
+    saved = actor.skin; const pd = parse(actor.skin) || parse(ISO.DEFAULT_LOOK);   // vanha valmis asu -> perushahmo ilman vaatteita
+    look = { ready: null, pd: { hair: null, head: null, top: null, bottom: null, shoes: null, ...pd } };
     hist = [{ ready: look.ready, pd: { ...look.pd } }]; hpos = 0; query = ''; $('.find input').value = '';
     tab = 'top'; dir = 2; texts(); box.hidden = false; draw(); partsReady.then(() => { if (!box.hidden) draw(); });
   }

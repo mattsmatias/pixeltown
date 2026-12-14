@@ -35,19 +35,17 @@ async def main():
                 const n=ISO.skinFrames(id,st), src=s.base+st+'_'+d+(n>1?'_'+f:'')+'.png'; const r=await fetch(src,{method:'HEAD'}); if(!r.ok) bad.push(src); } } return bad; })()""")
             ok(not miss, f'kaikki skinikuvat löytyvät {miss[:5]}')
             me = await A.evaluate("ISO.auth.user.id")
-            ok(await A.evaluate("ISO.app.renderer.actors[0].skin") == 'neulepaita', 'oletus neulepaita')
+            ok(await A.evaluate("ISO.app.renderer.actors[0].skin") == 'pd:2', 'oletus: perushahmo ilman vaatteita (pd:2)')
+            ok(await A.evaluate("ISO.lookSkin('neulepaita')==='pd:2' && ISO.lookSkin('talvitakki')==='pd:2' && !ISO.isLook('nahkatakki')"), 'vanha valmis asu näytetään perushahmona')
             # oma profiili: Vaatekaappi-nappi
             await A.evaluate("ISO.profile.open(ISO.app.renderer.actors[0])"); await A.wait_for_timeout(300)
-            ok(await A.is_visible('#profile .wdbtn') and await A.inner_text('#profile .skname') == 'Neulepaita', 'vaatekaappinappi ja asun nimi omassa profiilissa')
-            await A.tap('#profile .wdbtn'); await A.wait_for_selector('#wardrobe:not([hidden]) .it.ready')
+            ok(await A.is_visible('#profile .wdbtn') and await A.inner_text('#profile .skname') == 'Oma hahmo', 'vaatekaappinappi ja asun nimi omassa profiilissa')
+            await A.tap('#profile .wdbtn'); await A.wait_for_selector('#wardrobe:not([hidden]) .it.cl')
+            ok(await A.evaluate("!document.querySelector('#wardrobe .it.ready') && !document.querySelector('#wardrobe .lbl')"), 'ei valmiita asuja vaatekaapissa')
             ok(await A.evaluate("[...document.querySelectorAll('#wardrobe .tabs button')].map(b=>b.dataset.t).join(',')") == 'top,bottom,shoes,hair,hat,acc', 'välilehdet: paidat & takit, housut, kengät, hiukset, päähineet, asusteet')
             ok(await A.evaluate("(()=>{const r=document.querySelector('#wardrobe .ww').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()"), 'vaatekaappi mahtuu puhelimeen')
             ok(await A.is_disabled('#wardrobe .save'), 'tallenna pois päältä ennen muutosta')
             await A.wait_for_timeout(800); await A.screenshot(path=str(SH / 'wd_1_hahmo.png'))
-            await A.tap('#wardrobe .it.ready[data-id=talvitakki]'); await A.tap('#wardrobe .save'); await A.wait_for_timeout(900)
-            await B.wait_for_function(f"ISO.online.byId.get({me}) && ISO.online.byId.get({me}).skin==='talvitakki'", timeout=5000); ok(True, 'valmis asu: toinen pelaaja näkee')
-            await A.tap('#wardrobe .it.ready[data-id=nahkatakki]'); await A.tap('#wardrobe .save'); await A.wait_for_timeout(900)
-            await B.wait_for_function(f"ISO.online.byId.get({me}).skin==='nahkatakki'", timeout=5000); ok(True, 'nahkatakki näkyy muille')
             # oma hahmo + ihonväri
             ok(await A.evaluate("[...document.querySelectorAll('#wardrobe .tabs img, #wardrobe .x img, #wardrobe .save img, #wardrobe .ib img')].every(i=>i.naturalWidth>0)"), 'osat spriteistä (välilehtien ikonit, napit)')
             ok(await A.evaluate("getComputedStyle(document.querySelector('#wardrobe .it')).borderImageSource.startsWith('url')"), 'ruudut sprite-kehyksellä')
@@ -94,16 +92,6 @@ async def main():
             # muiden profiilissa ei vaatekaappia
             await B.evaluate(f"ISO.profile.open(ISO.online.byId.get({me}))"); await B.wait_for_timeout(300)
             ok(not await B.is_visible('#profile .wdbtn'), 'toisen profiilissa ei vaatekaappia')
-            # takaisin nahkatakkiin puhetestiä varten
-            await A.evaluate("ISO.wardrobe.open()"); await A.tap('#wardrobe .it.ready[data-id=nahkatakki]'); await A.tap('#wardrobe .save'); await A.wait_for_timeout(700); await A.tap('#wardrobe .x')
-            # puheanimaatio: puhuessa tila puhe ja kuva vaihtuu
-            await A.evaluate("ISO.profile.close()")
-            await A.fill('#chatBar input', 'Moi kaikki, uusi asu!'); await A.press('#chatBar input', 'Enter'); await A.wait_for_timeout(150)
-            st = await A.evaluate("(()=>{const a=ISO.app.renderer.actors[0], R=ISO.Renderer; const s1=R.actorState(a), f1=R.actorFrame(a,s1); return [s1,f1]})()")
-            await A.wait_for_timeout(350)
-            st2 = await A.evaluate("(()=>{const a=ISO.app.renderer.actors[0], R=ISO.Renderer; const s1=R.actorState(a); return [s1,R.actorFrame(a,s1)]})()")
-            ok(st[0] == 'puhe' and st2[0] == 'puhe' and st2[1] != st[1], f'puheanimaatio etenee {st} {st2}')
-            await A.screenshot(path=str(SH / 'skin_puhe.png'))
             # neulepaita: puhe suunnissa 0,2,3,6,7, muissa vanha suu auki/kiinni
             ok(await A.evaluate("[0,1,2,3,4,5,6,7].map(d=>ISO.skinHas('neulepaita','puhe',d)?1:0).join('')") == '10110011', 'neulepaidan puhe oikeissa suunnissa')
             ok(await A.evaluate("[0,1,2,3,4,5,6,7].every(d=>ISO.skinHas('talvitakki','puhe',d)&&ISO.skinHas('nahkatakki','puhe',d))"), 'uusilla puhe kaikissa suunnissa')
@@ -111,10 +99,10 @@ async def main():
             await A.evaluate("ISO.auth.logout()"); await A.wait_for_timeout(2500)
             await actx.close()
             A2, ae2, _ = await reg(b, f'Asu{T}', True, login=True); await A2.wait_for_timeout(800)
-            ok(await A2.evaluate("ISO.app.renderer.actors[0].skin") == 'nahkatakki', 'asu säilyy uudelleenkirjautuessa')
+            saved_look = await A2.evaluate("ISO.app.renderer.actors[0].skin"); ok(saved_look == want, f'asu säilyy uudelleenkirjautuessa ({saved_look})')
             # palvelin hylkää tuntemattoman asun
-            await A2.evaluate("ISO.net.send({h:'px_skin',skin:'ei_ole'})"); await A2.evaluate("ISO.net.send({h:'px_skin',skin:'pd:9'})"); await A2.evaluate("ISO.net.send({h:'px_skin',skin:'pd:1.top=ei_ole'})"); await A2.wait_for_timeout(600)
-            ok(await B.evaluate(f"ISO.online.byId.get({me}).skin") == 'nahkatakki', 'tuntematon asu hylätään')
+            await A2.evaluate("ISO.net.send({h:'px_skin',skin:'ei_ole'})"); await A2.evaluate("ISO.net.send({h:'px_skin',skin:'nahkatakki'})"); await A2.evaluate("ISO.net.send({h:'px_skin',skin:'pd:9'})"); await A2.evaluate("ISO.net.send({h:'px_skin',skin:'pd:1.top=ei_ole'})"); await A2.wait_for_timeout(600)
+            ok(await B.evaluate(f"ISO.online.byId.get({me}).skin") == want, 'tuntematon asu ja vanha valmis asu hylätään')
             ok(not ae and not be and not ae2, f'ei sivuvirheitä {ae} {be} {ae2}')
             await b.close()
     finally:
