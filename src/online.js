@@ -53,6 +53,7 @@
     app.setFurni(pk.furni.map(f => ({ i: f.i, id: f.id, x: f.x, y: f.y, rot: f.rot, kind: 'exhibit' })));   // huoneen omat esineet ovat näyttelyesineitä
     // Habbo-koko: puhelimella huone saa olla vähän näyttöä leveämpi (vetämällä näkee reunat), ettei se jää pieneksi
     app.setScale(R.defaultScale());   // oletuszoom ×3 myös tietokoneella
+    if (me) R.centerOn(me.x, me.y);   // iso aula: kamera omaan hahmoon
     if (ISO.testpanel) ISO.testpanel.renderPanel();
     if (ISO.chatlog) ISO.chatlog.set((pk.history || []).filter(m => !(ISO.social && ISO.social.isMuted(m.id))));
     applyDev();

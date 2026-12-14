@@ -23,7 +23,9 @@
       // vaihe 2: seinät (showWalls = false piirtää pelkän lukitun lattian, testejä varten)
       this.allWalls = ISO.buildWalls(room);                                                  // kaikki huonedatan seinät
       const ent = ISO.buildEntrances(room, this.allWalls); this.entrances = ent.entrances; this.entranceErrors = ent.errors;   // vaihe 3: ovet
-      this.walls = this.showWalls === false ? [] : this.allWalls.filter(e => e.visible);   // piirrettävät seinät
+      this.art = ISO.roomArt ? ISO.roomArt(room) : null;                                      // valmis huonekuva (lattia + seinät)
+      this.walls = this.showWalls === false || this.art ? [] : this.allWalls.filter(e => e.visible);   // piirrettävät seinät
+      if (this.art) { l = Math.min(l, -this.art.ax); r = Math.max(r, -this.art.ax + this.art.w); t = Math.min(t, -this.art.ay); b = Math.max(b, -this.art.ay + this.art.h); }
       if (this.walls.length) { const w = ISO.wallBounds(this.walls); l = Math.min(l, w.l); r = Math.max(r, w.r); t = Math.min(t, w.t); b = Math.max(b, w.b); }
       for (const a of this.actors) {                              // hahmot puskurin rajoihin (vain jos hahmoja on)
         const f = Renderer.actorBox(a);
@@ -41,6 +43,7 @@
       this.originX = -l; this.originY = -t;                     // maailman origo puskurissa (ruudun 0,0 yläkärki)
       this.buffer.width = r - l; this.buffer.height = b - t;
       this.camX = this.camY = 0; this.dirty = true;
+      const me = this.actors[0]; if (this.art && me) this.centerOn(me.x, me.y);   // iso kuvahuone (aula): kamera omaan hahmoon
     }
     // suurin kokonaislukuskaala (laitepikseleinä), jolla huone mahtuu; vähintään 1
     /** oletuszoom ×3 kaikilla laitteilla (rajoissa MIN–MAX); vetämällä näkee reunat, '0' palauttaa sovituksen */
@@ -57,7 +60,9 @@
         const p = ISO.toScreen(e.x, e.y, e.z, this.originX, this.originY), sp = ISO.wallSprite(e.side, e.openNear, e.openFar, e.door);
         g.drawImage(sp.canvas, p.x - hw + sp.dx, p.y + sp.dy);
       }
-      for (const k of room.list) {
+      const art = this.art;
+      if (art) { if (art.img.complete && art.img.naturalWidth) g.drawImage(art.img, this.originX - art.ax, this.originY - art.ay); }   // 1:1, ei skaalausta
+      else for (const k of room.list) {
         const p = ISO.toScreen(k.x, k.y, k.z, this.originX, this.originY), x = p.x - hw, y = p.y;
         const noL = !room.has(k.x, k.y + 1), noR = !room.has(k.x + 1, k.y);
         if (noL) g.drawImage(S.sideL, x, y); if (noR) g.drawImage(S.sideR, x, y);
@@ -66,6 +71,7 @@
       }
       for (const [k, spr] of [[this.selected, S.selected], [this.hover, S.hover]]) {
         if (!k) continue; const p = ISO.toScreen(k.x, k.y, k.z, this.originX, this.originY); g.drawImage(spr, p.x - hw, p.y);
+        if (art) continue;
         if (!room.has(k.x, k.y + 1)) g.drawImage(S.edgeL, p.x - hw, p.y);          // huoneen reunaviiva pysyy korostuksen päällä
         if (!room.has(k.x + 1, k.y)) g.drawImage(S.edgeR, p.x - hw, p.y);
       }
@@ -134,6 +140,12 @@
     setScale(s) {
       s = Math.max(Renderer.MIN_SCALE, Math.min(Renderer.MAX_SCALE, Math.round(s))); if (s === this.scale) return;
       this.camX = Math.round(this.camX * s / this.scale); this.camY = Math.round(this.camY * s / this.scale); this.scale = s; this.clampCamera();
+    }
+    /** kamera ruudun kohdalle (iso huone: oma hahmo näkyviin heti sisään tullessa); rajat pitävät huoneen reunat näkyvissä */
+    centerOn(x, y) {
+      const k = this.room && this.room.get(x, y); if (!k) return;
+      const c = ISO.tileAnchor(k.x, k.y, k.z, this.originX, this.originY), s = this.scale;
+      this.camX = Math.round((this.buffer.width / 2 - c.x) * s); this.camY = Math.round((this.buffer.height / 2 - c.y + 30) * s); this.clampCamera();
     }
     // laitepikseli (canvasin koordinaatisto) -> ruutu tai null
     pick(dx, dy) {

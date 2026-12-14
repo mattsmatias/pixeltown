@@ -21,6 +21,7 @@ async def player(b, label, vp, dpr, mobile, tag):
     await pg.wait_for_function("ISO.online && ISO.online.active", timeout=10000)
     return pg, name, errs
 
+X0, Y0 = 8, 14   # aulan testikulma: saapuminen X0,Y0+2 (palvelimen test/pixel.ts samoin)
 async def tile_px(pg, x, y):
     return await pg.evaluate(f"""(()=>{{const R=ISO.app.renderer,c=R.tileCenter({x},{y}),k=R.canvas.width/R.canvas.clientWidth,r=R.canvas.getBoundingClientRect();return [r.left+c.x/k,r.top+c.y/k]}})()""")
 def actor_js(name): return f"ISO.app.renderer.actors.find(a=>a.name==={name!r})"
@@ -32,9 +33,12 @@ async def main():
             b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
             tag = str(random.randint(1000, 9999))
             A, an, aerr = await player(b, 'Aino', {'width': 390, 'height': 844}, 3, True, tag)
+            await A.wait_for_function("ISO.app.renderer.art && ISO.app.renderer.art.img.naturalWidth===1536", timeout=8000)
+            ok(await A.evaluate("ISO.app.renderer.walls.length===0 && ISO.app.renderer.room.count===368"), 'aula piirretään valmiista kuvasta 1:1 (ei ruutuja eikä seiniä päälle)')
+            ok(await A.evaluate("(()=>{const R=ISO.app.renderer,c=R.canvas,p=R.tileCenter(R.actors[0].x,R.actors[0].y);return p.x>c.width*0.2&&p.x<c.width*0.8&&p.y>c.height*0.2&&p.y<c.height*0.8})()"), 'aulassa kamera on omassa hahmossa')
             ok(await A.evaluate("ISO.app.renderer.room.id") == 'aula' and await A.evaluate("ISO.app.renderer.actors.length") == 1, 'A: Aula, yksin')
-            ok(await A.evaluate("[ISO.online.me.x, ISO.online.me.y]") == [0, 2] and await A.evaluate("ISO.online.me === ISO.app.renderer.actors[0]"), 'A: oma hahmo ovella ja ensimmäisenä')
-            ok(await A.evaluate("ISO.app.renderer.furni.length===1 && ISO.app.renderer.room.get(4,0).blocked"), 'A: kissapatsas palvelimelta ja este')
+            ok(await A.evaluate("[ISO.online.me.x, ISO.online.me.y]") == [X0, Y0 + 2] and await A.evaluate("ISO.online.me === ISO.app.renderer.actors[0]"), 'A: oma hahmo ovella ja ensimmäisenä')
+            ok(await A.evaluate("ISO.app.renderer.furni.length===1 && ISO.app.renderer.room.get(" + str(X0 + 4) + "," + str(Y0) + ").blocked"), 'A: kissapatsas palvelimelta ja este')
             ok(await A.evaluate("!document.querySelector('#tp [data-room]')"), 'A: online-tilassa ei huoneen vaihtonappia')
             ok(await A.evaluate("getComputedStyle(document.getElementById('tp')).display==='none' && getComputedStyle(document.getElementById('tpInfo')).display==='none'"), 'A (ei Maestro): infopalkki ja napit piilossa')
             ok(await A.evaluate("(()=>{const c=document.getElementById('chatBar').getBoundingClientRect(),f=document.getElementById('fbar').getBoundingClientRect();return !document.getElementById('fbar').hidden && c.bottom<=f.top && f.top-c.bottom<20 && innerHeight-f.bottom<30})()"), 'A: viestikenttä kaverilistan yläpuolella, lista alareunassa')
@@ -44,20 +48,20 @@ async def main():
             await A.wait_for_timeout(200)
             ok(await A.evaluate("(()=>{const t=document.getElementById('tp').getBoundingClientRect(),i=document.getElementById('tpInfo').getBoundingClientRect();return t.top<30 && innerWidth-t.right<20 && (i.top>=t.bottom || i.right<=t.left)})()"), 'Maestro: testinapit oikeassa yläkulmassa, eivät infon päällä')
             await A.evaluate(f"ISO.auth.user.name={an!r},ISO.online.applyDev()")
-            ok('1' in await A.inner_text('#pxCount') and 'Aula' in await A.inner_text('#pxCount') and await A.evaluate("ISO.app.renderer.room.count") == 25, 'A: pelaajamäärä näkyy')
+            ok('1' in await A.inner_text('#pxCount') and 'Aula' in await A.inner_text('#pxCount') and await A.evaluate("ISO.app.renderer.room.count") == 368, 'A: pelaajamäärä näkyy')
             B, bn, berr = await player(b, 'Bruno', {'width': 1280, 'height': 800}, 1, False, tag)
             await A.wait_for_function(f"!!{actor_js(bn)}", timeout=4000)
             ok(await B.evaluate(f"!!{actor_js(an)}") and await B.evaluate("ISO.app.renderer.actors.length") == 2, 'B näkee A:n')
             ok(await A.evaluate("ISO.app.renderer.actors.length") == 2 and '2' in await A.inner_text('#pxCount'), 'A näkee B:n tulevan sisään')
             # A kävelee ruudun kosketuksella: B näkee saman kävelyn ja paikan
-            x, y = await tile_px(A, 3, 3); t0 = time.time(); await A.mouse.click(x, y)
+            x, y = await tile_px(A, X0 + 3, Y0 + 3); t0 = time.time(); await A.mouse.click(x, y)
             await B.wait_for_function(f"(()=>{{const a={actor_js(an)};return a.step||a.state==='walk'}})()", timeout=3000)
             ok(await B.evaluate(f"{actor_js(an)}.state") == 'walk', 'B näkee A:n kävelevän')
             await A.wait_for_timeout(400); ok(await A.evaluate("ISO.online.me.fx!==undefined || ISO.online.me.step!==null"), 'A:n oma hahmo kävelee palvelimen askelin')
-            await B.wait_for_function(f"(()=>{{const a={actor_js(an)};return a.x===3&&a.y===3&&a.state==='idle'&&!a.step}})()", timeout=6000)
+            await B.wait_for_function(f"(()=>{{const a={actor_js(an)};return a.x==={X0 + 3}&&a.y==={Y0 + 3}&&a.state==='idle'&&!a.step}})()", timeout=6000)
             took = time.time() - t0
-            await A.wait_for_function("ISO.online.me.x===3&&ISO.online.me.y===3&&ISO.online.me.state==='idle'", timeout=2000)
-            mine = await A.evaluate("[ISO.online.me.x,ISO.online.me.y,ISO.online.me.state]"); ok(mine == [3, 3, 'idle'], f'A perillä 3,3 omassa näkymässä {mine}')
+            await A.wait_for_function("ISO.online.me.x===" + str(X0 + 3) + "&&ISO.online.me.y===" + str(Y0 + 3) + "&&ISO.online.me.state==='idle'", timeout=2000)
+            mine = await A.evaluate("[ISO.online.me.x,ISO.online.me.y,ISO.online.me.state]"); ok(mine == [X0 + 3, Y0 + 3, 'idle'], f'A perillä 3,3 omassa näkymässä {mine}')
             ok(1.1 < took < 2.6, f'kävely kestää Habbon nopeudella ({took:.2f} s, 3 askelta)')
             mid = await B.evaluate(f"{actor_js(an)}.dir"); ok(mid == 2, f'B näkee oikean katsesuunnan: viimeinen askel suoraan +x ({mid})')
             # kirjoituskupla ja viesti
@@ -109,14 +113,14 @@ async def main():
             await M.context.close(); await A.wait_for_function("ISO.app.renderer.actors.length===2", timeout=5000)
             # este muille pelaajille: B kävelee A:n ohi, ei läpi
             await B.evaluate("ISO.app.setScale(ISO.app.renderer.fitScale())")   # oletuszoom ×3: koko huone näkyviin, ettei klikkaus osu käyttöliittymään
-            x, y = await tile_px(B, 4, 3); await B.mouse.click(x, y)
+            x, y = await tile_px(B, X0 + 4, Y0 + 3); await B.mouse.click(x, y)
             cells = set()
             for _ in range(60):
                 st = await A.evaluate(f"(()=>{{const a={actor_js(bn)};return [a.x,a.y,a.step?a.step.x:null,a.step?a.step.y:null,a.state]}})()"); cells.add((st[0], st[1]));
                 if st[2] is not None: cells.add((st[2], st[3]))
-                if st[:2] == [4, 3] and st[4] == 'idle': break
+                if st[:2] == [X0 + 4, Y0 + 3] and st[4] == 'idle': break
                 await A.wait_for_timeout(100)
-            ok((3, 3) not in cells and st[:2] == [4, 3], f'B kiertää A:n ({sorted(cells)})')
+            ok((X0 + 3, Y0 + 3) not in cells and st[:2] == [X0 + 4, Y0 + 3], f'B kiertää A:n ({sorted(cells)})')
             await A.screenshot(path=str(ROOT / 'shots' / 'online_A.png')); await B.screenshot(path=str(ROOT / 'shots' / 'online_B.png'))
             # nimilappu hiiren alla (tietokone B osoittaa A:ta)
             ax, ay = await B.evaluate(f"""(()=>{{const R=ISO.app.renderer,a={actor_js(an)},c=ISO.tileAnchor(a.x,a.y,0,R.originX,R.originY),k=R.canvas.width/R.canvas.clientWidth,r=R.canvas.getBoundingClientRect();return [r.left+(R.ox+c.x*R.scale)/k, r.top+(R.oy+(c.y-30)*R.scale)/k]}})()""")
@@ -202,10 +206,10 @@ async def main():
             await B.wait_for_function(f"!!{actor_js(an)}", timeout=5000); ok(True, 'B näkee A:n palaavan')
             # puolikuollut yhteys (puhelin lepotilassa): selain ei huomaa katkosta, viestejä ei enää tule
             await A.evaluate("ISO.NET.deadMs=1500; window.__deaf=ISO.net.socket; window.__deaf.onmessage=null")
-            await B.evaluate("ISO.online.walk({x:1,y:4})"); await B.wait_for_timeout(1500)
+            await B.evaluate("ISO.online.walk({x:" + str(X0 + 1) + ",y:" + str(Y0 + 4) + "})"); await B.wait_for_timeout(1500)
             await A.evaluate("document.dispatchEvent(new Event('visibilitychange'))")   # sivu tulee näkyviin -> tarkistus
             await A.wait_for_function("ISO.net.socket && ISO.net.socket!==window.__deaf && ISO.online.active", timeout=12000)
-            await A.wait_for_function(f"(()=>{{const b={actor_js(bn)};return b&&b.x===1&&b.y===4}})()", timeout=5000)
+            await A.wait_for_function(f"(()=>{{const b={actor_js(bn)};return b&&b.x==={X0 + 1}&&b.y==={Y0 + 4}}})()", timeout=5000)
             ok(await A.evaluate("ISO.auth.el.hidden && ISO.app.renderer.actors.length===2"), 'puolikuollut yhteys huomataan itse: takaisin huoneeseen ilman päivitystä')
             ok(True, 'paluun jälkeen B näkyy uudessa paikassaan')
             await B.wait_for_function(f"ISO.app.renderer.actors.filter(a=>a.name==={an!r}).length===1", timeout=5000); ok(True, 'B näkee A:n vain kerran (vanha istunto poistui)')

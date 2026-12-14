@@ -9,7 +9,7 @@
     constructor(def) {
       this.id = def.id; this.name = def.name; this.doorDefs = def.doors || [];   // vaihe 3: ovet (ks. doors.js)
       const rows = (Array.isArray(def.heightmap) ? def.heightmap : def.heightmap.trim().split(/\s*\n\s*/)).map(r => r.trim());
-      this.height = rows.length; this.width = Math.max(...rows.map(r => r.length));
+      this.rows = rows; this.height = rows.length; this.width = Math.max(...rows.map(r => r.length));
       this.tiles = new Map(); this.list = [];
       rows.forEach((row, y) => [...row].forEach((ch, x) => {
         if (!/[0-9]/.test(ch)) return;
@@ -29,6 +29,20 @@
       return out;
     }
   }
+  /* Huoneet, joilla on valmis kuva (lattia ja seinät samassa kuvassa). Kuva on toimitettu PNG sellaisenaan: sitä ei rajata,
+   * skaalata eikä muokata, vaan se piirretään 1:1. ax/ay = kuvan piste, jossa ruudun 0,0 yläkärki on. Kuva otetaan käyttöön vain,
+   * jos huoneen korkeuskartta on täsmälleen sama kuin kuvassa (muuten piirretään tavallinen ruutuhuone). */
+  ISO.ROOM_ART = {
+    aula: { src: 'assets/rooms/aula.png', ax: 732, ay: 386,
+      heightmap: ["xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "xxx000000000000000000", "000000000000000000000", "000000000000000000000", "000000000000000000000", "000000000000000000000", "00000000000000000xxxx", "00000000000000000xxxx", "00000000000000000xxxx", "00000000000000000xxxx"] }
+  };
+  const artImg = {};
+  ISO.roomArt = room => {
+    const a = room && ISO.ROOM_ART[room.id]; if (!a || !room.rows || room.rows.join('|') !== a.heightmap.join('|')) return null;
+    let im = artImg[room.id];
+    if (!im) { im = artImg[room.id] = new Image(); im.onload = () => { if (ISO.app && ISO.app.renderer) { ISO.app.renderer.dirty = true; if (ISO.app.draw) ISO.app.draw(); } }; im.src = (ISO.ASSET_BASE || '') + a.src; }
+    return { img: im, ax: a.ax, ay: a.ay, w: 1536, h: 1024, ready: im.complete && im.naturalWidth > 0 };
+  };
   const rect = (w, h) => Array.from({ length: h }, () => '0'.repeat(w));
   ISO.Room = Room;
   ISO.ROOMS = [
