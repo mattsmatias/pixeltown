@@ -16,7 +16,7 @@
     #pxCount{position:fixed;left:10px;top:10px;z-index:5;padding:6px 10px;border-radius:8px;background:rgba(10,12,18,.8);color:#dfe3ea;font:13px/1.35 'Ubuntu',system-ui,sans-serif}
     #pxCount[hidden]{display:none!important}
     #pxCount b{color:#7fe08f}
-    body.pxNoDev #tp, body.pxNoDev #tpInfo{display:none!important}`;
+    body.pxOnline #tp, body.pxOnline #tpInfo{display:none!important}   /* testipenkin napit ja ruutu-info eivät kuulu peliin (myöskään Maestrolle) */`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const toast = Object.assign(document.createElement('div'), { id: 'pxToast', hidden: true }); toast.setAttribute('role', 'status'); document.body.appendChild(toast);
   const count = Object.assign(document.createElement('div'), { id: 'pxCount', hidden: true }); document.body.appendChild(count);
@@ -88,7 +88,7 @@
   ISO.DEV_USERS = ['maestro'];
   const isDev = () => !!ISO.auth.user && ISO.DEV_USERS.includes(String(ISO.auth.user.name).toLowerCase());
   function applyDev() {
-    document.body.classList.toggle('pxNoDev', active && !isDev());
+    document.body.classList.toggle('pxNoDev', active && !isDev()); document.body.classList.toggle('pxOnline', active);
     if (ISO.furniInfo) ISO.furniInfo.refresh();
     placeCount();
   }

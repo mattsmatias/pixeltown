@@ -50,10 +50,8 @@ async def main():
             ok(await A.evaluate("getComputedStyle(document.getElementById('tp')).display==='none' && getComputedStyle(document.getElementById('tpInfo')).display==='none'"), 'A (ei Maestro): infopalkki ja napit piilossa')
             ok(await A.evaluate("(()=>{const c=document.getElementById('chatBar').getBoundingClientRect(),f=document.getElementById('fbar').getBoundingClientRect();return !document.getElementById('fbar').hidden && c.bottom<=f.top && f.top-c.bottom<20 && innerHeight-f.bottom<30})()"), 'A: viestikenttä kaverilistan yläpuolella, lista alareunassa')
             ok('Ei vielä kavereita' in await A.inner_text('#fbar'), 'A: tyhjä kaverilista kertoo miten lisätään')
-            ok(await A.evaluate("ISO.auth.user.name='Maestro',ISO.online.applyDev(),getComputedStyle(document.getElementById('tp')).display!=='none' && getComputedStyle(document.getElementById('tpInfo')).display!=='none'"), 'Maestro näkee infopalkin ja napit')
-            ok(await A.evaluate("document.getElementById('pxCount').getBoundingClientRect().top >= document.getElementById('tpInfo').getBoundingClientRect().bottom"), 'Maestro: pelaajamäärä infopalkin alla, ei päällä')
+            ok(await A.evaluate("ISO.auth.user.name='Maestro',ISO.online.applyDev(),document.getElementById('pxCount').getBoundingClientRect().top<30 && getComputedStyle(document.getElementById('tp')).display==='none' && getComputedStyle(document.getElementById('tpInfo')).display==='none'"), 'Maestrollakaan ei oikean yläkulman nappeja eikä ruutu-infoa')
             await A.wait_for_timeout(200)
-            ok(await A.evaluate("(()=>{const t=document.getElementById('tp').getBoundingClientRect(),i=document.getElementById('tpInfo').getBoundingClientRect();return t.top<30 && innerWidth-t.right<20 && (i.top>=t.bottom || i.right<=t.left)})()"), 'Maestro: testinapit oikeassa yläkulmassa, eivät infon päällä')
             await A.evaluate(f"ISO.auth.user.name={an!r},ISO.online.applyDev()")
             ok('1' in await A.inner_text('#pxCount') and 'Aula' in await A.inner_text('#pxCount') and await A.evaluate("ISO.app.renderer.room.count") == 72, 'A: pelaajamäärä näkyy')
             B, bn, berr = await player(b, 'Bruno', {'width': 1280, 'height': 800}, 1, False, tag)
@@ -94,7 +92,7 @@ async def main():
             await B.wait_for_function(f"{actor_js(an)}.motto==='Pixeltown!'", timeout=3000); ok(True, 'B saa A:n moton')
             ok(await B.evaluate(f"ISO.profile.open({actor_js(an)}), document.querySelector('#profile .motto-view').textContent") == 'Pixeltown!', 'B:n profiilikortti näyttää A:n moton')
             # kääntyminen
-            await A.keyboard.press('Escape'); await A.evaluate("ISO.auth.user.name='Maestro',ISO.online.applyDev()"); await A.click('#tp [data-rot="1"]'); await A.evaluate(f"ISO.auth.user.name={an!r},ISO.online.applyDev()")
+            await A.keyboard.press('Escape'); await A.evaluate("ISO.online.me.dir=(ISO.online.me.dir+1)%8,ISO.online.dir(ISO.online.me.dir)")
             ad = await A.evaluate("ISO.online.me.dir"); await B.wait_for_function(f"{actor_js(an)}.dir==={ad}", timeout=3000); ok(True, 'B näkee A:n kääntyvän')
             # patsaan kääntö näkyy kaikille
             await B.evaluate("ISO.furniInfo.open(ISO.app.renderer.furni[0])")
