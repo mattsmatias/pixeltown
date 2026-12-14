@@ -88,9 +88,38 @@
     st = st === 'walk' ? 'walk' : 'idle';
     const base = await toneImg(st, dir, f, l.tone); if (!base) return null;
     const c = document.createElement('canvas'); c.width = base.width; c.height = base.height; const g = c.getContext('2d'); g.drawImage(base, 0, 0);
-    for (const slot of ORDER) { const it = l[slot] && itemOf(l[slot]); if (!it) continue; const im = await load(it.base + frameFile(st, dir, f)); if (im) g.drawImage(im, 0, 0); }
+    for (const slot of ORDER) { const it = l[slot] && itemOf(l[slot]); if (!it) continue; const im = await load(it.base + frameFile(st, dir, f)); if (im) g.drawImage(cleanLayer(im), 0, 0); }
+    outline(g, c.width, c.height);
     return c.toDataURL();
   }
+  /* Vaatekuvien siistiminen selaimessa (alkuperäiset tiedostot ennallaan):
+   * - irralliset pikkupikselit pois: kerroksen erilliset 1–8 pikselin palat (esim. ääriviivan palat käden päällä)
+   * - yhtenäinen ääriviiva: hahmon ulkoreunan vaaleat pikselit (vaate ilman ääriviivaa jollain reunalla) pohjahahmon
+   *   ääriviivan väriin, jolloin jokainen reuna on samanlainen; tummat reunat (pohjan oma ääriviiva, mustat vaatteet) ennallaan */
+  const OUTLINE = [6, 2, 2], STRAY_MAX = 8;
+  const cleaned = new WeakMap();
+  function cleanLayer(im) {
+    if (cleaned.has(im)) return cleaned.get(im);
+    const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, w, h), p = d.data, lab = new Int32Array(w * h), sizes = [0];
+    for (let i = 0; i < w * h; i++) {
+      if (!p[i * 4 + 3] || lab[i]) continue; const id = sizes.length, st = [i]; lab[i] = id; let n = 0;
+      while (st.length) { const j = st.pop(), x = j % w, y = (j - x) / w; n++;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const k = Y * w + X; if (p[k * 4 + 3] && !lab[k]) { lab[k] = id; st.push(k); } } }
+      sizes.push(n);
+    }
+    if (sizes.length > 2) { for (let i = 0; i < w * h; i++) if (lab[i] && sizes[lab[i]] <= STRAY_MAX) p[i * 4 + 3] = 0; g.putImageData(d, 0, 0); }
+    cleaned.set(im, c); return c;
+  }
+  function outline(g, w, h) {
+    const d = g.getImageData(0, 0, w, h), p = d.data, A = i => p[i * 4 + 3], todo = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!A(i)) continue;
+      if (x && x < w - 1 && y && y < h - 1 && A(i - 1) && A(i + 1) && A(i - w) && A(i + w)) continue;
+      if (p[i * 4] * .3 + p[i * 4 + 1] * .59 + p[i * 4 + 2] * .11 > 60) todo.push(i); }
+    for (const i of todo) { p[i * 4] = OUTLINE[0]; p[i * 4 + 1] = OUTLINE[1]; p[i * 4 + 2] = OUTLINE[2]; p[i * 4 + 3] = 255; }
+    if (todo.length) g.putImageData(d, 0, 0);
+  }
+  ISO.wardrobe_clean = { cleanLayer, outline };
   // varmistaa, että ulkonäölle on skin-merkintä (valmis asu tai yhdistetty oma hahmo); palauttaa käytettävän tunnuksen
   ISO.lookSkin = look => {
     const l = parse(look) || parse(ISO.DEFAULT_LOOK);
@@ -245,7 +274,7 @@
   function itemThumb(it) {
     if (!it) return Promise.resolve(null);
     return itemThumbs[it.id] || (itemThumbs[it.id] = load(it.base + 'idle_3.png').then(im => {
-      if (!im) return null; const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+      if (!im) return null; const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext('2d'); g.drawImage(cleanLayer(im), 0, 0); outline(g, c.width, c.height);
       const d = g.getImageData(0, 0, c.width, c.height).data; let t = c.height, b = 0, l = c.width, r = 0;
       for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { t = Math.min(t, y); b = Math.max(b, y); l = Math.min(l, x); r = Math.max(r, x); }
       if (r < l) return null; const o = document.createElement('canvas'); o.width = r - l + 1; o.height = b - t + 1; o.getContext('2d').drawImage(c, l, t, o.width, o.height, 0, 0, o.width, o.height); return o.toDataURL();

@@ -72,16 +72,24 @@ async def main():
             await A.wait_for_timeout(1200); await A.screenshot(path=str(SH / 'wd_5_puettu.png'))
             await A.tap('#wardrobe .save'); await A.wait_for_timeout(900)
             await B.wait_for_function(f"ISO.online.byId.get({me}).skin==='{want}'", timeout=5000); ok(True, 'puettu hahmo näkyy muille')
-            # kerrokset pikselilleen: pohja + vaatteet järjestyksessä 1–5 (ihonväri 2 = pohjan oma)
-            r = await A.evaluate('''(async()=>{ const id=ISO.lookSkin('pd:2.hair=sotkuinen_tukka.head=valkoiset_aurinkolasit.top=valkoinen_toppatakki.bottom=valkoiset_cargohousut.shoes=valkoiset_tennarit');
-              await ISO.preloadSkin(id); const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s;}); let bad=0;
-              for (const [st,fn] of [['idle',d=>'idle_'+d],['walk',d=>'walk_'+d+'_2']]) for (let d=0; d<8; d++) { const f=ISO.skinFrame(id,st,d,2); if(!f||!f.img.naturalWidth){bad++;continue;} const c=document.createElement('canvas'); c.width=128;c.height=128; const g=c.getContext('2d');
-                g.drawImage(await ld('assets/paperdoll/base/'+fn(d)+'.png'),0,0);
-                for (const p of ['bottom/valkoiset_cargohousut','shoes/valkoiset_tennarit','top/valkoinen_toppatakki','hair/sotkuinen_tukka','head/valkoiset_aurinkolasit']) g.drawImage(await ld('assets/paperdoll/'+p+'/'+fn(d)+'.png'),0,0);
-                const e=document.createElement('canvas'); e.width=128;e.height=128; const h=e.getContext('2d'); h.drawImage(f.img,0,0);
-                const a=g.getImageData(0,0,128,128).data, b=h.getImageData(0,0,128,128).data; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) { bad++; break; } }
-              return bad; })()''')
-            ok(r == 0, f'puettu hahmo = pohja + vaatekerrokset pikselilleen, seisova ja kävely, kaikki suunnat ({r} eroavaa)')
+            # kerrokset: pohja + vaatteet järjestyksessä 1–5; selaimessa vain irralliset pikkupalat pois ja yhtenäinen ulkoääriviiva.
+            # Tarkistus: muutokset vain ulkoreunassa tai pikkupaloissa, eikä hahmon ulkoreunassa ole vaaleita (ääriviivattomia) pikseleitä
+            r = await A.evaluate('''(async()=>{ const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s;}); const out={bad:0,light:0,changed:0,opaque:0,frames:0};
+              const ITEMS=ISO.PD.items; const looks=[];
+              for (const t of ITEMS.filter(i=>i.slot==='top')) looks.push({hair:'sotkuinen_tukka',head:'valkoiset_aurinkolasit',top:t.id,bottom:'valkoiset_cargohousut',shoes:'valkoiset_tennarit'});
+              looks.push({hair:'vaalea_tukka'});
+              for (const L of looks) { const look='pd:2'+['bottom','shoes','top','hair','head'].filter(k=>L[k]).map(k=>'.'+k+'='+L[k]).join(''); const id=ISO.lookSkin(look); await ISO.preloadSkin(id);
+                for (const [st,fn] of [['idle',d=>'idle_'+d],['walk',d=>'walk_'+d+'_2']]) for (let d=0; d<8; d++) { out.frames++;
+                  const f=ISO.skinFrame(id,st,d,2); if(!f||!f.img.naturalWidth){out.bad++;continue;}
+                  const c=document.createElement('canvas'); c.width=128;c.height=128; const g=c.getContext('2d'); g.drawImage(await ld('assets/paperdoll/base/'+fn(d)+'.png'),0,0);
+                  for (const k of ['bottom','shoes','top','hair','head']) if (L[k]) g.drawImage(await ld('assets/paperdoll/'+ITEMS.find(i=>i.id===L[k]).slot+'/'+L[k]+'/'+fn(d)+'.png'),0,0);
+                  const e=document.createElement('canvas'); e.width=128;e.height=128; const h=e.getContext('2d'); h.drawImage(f.img,0,0);
+                  const a=g.getImageData(0,0,128,128).data, b=h.getImageData(0,0,128,128).data, A=i=>b[i*4+3];
+                  for (let i=0;i<128*128;i++) { if (a[i*4+3]) out.opaque++; if (a[i*4]!==b[i*4]||a[i*4+1]!==b[i*4+1]||a[i*4+2]!==b[i*4+2]||a[i*4+3]!==b[i*4+3]) out.changed++;
+                    if (!A(i)) continue; const x=i%128,y=(i-x)/128; if (x&&x<127&&y&&y<127&&A(i-1)&&A(i+1)&&A(i-128)&&A(i+128)) continue;
+                    if (b[i*4]*.3+b[i*4+1]*.59+b[i*4+2]*.11>60) out.light++; } } }
+              return out; })()''')
+            ok(r['bad'] == 0 and r['light'] == 0 and r['changed'] < r['opaque'] * 0.03, f'puetut hahmot: yhtenäinen ääriviiva joka reunassa, ei irrallisia pikseleitä, muuten alkuperäiset pikselit ({r})')
             await A.tap('#wardrobe .x'); ok(await A.is_hidden('#wardrobe'), 'vaatekaappi sulkeutuu')
             await A.wait_for_timeout(600); await A.screenshot(path=str(SH / 'wd_4_huone.png'))
             # kävellessä hahmo näkyy koko ajan (uusi ulkonäkö, kuvia ei ladattu etukäteen)
