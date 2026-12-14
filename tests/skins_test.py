@@ -20,6 +20,8 @@ async def reg(b, name, mob=False, login=False):
         await pg.fill('#auth [name=email]', name.lower() + '@e.fi'); await pg.fill('#auth [name=pass]', 'salasana1')
     await pg.click('#auth button.main')
     await pg.wait_for_function("ISO.online&&ISO.online.active", timeout=10000); return pg, errs, ctx
+def ISO_LOOK_OK(l):
+    return isinstance(l, str) and l.startswith('pd:') and '.top=' in l
 async def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
     try:
@@ -38,7 +40,7 @@ async def main():
             await A.evaluate("ISO.profile.open(ISO.app.renderer.actors[0])"); await A.wait_for_timeout(300)
             ok(await A.is_visible('#profile .wdbtn') and await A.inner_text('#profile .skname') == 'Neulepaita', 'vaatekaappinappi ja asun nimi omassa profiilissa')
             await A.tap('#profile .wdbtn'); await A.wait_for_selector('#wardrobe:not([hidden]) .it.ready')
-            ok(await A.evaluate("[...document.querySelectorAll('#wardrobe .tabs button')].map(b=>b.dataset.t).join(',')") == 'body,hair,top,bottom,shoes', 'välilehdet: hahmo, hiukset, paidat, housut, kengät')
+            ok(await A.evaluate("[...document.querySelectorAll('#wardrobe .tabs button')].map(b=>b.dataset.t).join(',')") == 'top,bottom,shoes,hair,hat,acc', 'välilehdet: paidat & takit, housut, kengät, hiukset, päähineet, asusteet')
             ok(await A.evaluate("(()=>{const r=document.querySelector('#wardrobe .ww').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()"), 'vaatekaappi mahtuu puhelimeen')
             ok(await A.is_disabled('#wardrobe .save'), 'tallenna pois päältä ennen muutosta')
             await A.wait_for_timeout(800); await A.screenshot(path=str(SH / 'wd_1_hahmo.png'))
@@ -47,20 +49,28 @@ async def main():
             await A.tap('#wardrobe .it.ready[data-id=nahkatakki]'); await A.tap('#wardrobe .save'); await A.wait_for_timeout(900)
             await B.wait_for_function(f"ISO.online.byId.get({me}).skin==='nahkatakki'", timeout=5000); ok(True, 'nahkatakki näkyy muille')
             # oma hahmo + ihonväri
-            await A.tap('#wardrobe .it.own'); await A.wait_for_timeout(200)
-            ok(not await A.is_disabled('#wardrobe .tone[data-i="5"]'), 'ihonvärit käytössä omalla hahmolla')
+            ok(await A.evaluate("[...document.querySelectorAll('#wardrobe .tabs img, #wardrobe .x img, #wardrobe .save img, #wardrobe .ib img')].every(i=>i.naturalWidth>0)"), 'osat spriteistä (välilehtien ikonit, napit)')
+            ok(await A.evaluate("getComputedStyle(document.querySelector('#wardrobe .it')).borderImageSource.startsWith('url')"), 'ruudut sprite-kehyksellä')
             await A.tap('#wardrobe .tone[data-i="5"]'); await A.wait_for_timeout(1200)
             px = await A.evaluate("(()=>{const c=document.querySelector('#wardrobe .stage canvas'),g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]&&Math.abs(d[i]-160)<14&&Math.abs(d[i+1]-98)<14&&Math.abs(d[i+2]-62)<14)n++;return n})()")
             ok(px > 100, f'esikatselussa valittu ihonväri ({px} pikseliä)')
             await A.screenshot(path=str(SH / 'wd_2_oma.png'))
             # vaatteet: jokaiselta välilehdeltä yksi
-            for t, ids in [('hair', ['sotkuinen_tukka', 'valkoiset_aurinkolasit']), ('top', ['punainen_collegetakki', 'valkoinen_toppatakki']), ('bottom', ['valkoiset_cargohousut']), ('shoes', ['valkoiset_tennarit'])]:
+            for t, ids in [('hair', ['sotkuinen_tukka']), ('acc', ['valkoiset_aurinkolasit']), ('top', ['punainen_collegetakki', 'valkoinen_toppatakki']), ('bottom', ['valkoiset_cargohousut']), ('shoes', ['valkoiset_tennarit'])]:
                 await A.tap(f'#wardrobe .tabs button[data-t={t}]'); await A.wait_for_timeout(200)
                 for i in ids: await A.tap(f'#wardrobe .it.cl[data-id={i}]'); await A.wait_for_timeout(250)
                 if t == 'hair': await A.wait_for_timeout(600); await A.screenshot(path=str(SH / 'wd_3_hiukset.png'))
                 if t == 'top': await A.wait_for_timeout(900); await A.screenshot(path=str(SH / 'wd_6_paidat.png'))
-                if t == 'top': ok(await A.evaluate("[...document.querySelectorAll('#wardrobe .it.cl img')].every(i=>i.naturalWidth && Math.abs(i.getBoundingClientRect().width*devicePixelRatio - i.naturalWidth*Math.floor(devicePixelRatio))<0.6)"), 'pikkukuvat täysinä pikseleinä (ei pienennystä)')
+                if t == 'top': ok(await A.evaluate("[...document.querySelectorAll('#wardrobe .it.cl img.t')].every(i=>{const k=i.getBoundingClientRect().width*devicePixelRatio/i.naturalWidth;return i.naturalWidth && k>=1 && Math.abs(k-Math.round(k))<0.02})"), 'pikkukuvat täysinä pikseleinä (ei pienennystä)')
             want = 'pd:5.hair=sotkuinen_tukka.head=valkoiset_aurinkolasit.top=valkoinen_toppatakki.bottom=valkoiset_cargohousut.shoes=valkoiset_tennarit'
+            cur = lambda: A.evaluate("ISO.wardrobe.format(ISO.wardrobe.look.pd)")
+            c0 = await cur(); await A.tap('#wardrobe .undo'); c1 = await cur(); await A.tap('#wardrobe .redo'); c2 = await cur()
+            ok(c1 != c0 and 'shoes' not in c1 and c2 == c0, 'kumoa ja tee uudelleen')
+            await A.tap('#wardrobe .dice'); c3 = await A.evaluate("ISO.wardrobe.look.ready || ISO.wardrobe.format(ISO.wardrobe.look.pd)"); await A.tap('#wardrobe .undo')
+            ok(await cur() == c0 and ISO_LOOK_OK(c3), f'satunnainen asu ({c3}) ja kumoa takaisin')
+            await A.fill('#wardrobe .find input', 'collegetakki'); await A.wait_for_timeout(200)
+            ok(await A.evaluate("[...document.querySelectorAll('#wardrobe .left .it')].map(b=>b.dataset.id).join()") == 'punainen_collegetakki', 'haku löytää vaatteen')
+            await A.fill('#wardrobe .find input', ''); await A.wait_for_timeout(200)
             await A.wait_for_timeout(1200); await A.screenshot(path=str(SH / 'wd_5_puettu.png'))
             await A.tap('#wardrobe .save'); await A.wait_for_timeout(900)
             await B.wait_for_function(f"ISO.online.byId.get({me}).skin==='{want}'", timeout=5000); ok(True, 'puettu hahmo näkyy muille')
